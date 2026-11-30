@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
   <title>Report Dead Deal | StackDeals</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
-  </script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };</script>
   <style> body { font-family: 'Inter', sans-serif; background-color: #f8fafc; } </style>
 </head>
 <body class="text-slate-800 min-h-screen flex items-center justify-center p-4">
 
   <div class="bg-white rounded-xl shadow-lg border border-slate-200 w-full max-w-md p-6">
-    <div class="flex items-center gap-3 mb-5">
-      <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600 border border-red-100">
+    <div class="flex items-center gap-3 mb-2">
+      <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600 border border-red-100 shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
       </div>
       <div>
@@ -23,15 +23,16 @@
         <p class="text-sm text-slate-500">Help us keep deals accurate for the community.</p>
       </div>
     </div>
+    <p class="text-[11px] text-slate-400 font-mono mb-4 truncate">Deal: <span id="deal-id-display">—</span></p>
 
     <form id="report-form" class="space-y-4">
       <input type="hidden" id="deal-id" />
       <input type="hidden" id="deal-asin" />
 
       <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1">What's the issue?</label>
+        <label for="reason" class="block text-sm font-semibold text-slate-700 mb-1">What's the issue?</label>
         <select id="reason" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
-          <option value="">Select a reason...</option>
+          <option value="">Select a reason…</option>
           <option value="Price changed">Price changed / No longer on sale</option>
           <option value="Promo code expired">Promo code expired or invalid</option>
           <option value="Out of stock">Out of stock</option>
@@ -41,22 +42,22 @@
       </div>
 
       <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1">Additional Notes (Optional)</label>
-        <textarea id="notes" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="e.g., The code says 'invalid' at checkout..."></textarea>
+        <label for="notes" class="block text-sm font-semibold text-slate-700 mb-1">Additional Notes (Optional)</label>
+        <textarea id="notes" rows="3" maxlength="500" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="e.g., The code says 'invalid' at checkout…"></textarea>
       </div>
 
       <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1">Email (Optional)</label>
-        <input type="email" id="email" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="For follow-up on high-value deals" />
+        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1">Email (Optional)</label>
+        <input type="email" id="email" maxlength="120" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="For follow-up on high-value deals" />
         <p class="text-xs text-slate-500 mt-1">We never share your email or send spam.</p>
       </div>
 
-      <input type="text" id="website" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+      <input type="text" id="website" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
       <button type="submit" id="submit-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm">
         <span>Submit Report</span>
       </button>
-      
+
       <p id="status-msg" class="text-sm text-center hidden"></p>
     </form>
   </div>
@@ -64,50 +65,72 @@
   <script>
     const WORKER_URL = "https://api2.getstackdeals.xyz"; // NO trailing slash
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      document.getElementById('deal-id').value = params.get('id') || '';
-      document.getElementById('deal-asin').value = params.get('asin') || '';
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      const id = params.get("id") || "";
+      document.getElementById("deal-id").value = id;
+      document.getElementById("deal-asin").value = params.get("asin") || "";
+      document.getElementById("deal-id-display").textContent = id || "unknown";
+      if (!id) {
+        const msg = document.getElementById("status-msg");
+        msg.className = "text-sm text-center text-red-600 font-semibold bg-red-50 p-3 rounded-lg border border-red-100";
+        msg.textContent = "Missing deal ID. Please open this page from a deal card.";
+        msg.classList.remove("hidden");
+        document.getElementById("submit-btn").disabled = true;
+        document.getElementById("submit-btn").classList.add("opacity-50", "cursor-not-allowed");
+      }
     });
 
-    document.getElementById('report-form').addEventListener('submit', async (e) => {
+    document.getElementById("report-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (document.getElementById('website').value !== '') return;
+      if (document.getElementById("website").value !== "") return; // honeypot
 
-      const btn = document.getElementById('submit-btn');
-      const statusMsg = document.getElementById('status-msg');
-      
+      const id = document.getElementById("deal-id").value;
+      if (!id) return;
+
+      const btn = document.getElementById("submit-btn");
+      const statusMsg = document.getElementById("status-msg");
+
+      // Client-side cooldown: one report per deal per 60s
+      const key = `sd_report_${id}`;
+      const last = Number(localStorage.getItem(key) || 0);
+      if (Date.now() - last < 60000) {
+        statusMsg.className = "text-sm text-center text-amber-700 font-semibold bg-amber-50 p-3 rounded-lg border border-amber-200";
+        statusMsg.textContent = "You already reported this deal recently. Thank you!";
+        statusMsg.classList.remove("hidden");
+        return;
+      }
+
       btn.disabled = true;
-      btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Submitting...`;
+      btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Submitting…`;
 
       const payload = {
-        deal_id: document.getElementById('deal-id').value,
-        reason: document.getElementById('reason').value,
-        notes: document.getElementById('notes').value,
-        email: document.getElementById('email').value
+        deal_id: id,
+        reason: document.getElementById("reason").value,
+        notes: document.getElementById("notes").value.trim(),
+        email: document.getElementById("email").value.trim()
       };
 
       try {
         const res = await fetch(`${WORKER_URL}/api/deals/report`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
+        if (!res.ok) throw new Error("Failed to submit");
+        localStorage.setItem(key, String(Date.now()));
 
-        if (!res.ok) throw new Error('Failed to submit');
-
-        btn.classList.add('hidden');
-        statusMsg.classList.remove('hidden');
-        statusMsg.className = "text-sm text-center text-green-600 font-semibold mt-4 bg-green-50 p-3 rounded-lg border border-green-100";
+        btn.classList.add("hidden");
+        statusMsg.className = "text-sm text-center text-green-600 font-semibold bg-green-50 p-3 rounded-lg border border-green-100";
         statusMsg.textContent = "✅ Thank you! Your report has been recorded.";
-        
+        statusMsg.classList.remove("hidden");
         setTimeout(() => window.close(), 2500);
       } catch (err) {
         btn.disabled = false;
         btn.innerHTML = `<span>Submit Report</span>`;
-        statusMsg.classList.remove('hidden');
-        statusMsg.className = "text-sm text-center text-red-600 font-semibold mt-4 bg-red-50 p-3 rounded-lg border border-red-100";
+        statusMsg.className = "text-sm text-center text-red-600 font-semibold bg-red-50 p-3 rounded-lg border border-red-100";
         statusMsg.textContent = "❌ Failed to submit. Please try again.";
+        statusMsg.classList.remove("hidden");
       }
     });
   </script>
