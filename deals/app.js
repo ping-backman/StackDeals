@@ -1,5 +1,5 @@
 // app.js
-const WORKER_URL = "https://api2.getstackdeals.xyz/"; // REPLACE WITH YOUR ACTUAL WORKER URL
+const WORKER_URL = "https://api2.getstackdeals.xyz"; // REPLACE WITH YOUR ACTUAL WORKER URL
 
 // State
 let dealsData = [];
