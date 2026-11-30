@@ -3,73 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StackDeals | Verified Daily Deals & Giveaways</title>
-  <meta name="description" content="Verified daily US Amazon price drops, promo codes, and exclusive giveaways." />
+  <title>StackDeals Finds | Verified Daily Amazon Deals & Promo Codes</title>
+  <meta name="description" content="Verified daily US Amazon price drops, exclusive promo codes, and StackDeals giveaways." />
   
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    /* Smooth highlight animation for shared links */
+    /* Hide scrollbar for category pills on mobile */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
     @keyframes highlight-pulse {
       0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
       70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
       100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
     }
-    .deal-highlight {
-      animation: highlight-pulse 2s ease-out;
-      border: 2px solid #3b82f6;
-    }
+    .deal-highlight { animation: highlight-pulse 2s ease-out; border: 2px solid #3b82f6 !important; }
   </style>
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen">
+<body class="text-slate-800 min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">S</div>
-        <h1 class="text-xl font-bold tracking-tight text-gray-900">Stack<span class="text-blue-600">Deals</span></h1>
-      </div>
-      <a href="https://getstackdeals.xyz" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">
-        ← Back to Main Site & Giveaways
+      <a href="https://deals.getstackdeals.xyz" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-extrabold text-lg shadow-md">S</div>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Stack<span class="text-blue-600">Deals</span> <span class="text-slate-400 font-medium text-sm hidden sm:inline">Finds</span></h1>
+      </a>
+      <a href="https://getstackdeals.xyz" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-1">
+        <span class="hidden sm:inline">Enter $250 Giveaway</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
       </a>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
     
-    <!-- Filters / Header Info -->
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-2xl font-bold text-gray-900">Today's Verified Deals</h2>
-      <span id="last-updated" class="text-sm text-gray-500">Updating...</span>
+    <!-- Page Title & Meta -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">🔥 Public Amazon Finds</h2>
+        <p class="text-sm text-slate-500 mt-1">Hand-verified price drops, glitches, and promo codes.</p>
+      </div>
+      <span id="last-updated" class="text-xs font-medium text-slate-400 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">Loading deals...</span>
+    </div>
+
+    <!-- Toolbar: Categories + Search -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 mb-6 flex flex-col md:flex-row gap-3 items-center">
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex overflow-x-auto hide-scrollbar gap-2 w-full md:w-auto flex-grow">
+        <button class="category-btn active shrink-0" data-cat="All">All Deals</button>
+        <!-- JS will inject dynamic categories here -->
+      </div>
+      
+      <!-- Search -->
+      <div class="relative w-full md:w-64 shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        <input type="text" id="search-input" placeholder="Search brands, items, codes..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" />
+      </div>
     </div>
 
     <!-- Deals Grid -->
-    <div id="deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div id="deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
       <!-- Loading State -->
-      <div class="col-span-full flex flex-col items-center justify-center py-20 text-gray-500">
+      <div class="col-span-full flex flex-col items-center justify-center py-20 text-slate-500">
         <svg class="animate-spin h-8 w-8 text-blue-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
-        <p>Loading verified deals...</p>
-      </div any>
+        <p class="font-semibold">Curating today's best deals...</p>
+      </div>
     </div>
   </main>
 
-  <!-- Toast Notification Container -->
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      <p>© 2026 StackDeals. Prices & promo codes change rapidly. As an affiliate partner, we may earn from qualifying purchases at no extra cost to you.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+  <style>
+    .category-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .category-btn:hover { background: #e2e8f0; }
+    .category-btn.active {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+  </style>
 
   <script src="app.js"></script>
 </body>
