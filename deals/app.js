@@ -1,267 +1,400 @@
-// app.js
+// app.js — StackDeals Finds
 const WORKER_URL = "https://api2.getstackdeals.xyz"; // NO trailing slash
 
-let allDeals = [];
-let activeCategory = "All";
-const votedDeals = new Set(JSON.parse(localStorage.getItem('votedDeals') || '[]'));
+const $ = (id) => document.getElementById(id);
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await fetchDeals();
-  handleSharedLinkHighlight();
+const ICONS = {
+  thumb: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" /></svg>`,
+  flag: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`,
+  clock: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  note: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>`,
+  noImage: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`
+};
+
+let allDeals = [];
+const dealsById = new Map();
+let activeCategory = "All";
+let searchQuery = "";
+let sortBy = "featured";
+let updatedAtText = "";
+let impressionObserver = null;
+const seenImpressions = new Set();
+const votedDeals = new Set(JSON.parse(localStorage.getItem("votedDeals") || "[]"));
+
+// Capture giveaway session if passed through from the main site
+const sdSession = (() => {
+  const p = new URLSearchParams(location.search);
+  if (p.get("session")) localStorage.setItem("sd_session", p.get("session"));
+  return localStorage.getItem("sd_session") || "";
+})();
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Mobile menu
+  const menuBtn = $("menu-btn"), mobileMenu = $("mobile-menu");
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("hidden") === false;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobileMenu.addEventListener("click", (e) => {
+      if (e.target.closest("a")) mobileMenu.classList.add("hidden");
+    });
+  }
+
+  // Search & sort
+  $("search-input").addEventListener("input", (e) => { searchQuery = e.target.value.toLowerCase().trim(); renderDeals(); });
+  $("sort-select").addEventListener("change", (e) => { sortBy = e.target.value; renderDeals(); });
+
+  // Card interactions (event delegation — no inline handlers)
+  $("deals-grid").addEventListener("click", (e) => {
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    const card = e.target.closest("article[data-id]");
+    const id = card ? card.dataset.id : "";
+    if (!id) return;
+    const action = el.dataset.action;
+    if (action === "cta") { trackClick(id); return; } // allow default navigation
+    if (action === "copy") { e.preventDefault(); copyCode(el); return; }
+    if (action === "like") { handleUpvote(id, el); return; }
+    if (action === "share") { openShareModal(id); return; }
+    if (action === "report") { openReportPage(id, el.dataset.asin || ""); }
+  });
+
+  // Share modal
+  $("share-close").addEventListener("click", closeShareModal);
+  $("share-overlay").addEventListener("click", closeShareModal);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeShareModal(); });
+  $("share-copy").addEventListener("click", async () => {
+    const ok = await copyText($("share-url").value);
+    setShareCopyState(ok);
+    if (ok) showToast("Share link copied!");
+  });
+  $("share-copy-anchor").addEventListener("click", async () => {
+    const id = $("share-modal").dataset.dealId || "";
+    const url = `${location.origin}${location.pathname}#deal-${id}`;
+    const ok = await copyText(url);
+    showToast(ok ? "In-page link copied!" : "Failed to copy link.", !ok);
+    closeShareModal();
+  });
+
+  window.addEventListener("hashchange", highlightDeal);
+  fetchDeals();
 });
 
 async function fetchDeals() {
   try {
     const res = await fetch(`${WORKER_URL}/api/deals/public`);
-    if (!res.ok) throw new Error('Failed to fetch deals');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    
     allDeals = data.deals || [];
-    document.getElementById('last-updated').textContent = 
-      `Updated: ${new Date(data.updated_at).toLocaleString()}`;
-    
+    dealsById.clear();
+    allDeals.forEach(d => dealsById.set(String(d.id), d));
+    const t = new Date(data.updated_at);
+    updatedAtText = isNaN(t) ? "just now" : t.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
     renderCategoryPills();
     renderDeals();
+    highlightDeal();
   } catch (err) {
-    console.error('Error fetching deals:', err);
-    document.getElementById('deals-grid').innerHTML = `
-      <div class="col-span-full text-center py-20 text-red-600">
-        <p class="font-semibold">Failed to load deals.</p>
-      </div>
-    `;
+    console.error("Error fetching deals:", err);
+    $("deals-grid").innerHTML = `<div class="col-span-full text-center py-20 text-red-600"><p class="font-semibold">Failed to load deals.</p><p class="text-sm text-slate-500">Please refresh and try again.</p></div>`;
+    $("last-updated").textContent = "Connection error";
   }
 }
 
 function renderCategoryPills() {
-  const container = document.getElementById('category-pills');
+  const container = $("category-pills");
   container.innerHTML = `<button class="category-btn active shrink-0" data-cat="All">All Deals</button>`;
-  
   const categories = [...new Set(allDeals.map(d => d.category).filter(Boolean))].sort();
   categories.forEach(cat => {
-    const btn = document.createElement('button');
-    btn.className = 'category-btn shrink-0';
+    const btn = document.createElement("button");
+    btn.className = "category-btn shrink-0";
     btn.dataset.cat = cat;
     btn.textContent = cat;
     container.appendChild(btn);
   });
-
-  container.querySelectorAll('.category-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.cat;
-      container.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderDeals();
-    });
+  container.addEventListener("click", (e) => {
+    const btn = e.target.closest(".category-btn");
+    if (!btn) return;
+    activeCategory = btn.dataset.cat;
+    container.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDeals();
   });
 }
 
 function renderDeals() {
-  const grid = document.getElementById('deals-grid');
-  let filtered = activeCategory === "All" ? allDeals : allDeals.filter(d => d.category === activeCategory);
+  let filtered = activeCategory === "All" ? [...allDeals] : allDeals.filter(d => d.category === activeCategory);
+  if (searchQuery) {
+    filtered = filtered.filter(d =>
+      (d.title || "").toLowerCase().includes(searchQuery) ||
+      (d.promo_code || "").toLowerCase().includes(searchQuery) ||
+      (d.category || "").toLowerCase().includes(searchQuery)
+    );
+  }
+  if (sortBy === "discount") filtered.sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0));
+  else if (sortBy === "likes") filtered.sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
+  else if (sortBy === "price_asc") filtered.sort((a, b) => (a.sale_price ?? 99999) - (b.sale_price ?? 99999));
 
-  if (filtered.length === 0) {
+  $("last-updated").textContent = `${filtered.length} of ${allDeals.length} deals · Updated ${updatedAtText}`;
+
+  const grid = $("deals-grid");
+  if (!filtered.length) {
     grid.innerHTML = `<div class="col-span-full text-center py-20 text-slate-500">No deals match your filters right now.</div>`;
     return;
   }
 
-  grid.innerHTML = '';
+  grid.innerHTML = filtered.map(cardHTML).join("");
 
-  filtered.forEach(deal => {
-    const card = document.createElement('article');
-    card.id = `deal-${deal.id}`;
-    // Strict compact card layout
-    card.className = "bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col h-full shadow-sm hover:shadow-md transition-shadow duration-200";
-    
-    const targetUrl = deal.clean_amazon_url || deal.source_url || '#';
-    const isDead = deal.is_dead === 1 || deal.dead_reports >= 3;
-
-    // a) Category & b) Image (touching inner margins, minimal padding)
-    let imageHtml = `
-      <div class="relative bg-white h-40 flex items-center justify-center p-3 border-b border-slate-100">
-        <span class="absolute top-2 left-2 bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide z-10 shadow-sm">
-          ${escapeHtml(deal.category || 'Deal')}
-        </span>
-        ${isDead ? `<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10 shadow-sm">EXPIRED</span>` : ''}
-        
-        ${deal.image_url ? `
-          <img src="${escapeHtml(deal.image_url)}" alt="${escapeHtml(deal.title)}" 
-               class="max-h-full max-w-full object-contain" loading="lazy" 
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="hidden absolute inset-0 items-center justify-center text-slate-400 text-xs flex-col gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <span>No Image</span>
-          </div>
-        ` : `
-          <div class="flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <span>No Image Available</span>
-          </div>
-        `}
-      </div>
-    `;
-
-    // c) Title
-    const titleHtml = `<h3 class="text-sm font-semibold text-slate-900 leading-tight line-clamp-2 px-3 pt-3">${escapeHtml(deal.title)}</h3>`;
-
-    // d) Amounts: Sale (black), Reg (strike), Save (green), % (amber)
-    const pct = deal.discount_pct ? `${Math.round(deal.discount_pct)}% OFF` : '';
-    const saveText = deal.saved_amount ? `Save $${Number(deal.saved_amount).toFixed(2)}` : '';
-    
-    const pricingHtml = `
-      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 px-3 mt-2">
-        <span class="text-xl font-extrabold text-slate-900">$${Number(deal.sale_price).toFixed(2)}</span>
-        ${deal.regular_price ? `<span class="text-xs text-slate-400 line-through">$${Number(deal.regular_price).toFixed(2)}</span>` : ''}
-        ${saveText ? `<span class="text-xs font-bold text-green-600">${saveText}</span>` : ''}
-        ${pct ? `<span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-100 px-1.5 py-0.5 rounded">${pct}</span>` : '' }
-      </div>
-    `;
-
-    // e) Code (tightly between pricing and CTA)
-    let codeHtml = '';
-    if (deal.promo_code) {
-      codeHtml = `
-        <div class="mx-3 mt-3 bg-slate-50 border border-dashed border-slate-300 rounded-md p-1.5 flex justify-between items-center gap-2">
-          <span class="font-mono text-xs font-bold text-slate-700 truncate pl-1">${escapeHtml(deal.promo_code)}</span>
-          <button onclick="copyCode('${escapeHtml(deal.promo_code)}', this)" class="bg-slate-800 text-white text-[10px] font-bold px-2.5 py-1 rounded hover:bg-slate-700 transition-colors shrink-0">Copy</button>
-        </div>
-      `;
-    } else if (deal.clip_coupon_text) {
-      codeHtml = `
-        <div class="mx-3 mt-3 bg-green-50 border border-green-200 rounded-md p-1.5 text-center">
-          <span class="text-[11px] font-bold text-green-800">🎟️ ${escapeHtml(deal.clip_coupon_text)}</span>
-        </div>
-      `;
-    }
-
-    // Expiry hint (subtle, above CTA)
-    const expiryHtml = deal.expiry_hint ? `<div class="px-3 mt-2 text-[11px] text-slate-500 flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>${escapeHtml(deal.expiry_hint)}</div>` : '';
-
-    // f) CTA (Full width)
-    const ctaHtml = `
-      <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${deal.id}')" class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 text-center mt-3 transition-colors">
-        Get Deal on Amazon
-      </a>
-    `;
-
-    // g) Engagement (Small height bar below CTA)
-    const hasVoted = votedDeals.has(deal.id);
-    const upvoteClass = hasVoted ? 'text-blue-600 bg-blue-50' : 'text-slate-500 hover:text-blue-600 hover:bg-slate-100';
-    
-    const engagementHtml = `
-      <div class="bg-slate-50 border-t border-slate-100 px-3 py-2 flex items-center justify-between text-xs mt-auto">
-        <button onclick="handleUpvote('${deal.id}', this)" class="flex items-center gap-1 font-semibold px-2 py-1 rounded transition-colors ${upvoteClass}" data-deal-id="${deal.id}">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" /></svg>
-          <span class="vote-count">${deal.upvotes || 0}</span>
-        </button>
-        
-        <button onclick="shareDeal('${deal.id}')" class="flex items-center gap-1 font-semibold text-slate-500 hover:text-blue-600 transition-colors px-2 py-1 rounded hover:bg-slate-100">
-          Share
-        </button>
-        
-        <button onclick="openReportPage('${deal.id}', '${deal.asin || ''}')" class="flex items-center gap-1 font-semibold text-slate-500 hover:text-red-600 transition-colors px-2 py-1 rounded hover:bg-slate-100" title="Report expired code or price jump">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-        </button>
-      </div>
-    `;
-
-    card.innerHTML = imageHtml + titleHtml + pricingHtml + codeHtml + expiryHtml + ctaHtml + engagementHtml;
-    grid.appendChild(card);
-    setupImpressionTracking(card, deal.id);
-  });
-}
-
-// --- Interaction Handlers ---
-
-function handleUpvote(dealId, btn) {
-  if (votedDeals.has(dealId)) return;
-  votedDeals.add(dealId);
-  localStorage.setItem('votedDeals', JSON.stringify(Array.from(votedDeals)));
-  
-  const countSpan = btn.querySelector('.vote-count');
-  countSpan.textContent = parseInt(countSpan.textContent) + 1;
-  btn.classList.remove('text-slate-500', 'hover:text-blue-600', 'hover:bg-slate-100');
-  btn.classList.add('text-blue-600', 'bg-blue-50');
-
-  fetch(`${WORKER_URL}/api/deals/like`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ deal_id: dealId })
-  }).catch(err => console.error('Upvote failed:', err));
-}
-
-function copyCode(text, btn) {
-  navigator.clipboard.writeText(text).then(() => {
-    const originalText = btn.textContent;
-    btn.textContent = "Copied!";
-    btn.classList.remove('bg-slate-800', 'hover:bg-slate-700');
-    btn.classList.add('bg-green-600');
-    setTimeout(() => { 
-      btn.textContent = originalText; 
-      btn.classList.remove('bg-green-600');
-      btn.classList.add('bg-slate-800', 'hover:bg-slate-700');
-    }, 2000);
-    showToast(`Code "${text}" copied!`);
-  }).catch(() => showToast('Failed to copy code.', true));
-}
-
-function shareDeal(dealId) {
-  const url = `${window.location.origin}${window.location.pathname}#deal-${dealId}`;
-  navigator.clipboard.writeText(url).then(() => {
-    // Show a toast that explicitly displays the link so the user knows what was copied
-    showToast(`Link copied: ${url}`);
-  });
-}
-
-function openReportPage(dealId, asin) {
-  window.open(`report.html?id=${encodeURIComponent(dealId)}&asin=${encodeURIComponent(asin)}`, '_blank', 'width=500,height=600');
-}
-
-function trackClick(dealId) {
-  const data = JSON.stringify({ deal_id: dealId, type: 'click' });
-  navigator.sendBeacon(`${WORKER_URL}/api/analytics`, data);
-}
-
-function setupImpressionTracking(element, dealId) {
-  const observer = new IntersectionObserver((entries) => {
+  // One shared observer; disconnect old targets on re-render to avoid leaks
+  if (impressionObserver) impressionObserver.disconnect();
+  impressionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const data = JSON.stringify({ deal_id: dealId, type: 'impression' });
-        navigator.sendBeacon(`${WORKER_URL}/api/analytics`, data);
-        observer.unobserve(element);
+      if (!entry.isIntersecting) return;
+      const id = entry.target.dataset.id;
+      if (!seenImpressions.has(id)) {
+        seenImpressions.add(id);
+        beacon({ deal_id: id, type: "impression" });
       }
+      impressionObserver.unobserve(entry.target);
     });
   }, { threshold: 0.5 });
-  observer.observe(element);
+  grid.querySelectorAll("article[data-id]").forEach(el => {
+    if (!seenImpressions.has(el.dataset.id)) impressionObserver.observe(el);
+  });
 }
 
-function handleSharedLinkHighlight() {
-  if (window.location.hash) {
-    const dealId = window.location.hash.replace('#deal-', '');
-    const element = document.getElementById(`deal-${dealId}`);
-    if (element) {
-      setTimeout(() => {
-        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        element.classList.add('deal-highlight');
-        setTimeout(() => element.classList.remove('deal-highlight'), 2000);
-      }, 500);
-    }
+function cardHTML(deal) {
+  const id = String(deal.id);
+  const eid = escapeHtml(id);
+  const url = escapeHtml(deal.clean_amazon_url || deal.source_url || "#");
+  const dead = Number(deal.is_dead) === 1;
+  const reports = Number(deal.dead_reports) || 0;
+
+  const sale = fmtMoney(deal.sale_price);
+  const reg = fmtMoney(deal.regular_price);
+  let savedVal = deal.saved_amount;
+  if (savedVal == null && Number.isFinite(+deal.regular_price) && Number.isFinite(+deal.sale_price)) {
+    savedVal = +deal.regular_price - +deal.sale_price;
+  }
+  const saved = fmtMoney(savedVal);
+  const pct = Number(deal.discount_pct) > 0 ? `${Math.round(deal.discount_pct)}% OFF` : "";
+
+  // Right-side image badge: EXPIRED > report warning > editorial badge
+  let rightBadge = "";
+  if (dead) rightBadge = `<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10 shadow-sm">Expired</span>`;
+  else if (reports > 0) rightBadge = `<span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded z-10 shadow-sm" title="${reports} community report(s)">⚠ ${reports}</span>`;
+  else if (deal.badge) rightBadge = `<span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10 shadow-sm">${escapeHtml(deal.badge)}</span>`;
+
+  const imageInner = deal.image_url
+    ? `<img src="${escapeHtml(deal.image_url)}" alt="${escapeHtml(deal.title)}" class="max-h-full max-w-full object-contain ${dead ? "opacity-60" : ""}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+       <div class="hidden absolute inset-0 items-center justify-center text-slate-400 text-xs flex-col gap-1">${ICONS.noImage}<span>No Image</span></div>`
+    : `<div class="flex flex-col items-center justify-center text-slate-400 text-xs gap-1">${ICONS.noImage}<span>No Image Available</span></div>`;
+
+  // Notes/expiry: slim meta line under title (note only here if not shown as its own box)
+  const noteInBox = !deal.promo_code && !!deal.clip_coupon_text;
+  const metaBits = [];
+  if (deal.expiry_hint) metaBits.push(`<span class="flex items-center gap-1 min-w-0">${ICONS.clock}<span class="truncate">${escapeHtml(deal.expiry_hint)}</span></span>`);
+  if (!noteInBox && deal.clip_coupon_text) metaBits.push(`<span class="flex items-center gap-1 min-w-0">${ICONS.note}<span class="truncate">${escapeHtml(deal.clip_coupon_text)}</span></span>`);
+  const metaHtml = metaBits.length
+    ? `<div class="px-3 mt-1 flex items-center gap-3 text-[11px] text-slate-500 overflow-hidden" title="${escapeHtml([deal.expiry_hint, deal.clip_coupon_text].filter(Boolean).join(" · "))}">${metaBits.join("")}</div>`
+    : "";
+
+  let codeHtml = "";
+  if (deal.promo_code) {
+    codeHtml = `
+      <div class="mx-3 mt-2 bg-slate-50 border border-dashed border-slate-300 rounded-md p-1.5 flex justify-between items-center gap-2">
+        <span class="font-mono text-xs font-bold text-slate-700 truncate pl-1">${escapeHtml(deal.promo_code)}</span>
+        <button data-action="copy" data-code="${escapeHtml(deal.promo_code)}" class="bg-slate-800 text-white text-[10px] font-bold px-2.5 py-1 rounded hover:bg-slate-700 transition-colors shrink-0">Copy</button>
+      </div>`;
+  } else if (noteInBox) {
+    codeHtml = `
+      <div class="mx-3 mt-2 bg-green-50 border border-green-200 rounded-md p-1.5 text-center">
+        <span class="text-[11px] font-bold text-green-800">🎟️ ${escapeHtml(deal.clip_coupon_text)}</span>
+      </div>`;
+  }
+
+  const ctaHtml = dead
+    ? `<div class="w-full bg-slate-200 text-slate-500 text-sm font-bold py-2.5 text-center mt-3 cursor-not-allowed select-none">Deal Expired</div>`
+    : `<a href="${url}" target="_blank" rel="nofollow sponsored noopener noreferrer" data-action="cta" class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 text-center mt-3 transition-colors">Get Deal on Amazon</a>`;
+
+  const hasVoted = votedDeals.has(id);
+  const likeClass = hasVoted ? "text-blue-600 bg-blue-50" : "text-slate-500 hover:text-blue-600 hover:bg-slate-100";
+
+  return `
+  <article data-id="${eid}" id="deal-${eid}" class="deal-card bg-white rounded-xl overflow-hidden flex flex-col h-full">
+    <div class="relative bg-white h-40 flex items-center justify-center p-3 border-b border-slate-100">
+      <span class="absolute top-2 left-2 bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide z-10 shadow-sm">${escapeHtml(deal.category || "Deal")}</span>
+      ${rightBadge}
+      ${imageInner}
+    </div>
+
+    <div class="flex-grow flex flex-col">
+      <a href="${url}" target="_blank" rel="nofollow sponsored noopener noreferrer" data-action="cta" class="block px-3 pt-3 group">
+        <h3 class="text-sm font-semibold text-slate-900 leading-tight line-clamp-2 group-hover:text-blue-600 transition-colors">${escapeHtml(deal.title)}</h3>
+      </a>
+      ${metaHtml}
+      <div class="px-3 mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span class="text-xl font-extrabold text-slate-900">${sale || "See price"}</span>
+        ${reg ? `<span class="text-xs text-slate-400 line-through">${reg}</span>` : ""}
+        ${saved ? `<span class="text-xs font-bold text-emerald-600">Save ${saved}</span>` : ""}
+        ${pct ? `<span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">${pct}</span>` : ""}
+      </div>
+      ${codeHtml}
+    </div>
+
+    ${ctaHtml}
+
+    <div class="bg-slate-50 border-t border-slate-100 px-3 py-2 flex items-center justify-between text-xs">
+      <button data-action="like" aria-label="Like deal" class="flex items-center gap-1 font-semibold px-2 py-1 rounded transition-colors ${likeClass}">
+        ${ICONS.thumb}<span class="vote-count">${Number(deal.upvotes) || 0}</span>
+      </button>
+      <button data-action="share" aria-label="Share deal" class="font-semibold text-slate-500 hover:text-blue-600 transition-colors px-2 py-1 rounded hover:bg-slate-100">Share</button>
+      <button data-action="report" data-asin="${escapeHtml(deal.asin || "")}" aria-label="Report dead deal" title="Report expired code or price jump" class="flex items-center font-semibold text-slate-500 hover:text-red-600 transition-colors px-2 py-1 rounded hover:bg-slate-100">${ICONS.flag}</button>
+    </div>
+  </article>`;
+}
+
+// --- Interactions ---
+
+function handleUpvote(id, btn) {
+  if (votedDeals.has(id)) return;
+  votedDeals.add(id);
+  localStorage.setItem("votedDeals", JSON.stringify([...votedDeals]));
+  const countSpan = btn.querySelector(".vote-count");
+  countSpan.textContent = parseInt(countSpan.textContent) + 1;
+  btn.classList.remove("text-slate-500", "hover:text-blue-600", "hover:bg-slate-100");
+  btn.classList.add("text-blue-600", "bg-blue-50");
+
+  fetch(`${WORKER_URL}/api/deals/like`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ deal_id: id, session: sdSession })
+  }).then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); })
+    .catch(() => {
+      // Roll back optimistic UI on failure
+      votedDeals.delete(id);
+      localStorage.setItem("votedDeals", JSON.stringify([...votedDeals]));
+      countSpan.textContent = Math.max(0, parseInt(countSpan.textContent) - 1);
+      btn.classList.add("text-slate-500", "hover:text-blue-600", "hover:bg-slate-100");
+      btn.classList.remove("text-blue-600", "bg-blue-50");
+      showToast("Couldn't save your like. Try again.", true);
+    });
+}
+
+async function copyCode(btn) {
+  const code = btn.dataset.code || "";
+  const ok = await copyText(code);
+  if (!ok) { showToast("Failed to copy code.", true); return; }
+  btn.textContent = "Copied!";
+  btn.classList.remove("bg-slate-800", "hover:bg-slate-700");
+  btn.classList.add("bg-green-600");
+  setTimeout(() => {
+    btn.textContent = "Copy";
+    btn.classList.remove("bg-green-600");
+    btn.classList.add("bg-slate-800", "hover:bg-slate-700");
+  }, 2000);
+  showToast(`Code "${code}" copied!`);
+}
+
+function openShareModal(id) {
+  const deal = dealsById.get(id);
+  const modal = $("share-modal");
+  modal.dataset.dealId = id;
+  $("share-title").textContent = deal ? deal.title : "Share this deal";
+  const url = `${WORKER_URL}/s/${encodeURIComponent(id)}`;
+  $("share-url").value = url;
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  $("share-url").select();
+  copyText(url).then(setShareCopyState); // auto-copy on open
+}
+
+function setShareCopyState(ok) {
+  const btn = $("share-copy");
+  if (ok) {
+    btn.textContent = "Copied ✓";
+    btn.classList.remove("bg-blue-600", "hover:bg-blue-700");
+    btn.classList.add("bg-green-600");
+    setTimeout(() => {
+      btn.textContent = "Copy";
+      btn.classList.remove("bg-green-600");
+      btn.classList.add("bg-blue-600", "hover:bg-blue-700");
+    }, 2000);
+  } else {
+    btn.textContent = "Copy";
   }
 }
 
-function showToast(message, isError = false) {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  toast.className = `max-w-xs px-4 py-3 rounded-lg shadow-lg text-xs font-medium text-white transform transition-all duration-300 translate-y-10 opacity-0 ${isError ? 'bg-red-600' : 'bg-slate-900'}`;
-  toast.textContent = message;
-  container.appendChild(toast);
-  requestAnimationFrame(() => toast.classList.remove('translate-y-10', 'opacity-0'));
-  setTimeout(() => {
-    toast.classList.add('translate-y-10', 'opacity-0');
-    setTimeout(() => toast.remove(), 300);
-  }, 3500);
+function closeShareModal() {
+  const modal = $("share-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
 }
 
-function escapeHtml(unsafe) {
-  if (!unsafe) return '';
-  return unsafe.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+function openReportPage(id, asin) {
+  window.open(`report.html?id=${encodeURIComponent(id)}&asin=${encodeURIComponent(asin)}`, "_blank", "width=500,height=640");
+}
+
+function trackClick(id) { beacon({ deal_id: id, type: "click" }); }
+
+function beacon(payload) {
+  const data = JSON.stringify(payload);
+  const endpoint = `${WORKER_URL}/api/analytics`;
+  if (navigator.sendBeacon) navigator.sendBeacon(endpoint, data);
+  else fetch(endpoint, { method: "POST", body: data, keepalive: true }).catch(() => {});
+}
+
+function highlightDeal() {
+  if (!location.hash.startsWith("#deal-")) return;
+  const id = location.hash.slice(6);
+  const el = document.getElementById(`deal-${id}`);
+  if (!el) return;
+  setTimeout(() => {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("deal-highlight");
+    setTimeout(() => el.classList.remove("deal-highlight"), 2000);
+  }, 300);
+}
+
+// --- Utilities ---
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (_) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (_) { return false; }
+}
+
+function fmtMoney(n) {
+  const v = Number(n);
+  return Number.isFinite(v) && n != null && n !== "" ? `$${v.toFixed(2)}` : "";
+}
+
+function showToast(message, isError = false) {
+  const container = $("toast-container");
+  const toast = document.createElement("div");
+  toast.className = `max-w-xs px-4 py-3 rounded-lg shadow-lg text-xs font-medium text-white transform transition-all duration-300 translate-y-10 opacity-0 ${isError ? "bg-red-600" : "bg-slate-900"}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.remove("translate-y-10", "opacity-0"));
+  setTimeout(() => {
+    toast.classList.add("translate-y-10", "opacity-0");
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
 }
