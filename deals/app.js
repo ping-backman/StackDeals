@@ -1,4 +1,3 @@
-// app.js — StackDeals Finds
 const WORKER_URL = "https://api2.getstackdeals.xyz"; // NO trailing slash
 
 const $ = (id) => document.getElementById(id);
@@ -21,7 +20,6 @@ let impressionObserver = null;
 const seenImpressions = new Set();
 const votedDeals = new Set(JSON.parse(localStorage.getItem("votedDeals") || "[]"));
 
-// Capture giveaway session if passed through from the main site
 const sdSession = (() => {
   const p = new URLSearchParams(location.search);
   if (p.get("session")) localStorage.setItem("sd_session", p.get("session"));
@@ -29,23 +27,18 @@ const sdSession = (() => {
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile menu
   const menuBtn = $("menu-btn"), mobileMenu = $("mobile-menu");
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener("click", () => {
       const open = mobileMenu.classList.toggle("hidden") === false;
       menuBtn.setAttribute("aria-expanded", String(open));
     });
-    mobileMenu.addEventListener("click", (e) => {
-      if (e.target.closest("a")) mobileMenu.classList.add("hidden");
-    });
+    mobileMenu.addEventListener("click", (e) => { if (e.target.closest("a")) mobileMenu.classList.add("hidden"); });
   }
 
-  // Search & sort
   $("search-input").addEventListener("input", (e) => { searchQuery = e.target.value.toLowerCase().trim(); renderDeals(); });
   $("sort-select").addEventListener("change", (e) => { sortBy = e.target.value; renderDeals(); });
 
-  // Card interactions (event delegation — no inline handlers)
   $("deals-grid").addEventListener("click", (e) => {
     const el = e.target.closest("[data-action]");
     if (!el) return;
@@ -53,14 +46,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = card ? card.dataset.id : "";
     if (!id) return;
     const action = el.dataset.action;
-    if (action === "cta") { trackClick(id); return; } // allow default navigation
+    if (action === "cta") { trackClick(id); return; }
     if (action === "copy") { e.preventDefault(); copyCode(el); return; }
     if (action === "like") { handleUpvote(id, el); return; }
     if (action === "share") { openShareModal(id); return; }
     if (action === "report") { openReportPage(id, el.dataset.asin || ""); }
   });
 
-  // Share modal
   $("share-close").addEventListener("click", closeShareModal);
   $("share-overlay").addEventListener("click", closeShareModal);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeShareModal(); });
@@ -122,6 +114,21 @@ function renderCategoryPills() {
   });
 }
 
+function formatExpiry(expiryDateStr, expiryHint) {
+  if (!expiryDateStr && !expiryHint) return "";
+  if (expiryDateStr) {
+    const expiry = new Date(expiryDateStr);
+    const now = new Date();
+    const diffDays = Math.ceil((expiry - now) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) return "Expired";
+    if (diffDays === 0) return "Ends today";
+    if (diffDays === 1) return "Ends tomorrow";
+    if (diffDays <= 7) return `Ends in ${diffDays} days`;
+    return `Expires ${expiry.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+  }
+  return expiryHint;
+}
+
 function renderDeals() {
   let filtered = activeCategory === "All" ? [...allDeals] : allDeals.filter(d => d.category === activeCategory);
   if (searchQuery) {
@@ -145,7 +152,6 @@ function renderDeals() {
 
   grid.innerHTML = filtered.map(cardHTML).join("");
 
-  // One shared observer; disconnect old targets on re-render to avoid leaks
   if (impressionObserver) impressionObserver.disconnect();
   impressionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -179,7 +185,6 @@ function cardHTML(deal) {
   const saved = fmtMoney(savedVal);
   const pct = Number(deal.discount_pct) > 0 ? `${Math.round(deal.discount_pct)}% OFF` : "";
 
-  // Right-side image badge: EXPIRED > report warning > editorial badge
   let rightBadge = "";
   if (dead) rightBadge = `<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10 shadow-sm">Expired</span>`;
   else if (reports > 0) rightBadge = `<span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded z-10 shadow-sm" title="${reports} community report(s)">⚠ ${reports}</span>`;
@@ -190,10 +195,10 @@ function cardHTML(deal) {
        <div class="hidden absolute inset-0 items-center justify-center text-slate-400 text-xs flex-col gap-1">${ICONS.noImage}<span>No Image</span></div>`
     : `<div class="flex flex-col items-center justify-center text-slate-400 text-xs gap-1">${ICONS.noImage}<span>No Image Available</span></div>`;
 
-  // Notes/expiry: slim meta line under title (note only here if not shown as its own box)
+  const smartExpiry = formatExpiry(deal.expiry_date, deal.expiry_hint);
   const noteInBox = !deal.promo_code && !!deal.clip_coupon_text;
   const metaBits = [];
-  if (deal.expiry_hint) metaBits.push(`<span class="flex items-center gap-1 min-w-0">${ICONS.clock}<span class="truncate">${escapeHtml(deal.expiry_hint)}</span></span>`);
+  if (smartExpiry) metaBits.push(`<span class="flex items-center gap-1 min-w-0 ${smartExpiry === 'Expired' || smartExpiry === 'Ends today' ? 'text-red-600 font-semibold' : ''}">${ICONS.clock}<span class="truncate">${escapeHtml(smartExpiry)}</span></span>`);
   if (!noteInBox && deal.clip_coupon_text) metaBits.push(`<span class="flex items-center gap-1 min-w-0">${ICONS.note}<span class="truncate">${escapeHtml(deal.clip_coupon_text)}</span></span>`);
   const metaHtml = metaBits.length
     ? `<div class="px-3 mt-1 flex items-center gap-3 text-[11px] text-slate-500 overflow-hidden" title="${escapeHtml([deal.expiry_hint, deal.clip_coupon_text].filter(Boolean).join(" · "))}">${metaBits.join("")}</div>`
@@ -254,8 +259,6 @@ function cardHTML(deal) {
   </article>`;
 }
 
-// --- Interactions ---
-
 function handleUpvote(id, btn) {
   if (votedDeals.has(id)) return;
   votedDeals.add(id);
@@ -271,7 +274,6 @@ function handleUpvote(id, btn) {
     body: JSON.stringify({ deal_id: id, session: sdSession })
   }).then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); })
     .catch(() => {
-      // Roll back optimistic UI on failure
       votedDeals.delete(id);
       localStorage.setItem("votedDeals", JSON.stringify([...votedDeals]));
       countSpan.textContent = Math.max(0, parseInt(countSpan.textContent) - 1);
@@ -306,7 +308,7 @@ function openShareModal(id) {
   modal.classList.remove("hidden");
   modal.classList.add("flex");
   $("share-url").select();
-  copyText(url).then(setShareCopyState); // auto-copy on open
+  copyText(url).then(setShareCopyState);
 }
 
 function setShareCopyState(ok) {
@@ -355,8 +357,6 @@ function highlightDeal() {
     setTimeout(() => el.classList.remove("deal-highlight"), 2000);
   }, 300);
 }
-
-// --- Utilities ---
 
 async function copyText(text) {
   try {
