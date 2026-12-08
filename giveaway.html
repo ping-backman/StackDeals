@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
 <title>Giveaway | StackDeals</title>
 <meta name="description" content="Enter this StackDeals giveaway free. Daily check-ins, bonus tasks and referrals stack your entries.">
 <meta name="robots" content="index,follow">
@@ -10,251 +11,329 @@
 <meta property="og:site_name" content="StackDeals">
 <meta property="og:title" content="Free Giveaway | StackDeals">
 <meta property="og:description" content="No purchase necessary. Stack entries daily and win.">
+<meta property="og:image" content="">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
 <style>
 :root{
-  --bg:#f4f7fc; --card:#fff; --line:#e3e8f2; --line2:#cfd8ea;
-  --ink:#0d1226; --body:#4a5570; --muted:#7b86a3;
+  --bg:#f3f6fc; --card:#fff; --line:#e2e8f4; --line2:#ccd6ea;
+  --ink:#0c1124; --body:#48536e; --muted:#78839f;
   --indigo:#4f46e5; --violet:#7c3aed; --blue:#2563eb; --sky:#0ea5e9;
   --amber:#f59e0b; --gold:#fbbf24; --emerald:#10b981; --rose:#ef4444;
   --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 48%,#2563eb 100%);
-  --grad-stub:linear-gradient(135deg,#6d28d9 0%,#4f46e5 55%,#0ea5e9 100%);
-  --grad-warm:linear-gradient(135deg,#d97706,#f59e0b 55%,#fbbf24);
-  --r:16px; --nav:62px;
-  --sh:0 12px 32px -16px rgba(13,18,38,.26);
+  --stub:linear-gradient(135deg,#6d28d9 0%,#4f46e5 54%,#0ea5e9 100%);
+  --warm:linear-gradient(135deg,#d97706,#f59e0b 55%,#fbbf24);
+  --cover-scrim:linear-gradient(135deg,rgba(67,56,202,.88),rgba(109,40,217,.82) 48%,rgba(29,78,216,.9));
+  --nav:58px; --bar:64px; --r:16px;
+  --sh:0 12px 30px -16px rgba(12,17,36,.26);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 16px)}
-body{background:var(--bg);color:var(--ink);line-height:1.6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 14px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:0}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(58% 42% at 8% -6%,rgba(124,58,237,.10),transparent 62%),
-             radial-gradient(52% 40% at 96% 2%,rgba(14,165,233,.10),transparent 60%),
-             radial-gradient(60% 44% at 50% 106%,rgba(245,158,11,.09),transparent 62%)}
+  background:radial-gradient(56% 40% at 6% -6%,rgba(124,58,237,.10),transparent 62%),
+             radial-gradient(50% 38% at 98% 2%,rgba(14,165,233,.10),transparent 60%),
+             radial-gradient(58% 42% at 50% 106%,rgba(245,158,11,.08),transparent 62%)}
 .page{position:relative;z-index:1}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-*{scrollbar-width:thin;scrollbar-color:#c3ccec #eef2f9}
-::-webkit-scrollbar{width:11px;height:11px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+*{scrollbar-width:thin;scrollbar-color:#c2ccec #eef2f9}
+::-webkit-scrollbar{width:10px;height:8px}
 ::-webkit-scrollbar-track{background:#eef2f9;border-radius:99px}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--indigo),var(--violet));border-radius:99px;border:3px solid #eef2f9}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--indigo),var(--violet));border-radius:99px;border:2px solid #eef2f9}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--violet),var(--sky))}
+.hide{display:none !important}
 
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1120px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;gap:18px}
-.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:0 18px;height:100%;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:900;letter-spacing:-.4px;color:var(--ink);flex:0 0 auto}
 .logo:hover{text-decoration:none}
-.nav-links{display:flex;gap:3px;margin-left:6px}
-.nav-links a{padding:6px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.16s}
+.nav-links{display:flex;gap:2px;margin-left:4px}
+.nav-links a{padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);transition:.16s}
 .nav-links a:hover,.nav-links a.on{color:var(--ink);background:#eef2f9;text-decoration:none}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.status{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid var(--line2);background:#fff}
-.status.live{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
-.status.off{color:#92400e;border-color:#fde68a;background:#fffbeb}
-.status .led{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
-.status.live .led{animation:beat 2s infinite}
-@keyframes beat{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-@media(max-width:820px){.nav-links{display:none}}
+
+/* radiating status dot */
+.beacon{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
+.beacon i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--emerald);flex:0 0 auto;box-shadow:0 0 8px rgba(16,185,129,.9)}
+.beacon i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(16,185,129,.55);animation:radar 2s cubic-bezier(.2,.6,.3,1) infinite}
+.beacon i::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(16,185,129,.3);animation:radar 2s cubic-bezier(.2,.6,.3,1) infinite .5s}
+@keyframes radar{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.beacon.off i{background:var(--gold);box-shadow:0 0 8px rgba(251,191,36,.9)}
+.beacon.off i::after{border-color:rgba(251,191,36,.55);animation:none}
+.beacon.off i::before{display:none}
+.beacon span{font-size:11.5px;font-weight:800;color:#047857;letter-spacing:.2px;white-space:nowrap}
+.beacon.off span{color:#92400e}
+
+.burger{width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);background:#fff;display:none;place-items:center;cursor:pointer;flex:0 0 auto;transition:.18s}
+.burger:hover{background:#f2f6fc;border-color:var(--indigo)}
+.burger b{display:block;width:17px;height:2px;border-radius:2px;background:var(--ink);position:relative;transition:.22s}
+.burger b::before,.burger b::after{content:"";position:absolute;left:0;width:17px;height:2px;border-radius:2px;background:var(--ink);transition:.22s}
+.burger b::before{top:-6px}.burger b::after{top:6px}
+.burger.open b{background:transparent}
+.burger.open b::before{top:0;transform:rotate(45deg)}
+.burger.open b::after{top:0;transform:rotate(-45deg)}
+
+.drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:75;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -22px rgba(12,17,36,.4);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.24s cubic-bezier(.2,.8,.3,1);max-height:calc(100vh - var(--nav));overflow-y:auto}
+.drawer.open{transform:none;opacity:1;pointer-events:auto}
+.drawer-in{padding:14px 18px 18px}
+.drawer a.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);margin-bottom:8px;background:#fbfcfe}
+.drawer a.dl:hover{border-color:var(--indigo);background:#f5f7ff;text-decoration:none}
+.drawer a.dl small{font-size:11.5px;color:var(--muted);font-weight:600}
+.drawer .dhead{font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 0 9px}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(12,17,36,.42);opacity:0;pointer-events:none;transition:.24s}
+.scrim.open{opacity:1;pointer-events:auto}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:none;border-radius:11px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;color:#fff;background:var(--grad);box-shadow:0 8px 20px -11px var(--indigo);transition:transform .12s,box-shadow .2s,filter .2s;white-space:nowrap}
 .btn:hover{filter:brightness(1.07);box-shadow:0 14px 26px -12px var(--violet);text-decoration:none;color:#fff}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{background:#9aa5bd;box-shadow:none;cursor:not-allowed;transform:none;filter:none}
-.btn.sm{padding:8px 14px;font-size:12.5px;border-radius:9px}
-.btn.warm{background:var(--grad-warm);color:#3a2500;box-shadow:0 8px 20px -11px var(--amber)}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:9px}
+.btn.warm{background:var(--warm);color:#3a2500;box-shadow:0 8px 20px -11px var(--amber)}
 .btn.ok{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 8px 20px -11px var(--emerald)}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
 .btn.ghost:hover{background:#f2f6fc;color:var(--ink)}
 .btn.full{width:100%}
-.btn-row{display:flex;gap:9px;flex-wrap:wrap}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:calc(var(--nav) + 34px) 0 0}
-.hero-band{position:relative;border-radius:24px 24px 0 0;padding:34px 32px 30px;background:var(--grad);color:#fff;overflow:hidden;isolation:isolate}
-.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(96% 82% at 88% -18%,rgba(255,255,255,.36),transparent 58%),radial-gradient(72% 70% at 2% 118%,rgba(245,158,11,.40),transparent 60%)}
-.hero-band::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.15;background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:17px 17px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
-@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:20px}}
-.kick{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:12px}
-.kick .led{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 10px #5eead4}
-.kick.off .led{background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.hero h1{font-size:clamp(27px,4.6vw,42px);font-weight:900;letter-spacing:-1.3px;line-height:1.06;max-width:19ch}
-.hero .lede{margin-top:11px;font-size:14.5px;color:rgba(255,255,255,.93);max-width:56ch}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:700;backdrop-filter:blur(5px)}
-.cd{display:flex;gap:8px}
-.cd-unit{min-width:70px;background:rgba(9,12,28,.34);border:1px solid rgba(255,255,255,.24);border-radius:13px;padding:11px 9px;text-align:center;backdrop-filter:blur(6px)}
-.cd-unit b{display:block;font-size:27px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
-.cd-unit small{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.82)}
-.cd-closed{background:rgba(9,12,28,.34);border:1px solid rgba(255,255,255,.24);border-radius:13px;padding:15px 18px;font-weight:800;font-size:14px;text-align:center}
-.perf{position:relative;height:22px;background:var(--card);border-radius:0 0 24px 24px;box-shadow:var(--sh)}
-.perf::before{content:"";position:absolute;left:24px;right:24px;top:10px;border-top:2px dashed #dde4f0}
-.perf i{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
-.perf i:first-child{left:-11px}
-.perf i:last-child{right:-11px}
+/* ---------- hero ---------- */
+.hero{padding:calc(var(--nav) + 22px) 0 0}
+.band{position:relative;border-radius:22px 22px 0 0;padding:28px 26px 24px;background:var(--grad);color:#fff;overflow:hidden;isolation:isolate;background-size:cover;background-position:center}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(94% 80% at 88% -18%,rgba(255,255,255,.32),transparent 58%),radial-gradient(70% 68% at 2% 118%,rgba(245,158,11,.34),transparent 60%)}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:17px 17px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:10px}
+.hero h1{font-size:clamp(23px,4.4vw,40px);font-weight:900;letter-spacing:-1.1px;line-height:1.08;max-width:20ch;text-shadow:0 2px 14px rgba(0,0,0,.22)}
+.lede{margin-top:10px;font-size:14px;color:rgba(255,255,255,.93);max-width:54ch}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);font-size:11.5px;font-weight:700;backdrop-filter:blur(5px);max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd{display:flex;gap:7px}
+.cd-u{min-width:66px;background:rgba(8,11,26,.36);border:1px solid rgba(255,255,255,.26);border-radius:12px;padding:10px 8px;text-align:center;backdrop-filter:blur(6px)}
+.cd-u b{display:block;font-size:25px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.cd-u small{font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.cd-shut{background:rgba(8,11,26,.36);border:1px solid rgba(255,255,255,.26);border-radius:12px;padding:14px 18px;font-weight:800;font-size:13.5px;text-align:center}
+.perf{position:relative;height:20px;background:var(--card);border-radius:0 0 22px 22px;box-shadow:var(--sh)}
+.perf::before{content:"";position:absolute;left:22px;right:22px;top:9px;border-top:2px dashed #dde4f0}
+.perf i{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.perf i:first-child{left:-10px}.perf i:last-child{right:-10px}
 
-/* layout */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:32px;padding:28px 0 54px;align-items:start}
-@media(max-width:960px){.layout{grid-template-columns:1fr;gap:24px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin-bottom:18px}
-.card h2{font-size:15.5px;font-weight:900;letter-spacing:-.2px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
-.card h2 .ic{font-size:17px}
+/* ---------- contest switcher ---------- */
+.switch{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.switch::-webkit-scrollbar{height:6px}
+.switch a{scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line2);font-size:12.5px;font-weight:800;color:var(--body);white-space:nowrap;flex:0 0 auto;transition:.16s}
+.switch a:hover{border-color:var(--indigo);color:var(--indigo);text-decoration:none}
+.switch a.here{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px -10px var(--indigo)}
+.switch a i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto;opacity:.8}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:30px;padding:16px 0 46px;align-items:start}
+.col-main{min-width:0}
+.side{position:sticky;top:calc(var(--nav) + 14px);min-width:0}
+.side-label{font-size:10px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:9px;text-align:center}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:19px;box-shadow:var(--sh);margin-bottom:16px}
+.card h2{font-size:15px;font-weight:900;letter-spacing:-.2px;margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.card h2 .ic{font-size:16px}
 .prize-card{background:linear-gradient(150deg,#eef2ff,#f5f3ff 60%,#eff6ff);border-color:#c7d2fe}
-.prize-name{font-size:22px;font-weight:900;line-height:1.25;color:#312e81;letter-spacing:-.5px}
-.prize-note{margin-top:10px;font-size:13px;color:#5b5f8a}
-.serial{margin-top:14px;padding-top:12px;border-top:1px dashed #c7d2fe;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.serial span{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#6d70a8;letter-spacing:1px;text-transform:uppercase}
-.barcode{height:26px;flex:1;min-width:110px;border-radius:4px;background:repeating-linear-gradient(90deg,#312e81 0 2px,transparent 2px 4px,#312e81 4px 5px,transparent 5px 9px,#312e81 9px 12px,transparent 12px 14px);opacity:.5}
-
+.prize-name{font-size:21px;font-weight:900;line-height:1.25;color:#312e81;letter-spacing:-.5px}
+.prize-note{margin-top:9px;font-size:12.5px;color:#5b5f8a}
+.serial{margin-top:13px;padding-top:11px;border-top:1px dashed #c7d2fe;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.serial span{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#6d70a8;letter-spacing:1px;text-transform:uppercase}
+.barcode{height:24px;flex:1;min-width:100px;border-radius:4px;background:repeating-linear-gradient(90deg,#312e81 0 2px,transparent 2px 4px,#312e81 4px 5px,transparent 5px 9px,#312e81 9px 12px,transparent 12px 14px);opacity:.45}
 .steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px;font-size:14px;color:var(--body)}
+.steps li{counter-increment:s;position:relative;padding-left:36px;margin-bottom:12px;font-size:13.5px;color:var(--body)}
 .steps li:last-child{margin-bottom:0}
-.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;background:var(--grad);color:#fff;font-size:12.5px;font-weight:900;display:grid;place-items:center}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:8px;background:var(--grad);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
 .steps strong{color:var(--ink)}
-.rich ul,.rich ol{margin:0 0 10px;padding-left:20px;color:var(--body);font-size:14px}
-.rich li{margin-bottom:7px}
-.rich p{margin-bottom:10px;font-size:14px;color:var(--body)}
+.rich ul,.rich ol{margin:0 0 10px;padding-left:19px;color:var(--body);font-size:13.5px}
+.rich li{margin-bottom:6px}
+.rich p{margin-bottom:9px;font-size:13.5px;color:var(--body)}
 .rich strong{color:var(--ink)}
-.rich a{font-weight:700}
-
 .act-card{background:linear-gradient(150deg,#f0fdf4,#ecfdf5);border-color:#bbf7d0}
 .act-card h2{color:#166534}
-.act-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #d1fae5}
+.act-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #d1fae5}
 .act-row:first-of-type{padding-top:0}
 .act-row:last-of-type{border-bottom:none}
-.act-row span{font-size:14px;font-weight:600;min-width:0}
+.act-row span{font-size:13.5px;font-weight:600;min-width:0}
 .wall-card{background:linear-gradient(150deg,#fffbeb,#fef3c7);border-color:#fde68a}
 .wall-card h2{color:#92400e}
-.wall-card p{font-size:13.5px;color:#78350f;margin-bottom:13px}
-
-.notice{border-radius:var(--r);padding:15px 17px;margin-bottom:18px;font-size:13.5px;line-height:1.55;display:flex;gap:12px;align-items:flex-start}
+.wall-card p{font-size:13px;color:#78350f;margin-bottom:12px}
+.notice{border-radius:var(--r);padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.55;display:flex;gap:11px;align-items:flex-start}
 .notice b{display:block;margin-bottom:3px}
-.notice .ic{font-size:18px;flex:0 0 auto;line-height:1.25}
+.notice .ic{font-size:17px;flex:0 0 auto;line-height:1.3}
 .notice.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
 .notice.closed{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
-.notice.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
 .notice a{color:inherit;text-decoration:underline;font-weight:800}
 
-.other{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-size:12.5px;color:var(--muted)}
-.other a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line2);font-weight:700;font-size:12.5px;color:var(--body)}
-.other a:hover{border-color:var(--indigo);color:var(--indigo);text-decoration:none}
-.other a.here{background:var(--grad);color:#fff;border-color:transparent}
-
-/* entry stub */
-.side{position:sticky;top:calc(var(--nav) + 16px)}
-@media(max-width:960px){.side{position:static}}
-.side-label{font-size:10.5px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center}
-#entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 46px -22px rgba(49,46,129,.42);transition:box-shadow .3s}
-#entry.flash{box-shadow:0 0 0 4px rgba(79,70,229,.26),0 20px 46px -22px rgba(49,46,129,.42)}
-.stub-band{position:relative;padding:19px 21px 21px;background:var(--grad-stub);color:#fff;isolation:isolate}
-.stub-band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 88% at 86% -14%,rgba(255,255,255,.32),transparent 60%),radial-gradient(76% 70% at 4% 112%,rgba(251,191,36,.32),transparent 60%)}
-.stub-band::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:14px 14px}
-.stub-notch{position:relative;height:19px;background:var(--card)}
-.stub-notch::before{content:"";position:absolute;left:14px;right:14px;top:8px;border-top:2px dashed #dde4f0}
-.stub-notch i{position:absolute;top:0;width:19px;height:19px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
-.stub-notch i:first-child{left:-10px}
-.stub-notch i:last-child{right:-10px}
-.stub-body{padding:5px 21px 21px}
-#entry h3{font-size:19px;font-weight:900;letter-spacing:-.3px;line-height:1.2;color:#fff}
-#entry h4{font-size:11.5px;font-weight:900;margin:17px 0 9px;color:var(--ink);text-transform:uppercase;letter-spacing:.9px}
-#entry p{font-size:13.5px;color:var(--body);line-height:1.55;margin-bottom:11px}
-#entry .muted{color:var(--muted);font-size:12.5px}
-.stub-sub{font-size:12.5px;color:rgba(255,255,255,.93);margin:6px 0 0;font-weight:500}
-.stub-kick{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.92);margin-bottom:8px}
-.stub-kick .led{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px #5eead4}
-.stub-chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);font-size:11.5px;font-weight:700}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:11px}
+/* ---------- entry stub ---------- */
+#entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -22px rgba(49,46,129,.42);transition:box-shadow .3s}
+#entry.flash{box-shadow:0 0 0 4px rgba(79,70,229,.26),0 20px 44px -22px rgba(49,46,129,.42)}
+.sband{position:relative;padding:18px 20px 20px;background:var(--stub);color:#fff;isolation:isolate;background-size:cover;background-position:center}
+.sband::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(108% 86% at 86% -14%,rgba(255,255,255,.3),transparent 60%),radial-gradient(74% 68% at 4% 112%,rgba(251,191,36,.3),transparent 60%)}
+.sband::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:14px 14px}
+.snotch{position:relative;height:18px;background:var(--card)}
+.snotch::before{content:"";position:absolute;left:13px;right:13px;top:8px;border-top:2px dashed #dde4f0}
+.snotch i{position:absolute;top:0;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.snotch i:first-child{left:-9px}.snotch i:last-child{right:-9px}
+.sbody{padding:5px 20px 20px}
+.sband h3{font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1.22;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.28)}
+.sband .ssub{font-size:12.5px;color:rgba(255,255,255,.95);margin:6px 0 0;font-weight:600;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.sbody p{font-size:13.5px;color:var(--body);line-height:1.55;margin-bottom:11px}
+.sbody h4{font-size:11px;font-weight:900;margin:16px 0 8px;color:var(--ink);text-transform:uppercase;letter-spacing:.9px}
+.muted{color:var(--muted);font-size:12.5px}
+.skick{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.94);margin-bottom:8px}
+.skick i{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px #5eead4;flex:0 0 auto}
+.skick.off i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.schip{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.32);font-size:11.5px;font-weight:800}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .who{display:flex;align-items:center;gap:10px;min-width:0}
-.avatar{width:38px;height:38px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:16px;object-fit:cover}
-.hero-num{display:flex;align-items:flex-end;gap:9px;margin-top:15px}
-.hero-num b{font-size:38px;font-weight:900;line-height:.94;letter-spacing:-1.6px;font-variant-numeric:tabular-nums}
-.hero-num small{font-size:10.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.85);padding-bottom:5px}
-.bell{position:relative;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);border-radius:11px;padding:8px 11px;font-size:15px;line-height:1;cursor:pointer;color:#fff;flex:0 0 auto;transition:.18s}
-.bell:hover{background:rgba(255,255,255,.3)}
+.avatar{width:38px;height:38px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:16px;object-fit:cover}
+.hnum{display:flex;align-items:flex-end;gap:9px;margin-top:14px}
+.hnum b{font-size:36px;font-weight:900;line-height:.94;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.24)}
+.hnum small{font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.88);padding-bottom:5px}
+.bell{position:relative;background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.32);border-radius:11px;padding:8px 11px;font-size:15px;line-height:1;cursor:pointer;color:#fff;flex:0 0 auto;transition:.18s}
+.bell:hover{background:rgba(255,255,255,.32)}
 .bell:active{transform:scale(.94)}
 .bell.ring{animation:ring .7s ease}
 @keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}
 .bell b{position:absolute;top:-6px;right:-6px;background:var(--rose);color:#fff;font-size:10px;font-weight:900;border-radius:99px;padding:2px 6px;border:2px solid #5b21b6}
-
-.msg{padding:11px 13px;border-radius:11px;font-size:13px;margin-bottom:13px;line-height:1.5}
+.msg{padding:11px 13px;border-radius:11px;font-size:12.8px;margin-bottom:12px;line-height:1.5}
 .msg.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
 .msg.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
 .msg.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
-.consent{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px 13px 4px;margin-bottom:13px}
-.check{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;font-size:12.3px;color:var(--body);line-height:1.5;cursor:pointer}
-.check input{margin-top:2px;accent-color:var(--indigo);width:16px;height:16px;flex:0 0 auto;cursor:pointer}
+.msg a{color:inherit;font-weight:800;text-decoration:underline}
+.consent{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px 13px 4px;margin-bottom:12px}
+.check{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;font-size:12.2px;color:var(--body);line-height:1.5;cursor:pointer}
+.check input{margin-top:2px;accent-color:var(--indigo);width:17px;height:17px;flex:0 0 auto;cursor:pointer}
 .check a{color:var(--blue);text-decoration:underline}
-label.lbl{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:6px}
-input[type=email]{width:100%;padding:12px 13px;border:1.5px solid var(--line2);border-radius:11px;font:inherit;font-size:14.5px;outline:none;background:#fff;color:var(--ink);transition:.18s}
+label.lbl{display:block;font-size:11.5px;font-weight:800;color:#334155;margin-bottom:6px}
+input[type=email]{width:100%;padding:12px 13px;border:1.5px solid var(--line2);border-radius:11px;font:inherit;font-size:16px;outline:none;background:#fff;color:var(--ink);transition:.18s}
 input[type=email]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 .g-wrap{position:relative;min-height:44px}
 .g-btn{display:flex;justify-content:center;min-height:44px}
-.g-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.93);border-radius:99px;font-size:12.5px;font-weight:800;color:var(--muted)}
-.divide{display:flex;align-items:center;gap:11px;margin:14px 0;color:#98a2bb;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px}
+.g-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.94);border-radius:99px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.g-help{text-align:center;font-size:11.5px;color:var(--muted);margin-top:8px}
+.g-help button{background:none;border:none;font:inherit;font-size:11.5px;font-weight:800;color:var(--blue);cursor:pointer;text-decoration:underline;padding:0}
+.divide{display:flex;align-items:center;gap:11px;margin:13px 0;color:#98a2bb;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px}
 .divide::before,.divide::after{content:"";flex:1;height:1px;background:var(--line)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .mini-c{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.mini-c b{display:block;font-size:21px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.mini-c small{font-size:9.5px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.mini-c b{display:block;font-size:20px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.mini-c small{font-size:9px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.7px}
 .ref{display:flex;gap:7px;margin-bottom:8px}
 .ref input{flex:1;min-width:0;padding:10px 11px;background:#f7f9fd;border:1px solid var(--line);border-radius:9px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--body)}
-.ref .btn{width:auto;flex:0 0 auto;padding:10px 13px;font-size:12.5px}
+.ref .btn{width:auto;flex:0 0 auto;padding:10px 12px;font-size:12.5px}
 .tasks{display:flex;flex-direction:column;gap:8px}
-.task{display:flex;justify-content:space-between;align-items:center;gap:11px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;transition:.18s}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;transition:.18s}
 .task:hover{border-color:#c7d2fe;box-shadow:0 5px 16px -12px var(--indigo)}
 .task-i{display:flex;flex-direction:column;min-width:0}
-.task-i b{font-size:13.5px;font-weight:800}
+.task-i b{font-size:13px;font-weight:800}
 .task-i small{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
-.task .btn{width:auto;flex:0 0 auto;padding:9px 14px;font-size:12.5px;border-radius:9px}
+.task .btn{width:auto;flex:0 0 auto;padding:9px 13px;font-size:12.5px;border-radius:9px}
 .tag{padding:7px 12px;border-radius:99px;font-size:11.5px;font-weight:900;white-space:nowrap;flex:0 0 auto}
 .tag.done{background:#dcfce7;color:#166534}
 .tag.off{background:#eef2f9;color:var(--muted)}
 .pill-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:linear-gradient(135deg,#eef2ff,#eff6ff);border:1px solid #c7d2fe;color:#3730a3;border-radius:11px;padding:10px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-bottom:11px}
 .pill-btn:hover{border-color:var(--indigo)}
-.notifs{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;max-height:230px;overflow-y:auto}
-.notif{padding:10px 13px;border-bottom:1px solid #eaeff7;font-size:12.5px;color:#334155;line-height:1.5;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.notifs{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;max-height:224px;overflow-y:auto}
+.notif{padding:10px 13px;border-bottom:1px solid #eaeff7;font-size:12.4px;color:#334155;line-height:1.5;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .notif:last-child{border-bottom:none}
 .notif.unread{background:#eff6ff}
 .notif time{color:#98a2bb;font-size:10.5px;white-space:nowrap;flex:0 0 auto;padding-top:2px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:11px;margin-top:15px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line);flex-wrap:wrap}
 .link-btn{background:none;border:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
 .link-btn:hover{color:var(--blue)}
-.legal{text-align:center;margin-top:14px;font-size:11px;color:#98a2bb;line-height:1.5}
-.spin{width:20px;height:20px;border:3px solid #dde4f0;border-top-color:var(--indigo);border-radius:50%;animation:sp .9s linear infinite;margin:26px auto}
+.legal{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);text-align:center}
+.legal .lrow{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10.5px;color:#8b95b0;font-weight:700;letter-spacing:.2px;flex-wrap:wrap;line-height:1.7}
+.legal .lrow em{font-style:normal;color:#c2ccec}
+.legal .llinks{display:flex;justify-content:center;gap:12px;margin-top:6px;font-size:10.5px;font-weight:800}
+.legal .llinks a{color:var(--muted)}
+.legal .llinks a:hover{color:var(--blue)}
+.spin{width:20px;height:20px;border:3px solid #dde4f0;border-top-color:var(--indigo);border-radius:50%;animation:sp .9s linear infinite;margin:24px auto}
 .spin.sm{width:15px;height:15px;border-width:2px;margin:0}
 .spin.light{border-color:rgba(255,255,255,.35);border-top-color:#fff}
 @keyframes sp{to{transform:rotate(360deg)}}
-.sk{padding:21px}
+.sk{padding:20px}
 .sk i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#e9eef6 25%,#f4f7fc 50%,#e9eef6 75%);background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:11px}
-.sk i.tall{height:76px;border-radius:13px}
+.sk i.tall{height:74px;border-radius:13px}
 @keyframes sh{to{background-position:-200% 0}}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:fall 1500ms cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes fall{0%{opacity:1;transform:translate3d(0,-20px,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}
 
-.state{text-align:center;padding:74px 20px;color:var(--muted)}
-.state h2{font-size:23px;font-weight:900;color:var(--ink);margin-bottom:9px}
-.state p{margin-bottom:18px;font-size:14.5px}
-footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size:12.5px;color:var(--muted)}
-.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
-.foot-links{display:flex;gap:15px;flex-wrap:wrap}
-.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
-.toast{pointer-events:auto;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:700;color:#fff;background:#0d1226;box-shadow:0 16px 34px -16px rgba(13,18,38,.8);opacity:0;transform:translateY(10px);transition:.22s}
+/* ---------- mobile action bar ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:78;height:var(--bar);display:none;align-items:center;gap:12px;padding:0 14px calc(env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--line);box-shadow:0 -10px 26px -18px rgba(12,17,36,.4);transform:translateY(0);transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+.mbar.away{transform:translateY(130%)}
+.mbar-i{min-width:0;flex:1}
+.mbar-i b{display:block;font-size:12.5px;font-weight:900;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar-i small{font-size:10.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.mbar .btn{flex:0 0 auto}
+
+.state{text-align:center;padding:66px 18px;color:var(--muted)}
+.state h2{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:9px}
+.state p{margin-bottom:17px;font-size:14px}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size:12px;color:var(--muted)}
+.foot-in{display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap;align-items:center}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.toasts{position:fixed;left:50%;bottom:calc(var(--bar) + 14px);transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:700;color:#fff;background:#0c1124;box-shadow:0 16px 34px -16px rgba(12,17,36,.8);opacity:0;transform:translateY(10px);transition:.22s}
 .toast.in{opacity:1;transform:none}
 .toast.ok{background:linear-gradient(135deg,#059669,#10b981)}
 .toast.err{background:linear-gradient(135deg,#b91c1c,#ef4444)}
-.toast.gold{background:var(--grad-warm);color:#3a2500}
-.hide{display:none !important}
-.reveal{opacity:0;transform:translateY(20px)}
-.reveal.seen{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.8,.3,1),transform .55s cubic-bezier(.2,.8,.3,1)}
-@media(max-width:520px){
-  .hero-band{padding:26px 20px 24px;border-radius:20px 20px 0 0}
-  .cd-unit{min-width:60px;padding:9px 7px}.cd-unit b{font-size:22px}
-  .stub-body{padding:5px 17px 18px}.stub-band{padding:17px 17px 19px}
-  .hero-num b{font-size:32px}.card{padding:17px}
+.toast.gold{background:var(--warm);color:#3a2500}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.seen{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.8,.3,1),transform .5s cubic-bezier(.2,.8,.3,1)}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr;gap:20px;padding:12px 0 34px}
+  .side{position:static;order:-1}
+  .col-main{order:1}
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .cd{justify-content:flex-start}
+  .nav-links{display:none}
+  .burger{display:grid}
+  .mbar{display:flex}
+  body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px))}
+  .beacon span{display:none}
+}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  .hero{padding-top:calc(var(--nav) + 14px)}
+  .band{padding:20px 17px 18px;border-radius:18px 18px 0 0}
+  .hero h1{font-size:22px;letter-spacing:-.6px;max-width:none}
+  .lede{display:none}
+  .chips{margin-top:11px;gap:6px}
+  .chip{font-size:11px;padding:5px 10px}
+  .cd-u{min-width:0;flex:1;padding:8px 5px}
+  .cd-u b{font-size:21px}
+  .cd{width:100%}
+  .perf{border-radius:0 0 18px 18px}
+  .card{padding:16px;margin-bottom:13px}
+  .prize-name{font-size:18px}
+  .sband{padding:16px 16px 18px}
+  .sbody{padding:5px 16px 17px}
+  .sband h3{font-size:16.5px}
+  .hnum b{font-size:31px}
+  .avatar{width:34px;height:34px}
+  #entry{border-radius:18px}
+  .ref{flex-wrap:wrap}
+  .ref input{flex:1 1 100%;order:-1}
+  .ref .btn{flex:1}
+  .task{padding:11px}
+  .steps li{font-size:13px;padding-left:33px}
+  .state{padding:52px 14px}
+  .foot-in{justify-content:center;text-align:center}
+}
+@media(max-width:380px){
+  .cd-u small{font-size:8px}
+  .cd-u b{font-size:18px}
+  .mbar-i b{font-size:11.5px}
+  .btn{padding:10px 14px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -271,20 +350,35 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
       <a href="/contest-rules.html">Rules</a>
     </div>
     <div class="nav-right">
-      <span class="status" id="navStatus"><span class="led"></span><span>Loading</span></span>
-      <button class="btn warm sm" id="navEnter">Enter free</button>
+      <span class="beacon" id="beacon" title="Loading"><i></i><span id="beaconText">Loading</span></span>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><b></b></button>
     </div>
   </div>
 </nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-in">
+    <a class="dl" href="#entry" data-jump>Enter this giveaway <small>Free · 18+</small></a>
+    <a class="dl" href="#prize">Grand prize <small id="drawerPrize">—</small></a>
+    <a class="dl" href="#how">How to win <small>4 steps</small></a>
+    <a class="dl" href="#fair">Fair play <small>Rules &amp; odds</small></a>
+    <div id="drawerContests"></div>
+    <div class="dhead">Legal</div>
+    <a class="dl" href="/contest-rules.html">Official Rules <small>Terms</small></a>
+    <a class="dl" href="/privacy.html">Privacy Policy <small>Data</small></a>
+    <a class="dl" href="/">Back to StackDeals <small>Home</small></a>
+  </div>
+</div>
 
 <div class="page">
 
 <section class="hero hide" id="hero">
   <div class="wrap">
-    <div class="hero-band">
+    <div class="band" id="heroBand">
       <div class="hero-grid">
         <div>
-          <div class="kick" id="heroKick"><span class="led"></span><span id="heroState">Live giveaway</span></div>
+          <div class="kick" id="heroKick"><span id="heroState">Live giveaway</span></div>
           <h1 id="hTitle">Giveaway</h1>
           <p class="lede">Official entry page. No purchase necessary. Open to residents of the US, UK and Canada, 18+.</p>
           <div class="chips">
@@ -295,28 +389,28 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
         </div>
         <div>
           <div class="cd" id="cd">
-            <div class="cd-unit"><b id="cdD">00</b><small>Days</small></div>
-            <div class="cd-unit"><b id="cdH">00</b><small>Hrs</small></div>
-            <div class="cd-unit"><b id="cdM">00</b><small>Min</small></div>
-            <div class="cd-unit"><b id="cdS">00</b><small>Sec</small></div>
+            <div class="cd-u"><b id="cdD">00</b><small>Days</small></div>
+            <div class="cd-u"><b id="cdH">00</b><small>Hrs</small></div>
+            <div class="cd-u"><b id="cdM">00</b><small>Min</small></div>
+            <div class="cd-u"><b id="cdS">00</b><small>Sec</small></div>
           </div>
-          <div class="cd-closed hide" id="cdClosed">Entries closed</div>
+          <div class="cd-shut hide" id="cdShut">Entries closed</div>
         </div>
       </div>
     </div>
     <div class="perf"><i></i><i></i></div>
+    <div class="switch hide" id="switch"></div>
   </div>
 </section>
 
 <main class="wrap">
-  <div id="loading" class="sk" style="max-width:640px;margin:34px 0" aria-live="polite">
-    <div class="spin"></div><i style="width:58%;height:24px"></i><i style="width:84%"></i><i style="width:70%"></i><i style="width:42%"></i>
+  <div id="loading" class="sk" style="max-width:620px;margin:26px 0" aria-live="polite">
+    <div class="spin"></div><i style="width:56%;height:22px"></i><i style="width:82%"></i><i style="width:68%"></i><i style="width:40%"></i>
   </div>
 
   <div id="content" class="layout hide">
-    <div>
+    <div class="col-main">
       <div id="noticeSlot"></div>
-      <div id="otherSlot"></div>
 
       <div class="card prize-card reveal" id="prize">
         <h2><span class="ic">🎁</span>Grand prize</h2>
@@ -331,7 +425,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
         <h2><span class="ic">📜</span>How to enter &amp; win</h2>
         <div id="instructions">
           <ol class="steps">
-            <li><strong>Enter free.</strong> Use the entry stub on this page — Google in one tap, or email and confirm. That locks in your base entry.</li>
+            <li><strong>Enter free.</strong> Use the entry stub — Google in one tap, or email and confirm. That locks in your base entry.</li>
             <li><strong>Check in daily.</strong> One tap a day adds a bonus. The stub always shows the current amount.</li>
             <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value in the stub is live.</li>
             <li><strong>Draw.</strong> Winners are drawn when the timer hits zero and emailed claim instructions. Reply within 7 days.</li>
@@ -354,18 +448,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 
     <aside class="side">
       <p class="side-label" id="sideLabel">Your entry stub</p>
-      <div id="entry"><div class="sk"><i class="tall"></i><i style="width:72%"></i><i style="width:48%"></i><i style="height:42px;border-radius:11px"></i></div></div>
-      <div id="closedSlot"></div>
+      <div id="entry"><div class="sk"><i class="tall"></i><i style="width:70%"></i><i style="width:46%"></i><i style="height:42px;border-radius:11px"></i></div></div>
     </aside>
   </div>
 
   <div id="error" class="state hide">
     <h2 id="errTitle">Giveaway not found</h2>
     <p id="errBody">This campaign may have ended, or the link is invalid.</p>
-    <div class="btn-row" style="justify-content:center">
-      <a href="/" class="btn">Return home</a>
-      <button class="btn ghost" id="retry">Try again</button>
-    </div>
+    <div class="btn-row"><a href="/" class="btn">Return home</a><button class="btn ghost" id="retry">Try again</button></div>
   </div>
 </main>
 
@@ -381,16 +471,21 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 </footer>
 </div>
 
+<div class="mbar away" id="mbar">
+  <div class="mbar-i"><b id="mbarTitle">Free entry</b><small id="mbarCd">—</small></div>
+  <button class="btn warm" id="mbarBtn">Enter now</button>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
 
-  /* ============================ SHARED CORE ============================ */
   var API = '/api';
   var HOME = location.origin;
   var SITEKEY = '0x4AAAAAAGFNBZrXJTf5C2J5';
+  var SELF = location.pathname;
   var params = new URLSearchParams(location.search);
   var requestedId = params.get('id');
   var REDUCED = false;
@@ -414,6 +509,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     return '';
   }
   function safeImg(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+  function cid() { return S.campaign ? S.campaign.id : (requestedId || ''); }
+  function linkFor(id) { return SELF + '?id=' + encodeURIComponent(id); }
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -480,34 +577,70 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     return t.innerHTML;
   }
 
-  /* Single source of truth: page AND entry stub both read S.campaign. */
   var S = {
     campaign: null, activeList: [], primary: null, workerCampaignId: null,
-    live: false, isPrimary: true, offset: 0,
-    session: store.get('sd_session'),
-    view: 'loading',
+    cover: '', live: false, isPrimary: true, offset: 0,
+    session: store.get('sd_session'), view: 'loading',
     me: null, today: null, rates: null, flags: { offerwall: true, google_auth: false },
-    referrals: { total: 0, qualified: 0 }, unread: 0,
-    turnstileId: null, authConfig: null, pendingCred: null, gBusy: false,
-    pending: null, verifyError: null,
-    notifsOpen: false, notifs: null,
+    referrals: { total: 0, qualified: 0 }, unread: 0, scopedPoints: null,
+    turnstileId: null, authConfig: null, pendingCred: null, gBusy: false, gFailed: false,
+    pending: null, verifyError: null, notifsOpen: false, notifs: null,
     lastFetch: 0, fastUntil: 0, refreshing: false, celebrate: false,
-    clockTimer: null, pollTimer: null
+    clockTimer: null, pollTimer: null, loopsOn: false, entryVisible: false
   };
   var DEF_RATES = { checkin: 5, signup: 1, referral_verify: 10, referral_offer: 90, streak_bonus: 50, streak_days: 3 };
   function R() { return S.rates || DEF_RATES; }
   function refCode() { return params.get('ref') || store.get('sd_ref') || ''; }
+  function balance() { return S.scopedPoints != null ? S.scopedPoints : num(S.me && S.me.points); }
 
-  /* ============================ COUNTDOWN ============================ */
+  /* ---------- drawer ---------- */
+  var drawer = byId('drawer'), scrim = byId('scrim'), burger = byId('burger');
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    scrim.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function () { setDrawer(!drawer.classList.contains('open')); });
+  scrim.addEventListener('click', function () { setDrawer(false); });
+  drawer.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    setDrawer(false);
+    if (a.hasAttribute('data-jump')) { e.preventDefault(); setTimeout(focusEntry, 180); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+
+  /* ---------- cover image ---------- */
+  function applyCover() {
+    var url = S.cover;
+    var targets = [byId('heroBand')].concat(Array.prototype.slice.call(document.querySelectorAll('.sband')));
+    targets.forEach(function (n) {
+      if (!n) return;
+      if (url) {
+        n.style.backgroundImage = 'var(--cover-scrim), url("' + url.replace(/"/g, '%22') + '")';
+        n.style.backgroundSize = 'cover, cover';
+        n.style.backgroundPosition = 'center, center';
+      } else {
+        n.style.backgroundImage = '';
+        n.style.backgroundSize = '';
+        n.style.backgroundPosition = '';
+      }
+    });
+  }
+
+  /* ---------- clock ---------- */
   function tickClock() {
     var c = S.campaign;
     if (!c || !c.ends_at) return;
     var left = num(c.ends_at) - (Math.floor(Date.now() / 1000) + S.offset);
-    var stub = q('#stubCd');
+    var stub = q('#stubCd'), mb = byId('mbarCd');
     if (left <= 0) {
-      hide('cd'); show('cdClosed');
+      hide('cd'); show('cdShut');
       if (stub) stub.textContent = 'Draw closed';
-      setLiveBadge(false, 'Entries closed');
+      if (mb) mb.textContent = 'Entries closed';
+      setBeacon(false, 'Closed');
       if (S.clockTimer) { clearInterval(S.clockTimer); S.clockTimer = null; }
       return;
     }
@@ -517,52 +650,57 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     byId('cdH').textContent = String(h).padStart(2, '0');
     byId('cdM').textContent = String(m).padStart(2, '0');
     byId('cdS').textContent = String(s).padStart(2, '0');
-    if (stub) stub.textContent = d > 0 ? d + 'd ' + h + 'h ' + m + 'm left' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's left' : m + 'm ' + s + 's left');
+    var txt = d > 0 ? d + 'd ' + h + 'h ' + m + 'm left' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's left' : m + 'm ' + s + 's left');
+    if (stub) stub.textContent = txt;
+    if (mb) mb.textContent = txt;
   }
-  function setLiveBadge(live, text) {
-    var n = byId('navStatus');
-    n.className = 'status ' + (live ? 'live' : 'off');
-    n.lastElementChild.textContent = text;
+  function setBeacon(live, text) {
+    var b = byId('beacon');
+    b.className = 'beacon' + (live ? '' : ' off');
+    b.title = text;
+    byId('beaconText').textContent = text;
     byId('heroState').textContent = text;
-    byId('heroKick').classList.toggle('off', !live);
-    byId('navEnter').disabled = !live;
-    byId('navEnter').textContent = live ? 'Enter free' : 'Closed';
+    byId('mbarBtn').disabled = !live;
+    byId('mbarBtn').textContent = live ? (S.session ? 'My entries' : 'Enter now') : 'Closed';
   }
 
-  /* ============================ ENTRY STUB ============================ */
+  /* ---------- entry stub ---------- */
   var entry = byId('entry');
-
   function clearTurnstile() {
     if (S.turnstileId != null && window.turnstile && window.turnstile.remove) {
       try { window.turnstile.remove(S.turnstileId); } catch (e) {}
     }
     S.turnstileId = null;
   }
-  function band(inner) {
-    return '<div class="stub-band">' + inner + '</div><div class="stub-notch"><i></i><i></i></div>';
-  }
-  function stubChip() {
-    return '<span class="stub-chip"><span aria-hidden="true">⏳</span><span id="stubCd">—</span></span>';
+  function band(inner) { return '<div class="sband">' + inner + '</div><div class="snotch"><i></i><i></i></div>'; }
+  function stubChip() { return '<span class="schip"><span aria-hidden="true">⏳</span><span id="stubCd">—</span></span>'; }
+  function legalBlock() {
+    return '<div class="legal">' +
+      '<div class="lrow"><span>🔒 No purchase necessary</span><em>·</em><span>Void where prohibited</span><em>·</em><span>18+ US / UK / CA</span></div>' +
+      '<div class="llinks"><a href="/contest-rules.html" target="_blank" rel="noopener">Official Rules</a><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/contact.html" target="_blank" rel="noopener">Support</a></div>' +
+      '</div>';
   }
   function renderEntry() {
     clearTurnstile();
     entry.innerHTML = '';
     if (S.view === 'loading') { entry.innerHTML = '<div class="sk"><div class="spin"></div></div>'; return; }
-    if (S.view === 'signup') return viewSignup();
-    if (S.view === 'pending') return viewPending();
-    if (S.view === 'dashboard') return viewDashboard();
-    if (S.view === 'closed') return viewClosed();
+    if (S.view === 'signup') viewSignup();
+    else if (S.view === 'pending') viewPending();
+    else if (S.view === 'dashboard') viewDashboard();
+    else if (S.view === 'closed') viewClosed();
+    applyCover();
+    observeEntry();
   }
 
   function viewSignup() {
     var c = S.campaign || {};
     entry.innerHTML =
       band(
-        '<div class="stub-kick"><span class="led"></span>Free entry</div>' +
+        '<div class="skick"><i></i>Free entry</div>' +
         '<h3>' + esc(c.title || 'Enter the giveaway') + '</h3>' +
-        '<p class="stub-sub">' + esc(c.prize || 'Stack entries every day.') + '</p>' + stubChip()
+        '<p class="ssub">' + esc(c.prize || 'Stack entries every day.') + '</p>' + stubChip()
       ) +
-      '<div class="stub-body">' +
+      '<div class="sbody">' +
         '<div id="msg" class="msg hide"></div>' +
         (S.verifyError ? '<div class="msg warn">' + esc(S.verifyError) + '</div>' : '') +
         '<form id="signupForm" novalidate>' +
@@ -571,40 +709,47 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
             '<label class="check"><input type="checkbox" id="cbNews"><span>Email me the best deals &amp; giveaway news. <strong>Optional</strong> — unsubscribe any time.</span></label>' +
           '</div>' +
           '<div class="g-wrap" id="gWrap"><div class="g-btn" id="gBtn"></div><div class="g-busy hide" id="gBusy"><span class="spin sm"></span>Signing you in…</div></div>' +
+          '<div class="g-help hide" id="gHelp">Google blocked in private browsing? <button type="button" id="gSkip">Use email instead</button></div>' +
           '<div class="divide" id="gDiv">or use your email</div>' +
           '<label class="lbl" for="email">Email address</label>' +
           '<input type="email" id="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>' +
-          '<div id="turnstile" style="margin:13px 0;min-height:65px"></div>' +
+          '<div id="turnstile" style="margin:12px 0;min-height:65px"></div>' +
           '<button type="submit" class="btn full" id="submitBtn" disabled>Loading security check…</button>' +
         '</form>' +
-        '<p class="legal">No purchase necessary. Void where prohibited.<br>Entries are free and always will be.</p>' +
+        legalBlock() +
       '</div>';
     mountTurnstile();
     setupGoogle();
+    var skip = q('#gSkip');
+    if (skip) skip.addEventListener('click', function () {
+      hideGoogle();
+      var em = q('#email'); if (em) { em.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { em.focus(); }, 320); }
+    });
     tickClock();
   }
 
   function viewPending() {
     var p = S.pending || {}, login = p.kind === 'login';
     entry.innerHTML =
-      band('<div class="stub-kick"><span class="led"></span>One step left</div><h3>' + (login ? '🔑 Sign-in link sent' : '📬 Check your inbox') + '</h3><p class="stub-sub">' + esc(p.email ? 'Sent to ' + p.email : 'Check the address you used.') + '</p>') +
-      '<div class="stub-body">' +
+      band('<div class="skick"><i></i>One step left</div><h3>' + (login ? '🔑 Sign-in link sent' : '📬 Check your inbox') + '</h3><p class="ssub">' + esc(p.email ? 'Sent to ' + p.email : 'Check the address you used.') + '</p>') +
+      '<div class="sbody">' +
         '<div class="msg ok">' + esc(p.message || 'We sent you a link. Open it to continue.') + '</div>' +
-        '<ol class="steps" style="margin-bottom:13px"><li>Open the email from StackDeals.</li><li>Tap the button inside it.</li><li>Come back here — you\'ll be signed in automatically.</li></ol>' +
+        '<ol class="steps" style="margin-bottom:12px"><li>Open the email from StackDeals.</li><li>Tap the button inside it.</li><li>Come back here — you\'ll be signed in automatically.</li></ol>' +
         '<p class="muted">' + (login ? 'The link works once and expires in 15 minutes.' : 'The link expires in 72 hours. Your base entry is reserved until then.') + ' Not there? Check spam or promotions.</p>' +
         '<button class="btn ghost full" data-act="recheck" style="margin-bottom:8px">I clicked it — check my status</button>' +
         '<button class="btn ghost full" data-act="back">Use a different method</button>' +
-        '<p class="legal">Tip: <strong>Google sign-in</strong> skips these emails entirely.</p>' +
+        legalBlock() +
       '</div>';
   }
 
   function viewClosed() {
     var alt = S.primary && S.campaign && S.primary.id !== S.campaign.id ? S.primary : null;
     entry.innerHTML =
-      band('<div class="stub-kick off"><span class="led"></span>Closed</div><h3>🔒 Entries closed</h3><p class="stub-sub">' + esc(S.campaign ? S.campaign.title : 'This giveaway') + '</p>') +
-      '<div class="stub-body">' +
+      band('<div class="skick off"><i></i>Closed</div><h3>🔒 Entries closed</h3><p class="ssub">' + esc(S.campaign ? S.campaign.title : 'This giveaway') + '</p>') +
+      '<div class="sbody">' +
         '<p>This giveaway is no longer accepting entries. Winners are contacted by email.</p>' +
-        (alt ? '<a class="btn full" href="?id=' + encodeURIComponent(alt.id) + '">Enter ' + esc(alt.title) + '</a>' : '<a class="btn full" href="/">See what is live</a>') +
+        (alt ? '<a class="btn full" href="' + esc(linkFor(alt.id)) + '">Enter ' + esc(alt.title) + '</a>' : '<a class="btn full" href="/">See what is live</a>') +
+        legalBlock() +
       '</div>';
   }
 
@@ -621,23 +766,24 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     var me = S.me || {}, today = S.today || {}, refs = S.referrals || {}, r = R(), c = S.campaign || {};
     var cap = num(today.offer_daily_cap) || 10, left = Math.max(0, cap - num(today.offers_completed));
     var on = S.flags.offerwall !== false;
-    var url = HOME + '/?ref=' + encodeURIComponent(me.referral_code || '');
+    var url = HOME + linkFor(cid()) + '&ref=' + encodeURIComponent(me.referral_code || '');
     var first = (me.name || '').trim().split(/\s+/)[0] || '';
     var av = safeImg(me.avatar);
     var avHtml = av ? '<img class="avatar" src="' + esc(av) + '" alt="" referrerpolicy="no-referrer">' : '<div class="avatar">🎟️</div>';
-    var mismatch = S.workerCampaignId && S.campaign && S.workerCampaignId !== S.campaign.id;
+    var mismatch = S.scopedPoints == null && S.workerCampaignId && c.id && S.workerCampaignId !== c.id;
+    var bal = balance();
 
     entry.innerHTML =
       band(
         '<div class="head"><div class="who">' + avHtml +
           '<div style="min-width:0"><h3>' + (first ? 'You\'re in, ' + esc(first) : 'You\'re entered!') + '</h3>' +
-          '<p class="stub-sub" style="margin-top:3px">' + esc(c.title || 'Active giveaway') + '</p></div></div>' +
+          '<p class="ssub" style="margin-top:3px">' + esc(c.title || 'Active giveaway') + '</p></div></div>' +
           '<button class="bell" data-act="bell" id="bell" aria-label="Notifications">🔔' + (S.unread > 0 ? '<b id="bellBadge">' + num(S.unread) + '</b>' : '') + '</button>' +
         '</div>' +
-        '<div class="hero-num"><b id="points">' + fmt(me.points) + '</b><small>Entries</small></div>' + stubChip()
+        '<div class="hnum"><b id="points">' + fmt(bal) + '</b><small>' + (S.scopedPoints != null ? 'Entries here' : 'Entries') + '</small></div>' + stubChip()
       ) +
-      '<div class="stub-body">' +
-        (mismatch ? '<div class="msg warn" style="font-size:12.3px">Entries you earn right now are credited to <strong>' + esc(campaignTitle(S.workerCampaignId)) + '</strong>, the contest currently open for tasks.</div>' : '') +
+      '<div class="sbody">' +
+        (mismatch ? '<div class="msg warn" style="font-size:12.2px">Task entries are currently credited to <strong>' + esc(titleOf(S.workerCampaignId)) + '</strong>, the contest open for tasks right now.</div>' : '') +
         '<button class="pill-btn' + (S.unread > 0 ? '' : ' hide') + '" data-act="bell" id="pill"><span id="pillText">' + (S.unread > 0 ? '🔔 ' + num(S.unread) + ' new update' + (num(S.unread) === 1 ? '' : 's') : '') + '</span><span aria-hidden="true">›</span></button>' +
         '<div id="notifs" class="notifs hide"></div>' +
         '<div class="mini">' +
@@ -654,7 +800,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
           '<div class="task"><div class="task-i"><b>Bonus tasks</b><small id="offersDesc">' + offersText(left, cap, on) + '</small></div><span id="wallSlot2">' + wallButton(left, on) + '</span></div>' +
           '<div class="task"><div class="task-i"><b>Streak bonus</b><small>Complete a task ' + num(r.streak_days) + ' days running for +' + num(r.streak_bonus) + ' entries</small></div><span class="tag off">Auto</span></div>' +
         '</div>' +
-        '<div class="foot"><span class="muted">🔒 Verified · credits land automatically</span><button class="link-btn" data-act="signout">Sign out</button></div>' +
+        (S.activeList.length > 1 ? '<h4>Also running</h4><div class="switch" style="padding:0 0 4px">' + S.activeList.filter(function (x) { return x.id !== c.id; }).map(function (x) { return '<a href="' + esc(linkFor(x.id)) + '"><i></i>' + esc(x.title) + '</a>'; }).join('') + '</div>' : '') +
+        '<div class="sfoot"><span class="muted">🔒 Verified · credits land automatically</span><button class="link-btn" data-act="signout">Sign out</button></div>' +
+        legalBlock() +
       '</div>';
 
     if (S.notifsOpen && S.notifs) paintNotifs(S.notifs);
@@ -662,17 +810,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     if (S.celebrate) { S.celebrate = false; confetti(); }
   }
 
-  function campaignTitle(id) {
+  function titleOf(id) {
     var hit = S.activeList.filter(function (x) { return x.id === id; })[0];
     return hit ? hit.title : 'the open contest';
   }
-
-  function setMsg(text, kind) {
-    var b = q('#msg');
-    if (!b) return;
-    b.className = 'msg ' + (kind || 'ok');
-    b.textContent = text;
-  }
+  function setMsg(text, kind) { var b = q('#msg'); if (!b) return; b.className = 'msg ' + (kind || 'ok'); b.textContent = text; }
   function clearMsg() { var b = q('#msg'); if (b) { b.className = 'msg hide'; b.textContent = ''; } }
 
   function animateNum(el, from, to) {
@@ -688,15 +830,15 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     el._raf = requestAnimationFrame(step);
   }
 
-  function patch(prevPoints) {
+  function patch(prev) {
     if (S.view !== 'dashboard') return;
-    var me = S.me || {}, today = S.today || {}, refs = S.referrals || {}, r = R();
+    var today = S.today || {}, refs = S.referrals || {}, r = R();
     var cap = num(today.offer_daily_cap) || 10, left = Math.max(0, cap - num(today.offers_completed));
     var on = S.flags.offerwall !== false;
     var p = q('#points');
     if (p) {
-      var n = num(me.points);
-      if (n !== prevPoints) { animateNum(p, prevPoints, n); if (n > prevPoints) toast('+' + fmt(n - prevPoints) + ' entries confirmed 🎉', 'gold'); }
+      var n = balance();
+      if (n !== prev) { animateNum(p, prev, n); if (n > prev) toast('+' + fmt(n - prev) + ' entries confirmed 🎉', 'gold'); }
       else p.textContent = fmt(n);
     }
     var f = q('#friends'); if (f) f.textContent = fmt(refs.total);
@@ -727,6 +869,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
       if (S.unread > 0) { pt.textContent = '🔔 ' + num(S.unread) + ' new update' + (num(S.unread) === 1 ? '' : 's'); pill.classList.remove('hide'); }
       else pill.classList.add('hide');
     }
+    setBeacon(S.live, S.live ? 'Live giveaway' : 'Closed');
   }
 
   function paintNotifs(list) {
@@ -747,15 +890,15 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     if (S.notifsOpen) { box.classList.add('hide'); S.notifsOpen = false; return; }
     box.innerHTML = '<div class="notif"><span>Loading…</span></div>';
     box.classList.remove('hide'); S.notifsOpen = true;
-    var res = await api('/notifications?session=' + encodeURIComponent(S.session));
+    var res = await api('/notifications?session=' + encodeURIComponent(S.session) + '&campaign_id=' + encodeURIComponent(cid()));
     if (!res || !res.ok) { box.innerHTML = '<div class="notif"><span>' + esc((res && res.error) || 'Could not load updates.') + '</span></div>'; return; }
     S.notifs = res.notifications || [];
     paintNotifs(S.notifs);
     if (S.unread > 0) {
-      await api('/notifications/read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: S.session }) });
+      await api('/notifications/read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: S.session, campaign_id: cid() }) });
       S.unread = 0;
       S.notifs = S.notifs.map(function (n) { n.read = 1; return n; });
-      patch(num(S.me && S.me.points));
+      patch(balance());
     }
   }
 
@@ -778,7 +921,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     setTimeout(function () { layer.remove(); }, 2100);
   }
 
-  /* ============================ TURNSTILE ============================ */
+  /* ---------- turnstile ---------- */
   function mountTurnstile() {
     var box = q('#turnstile'); if (!box) return;
     var ready = function () { var b = q('#submitBtn'); if (b && b.disabled) { b.disabled = false; b.textContent = 'Get my entries'; } };
@@ -813,7 +956,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     document.head.appendChild(s);
   }
 
-  /* ============================ GOOGLE ============================ */
+  /* ---------- google ---------- */
   var gisPromise = null;
   function loadGis() {
     if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(true);
@@ -830,10 +973,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     return gisPromise;
   }
   function hideGoogle() {
-    var w = q('#gWrap'), d = q('#gDiv');
+    var w = q('#gWrap'), d = q('#gDiv'), h = q('#gHelp');
     if (w) w.classList.add('hide');
     if (d) d.classList.add('hide');
+    if (h) h.classList.add('hide');
   }
+  function googleHelp(on) { var h = q('#gHelp'); if (h) h.classList.toggle('hide', !on); }
   async function setupGoogle() {
     var host = q('#gBtn'); if (!host) return;
     try {
@@ -849,23 +994,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
       if (!ok) { hideGoogle(); return; }
       host.setAttribute('data-use_fedcm_for_button', 'true');
       window.google.accounts.id.initialize({
-        client_id: S.authConfig.client_id, nonce: S.authConfig.nonce,
-        callback: onGoogleCred, auto_select: false, cancel_on_tap_outside: true,
-        use_fedcm_for_prompt: true, itp_support: true
+        client_id: S.authConfig.client_id,
+        nonce: S.authConfig.nonce,
+        callback: onGoogleCred,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        use_fedcm_for_prompt: true,
+        itp_support: true
       });
-      var w = Math.max(200, Math.min(400, host.clientWidth || (entry.clientWidth - 42) || 320));
+      var w = Math.max(200, Math.min(400, host.clientWidth || (entry.clientWidth - 40) || 320));
       window.google.accounts.id.renderButton(host, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: w });
-      if (Date.now() >= num(store.get('sd_ot_until')) && !S.session) {
-        try {
-          window.google.accounts.id.prompt(function (n) {
-            try {
-              var dis = n && typeof n.isDismissedMoment === 'function' && n.isDismissedMoment();
-              var ski = n && typeof n.isSkippedMoment === 'function' && n.isSkippedMoment();
-              if (dis || ski) store.set('sd_ot_until', String(Date.now() + 3 * 86400000));
-            } catch (e) {}
-          });
-        } catch (e) {}
-      }
+      googleHelp(true);
     } catch (e) { hideGoogle(); }
   }
   function gBusy(on) { S.gBusy = !!on; var b = q('#gBusy'); if (b) b.classList.toggle('hide', !on); }
@@ -886,7 +1025,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     gBusy(true);
     var res = await api('/auth/google', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ credential: cred, nonce: (S.authConfig && S.authConfig.nonce) || '', rules: !!(r && r.checked), consent: !!(c && c.checked), ref: refCode() })
+      body: JSON.stringify({ credential: cred, nonce: (S.authConfig && S.authConfig.nonce) || '', rules: !!(r && r.checked), consent: !!(c && c.checked), ref: refCode(), campaign_id: cid() })
     });
     gBusy(false);
     if (res && res.ok && res.session) {
@@ -895,11 +1034,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
       await loadDashboard();
       return;
     }
-    setMsg((res && res.error) || 'Google sign-in failed. Please use the email option below.', 'err');
-    S.pendingCred = null; S.authConfig = null; setupGoogle();
+    setMsg((res && res.error) || 'Google sign-in could not be verified. Private browsing often blocks it — use the email option below instead.', 'err');
+    S.pendingCred = null; S.authConfig = null; S.gFailed = true;
+    setupGoogle();
   }
 
-  /* ============================ EMAIL SIGNUP ============================ */
+  /* ---------- email ---------- */
   async function submitEmail() {
     var btn = q('#submitBtn'), em = q('#email'), r = q('#cbRules'), c = q('#cbNews');
     if (!btn || !em) return;
@@ -913,83 +1053,91 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     clearMsg();
     var res = await api('/signup', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, rules: true, consent: !!(c && c.checked), ref: refCode(), 'cf-turnstile-response': token })
+      body: JSON.stringify({ email: email, rules: true, consent: !!(c && c.checked), ref: refCode(), campaign_id: cid(), 'cf-turnstile-response': token })
     });
     if (res && res.ok) {
       S.pending = { kind: res.needs_auth ? 'login' : 'verify', email: email, message: res.message || 'Check your inbox for the link.' };
       S.view = 'pending'; renderEntry(); return;
     }
-    setMsg((res && res.error) || 'Signup failed. Please try again.', 'err');
+    var e = String((res && res.error) || 'Signup failed. Please try again.');
+    if (/personal email/i.test(e)) e = 'Temporary and custom-domain addresses are not accepted. Please use Gmail, Yahoo, Outlook, iCloud or Proton so winner alerts reach you.';
+    setMsg(e, 'err');
     btn.disabled = false; btn.textContent = 'Get my entries';
-    try { if (window.turnstile) window.turnstile.reset(S.turnstileId); } catch (e) {}
+    try { if (window.turnstile) window.turnstile.reset(S.turnstileId); } catch (e2) {}
   }
 
-  /* ============================ DATA ============================ */
+  /* ---------- data ---------- */
   function applyMe(res) {
     S.me = res.me; S.today = res.today || {};
     S.referrals = res.referrals || { total: 0, qualified: 0 };
     S.unread = num(res.unread_notifications);
     S.rates = res.rates || DEF_RATES;
     S.flags = res.flags || { offerwall: true, google_auth: false };
-    /* Never overwrite the page campaign — only record where the ledger credits. */
     S.workerCampaignId = res.campaign ? res.campaign.id : null;
+    S.scopedPoints = (res.campaign_points != null) ? num(res.campaign_points)
+      : (res.campaign && res.campaign.id === cid() && res.campaign.points != null ? num(res.campaign.points) : null);
+    if (res.today && res.today.campaign_checked_in != null) S.today.checked_in = !!res.today.campaign_checked_in;
     S.lastFetch = Date.now();
   }
   async function loadDashboard() {
     S.view = 'loading'; renderEntry();
-    var res = await api('/me?session=' + encodeURIComponent(S.session));
+    var res = await api('/me?session=' + encodeURIComponent(S.session) + '&campaign_id=' + encodeURIComponent(cid()));
     if (!res || !res.ok || !res.me) { signOut(false); return; }
     applyMe(res); S.view = 'dashboard'; renderEntry();
+    setBeacon(S.live, S.live ? 'Live giveaway' : 'Closed');
   }
   async function refresh() {
     if (!S.session || S.view !== 'dashboard' || S.refreshing) return;
     S.refreshing = true;
-    var prev = num(S.me && S.me.points);
-    var res = await api('/me?session=' + encodeURIComponent(S.session));
+    var prev = balance();
+    var res = await api('/me?session=' + encodeURIComponent(S.session) + '&campaign_id=' + encodeURIComponent(cid()));
     S.refreshing = false;
     if (!res || !res.ok || !res.me) { if (res && res._net) return; signOut(false); return; }
     applyMe(res); patch(prev);
   }
   function signOut(notify) {
     store.del('sd_session');
-    S.session = null; S.me = null; S.today = null; S.notifs = null;
+    S.session = null; S.me = null; S.today = null; S.notifs = null; S.scopedPoints = null;
     S.notifsOpen = false; S.unread = 0; S.authConfig = null; S.workerCampaignId = null;
     try { if (window.google && window.google.accounts && window.google.accounts.id) window.google.accounts.id.disableAutoSelect(); } catch (e) {}
     S.view = S.live ? 'signup' : 'closed';
     renderEntry();
+    setBeacon(S.live, S.live ? 'Live giveaway' : 'Closed');
     if (notify) toast('Signed out.', 'ok');
   }
 
-  /* ============================ ACTIONS ============================ */
+  /* ---------- actions ---------- */
   async function doCheckin(btn) {
     if (!btn) return;
     btn.disabled = true; btn.innerHTML = '<span class="spin sm light"></span>';
-    var res = await api('/checkin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: S.session }) });
+    var res = await api('/checkin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: S.session, campaign_id: cid() }) });
     if (res && res.ok) {
-      var prev = num(S.me && S.me.points);
-      S.me.points = prev + num(res.awarded); S.today.checked_in = true;
+      var prev = balance();
+      if (S.scopedPoints != null) S.scopedPoints = prev + num(res.awarded);
+      else S.me.points = num(S.me.points) + num(res.awarded);
+      S.today.checked_in = true;
       var slot = q('#checkinSlot');
       if (slot) { slot.setAttribute('data-state', 'done'); slot.innerHTML = '<span class="tag done">Claimed ✓</span>'; }
-      animateNum(q('#points'), prev, num(S.me.points));
+      animateNum(q('#points'), prev, balance());
       toast('+' + num(res.awarded) + ' entries — see you tomorrow!', 'ok');
     } else {
       btn.disabled = false; btn.textContent = '+' + num(R().checkin);
       toast((res && res.error) || 'Check-in failed. Please try again.', 'err');
-      if (res && /already/i.test(String(res.error || ''))) { S.today.checked_in = true; patch(num(S.me.points)); }
+      if (res && /already/i.test(String(res.error || ''))) { S.today.checked_in = true; patch(balance()); }
     }
   }
   async function doWall(btn) {
     if (!btn) return;
     var label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Opening…';
-    var res = await api('/offerwall-link?session=' + encodeURIComponent(S.session));
+    var res = await api('/offerwall-link?session=' + encodeURIComponent(S.session) + '&campaign_id=' + encodeURIComponent(cid()));
     if (res && res.ok && res.url) {
       var w = window.open(res.url, '_blank', 'noopener');
       S.fastUntil = Date.now() + 180000; S.lastFetch = 0;
       toast(w ? 'Complete a task — your entries update here automatically.' : 'Allow pop-ups, then tap Earn entries again.', w ? 'ok' : 'err', 4200);
     } else {
       toast((res && res.error) || 'Could not open the bonus wall. Try again.', 'err');
-      if (res && /paused/i.test(String(res.error || ''))) { S.flags.offerwall = false; patch(num(S.me && S.me.points)); }
+      if (res && /paused/i.test(String(res.error || ''))) { S.flags.offerwall = false; patch(balance()); }
     }
     var live = q('#wallBtn');
     if (live) { live.disabled = false; live.textContent = label; }
@@ -1007,9 +1155,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
   }
   async function shareRef() {
     var me = S.me || {}, r = R();
-    var url = HOME + '/?ref=' + encodeURIComponent(me.referral_code || '');
+    var url = HOME + linkFor(cid()) + '&ref=' + encodeURIComponent(me.referral_code || '');
     if (navigator.share) {
-      try { await navigator.share({ title: 'StackDeals Giveaway', text: 'Join me in this free giveaway — we both get +' + num(r.referral_verify) + ' entries when you sign up.', url: url }); return; }
+      try { await navigator.share({ title: (S.campaign && S.campaign.title) || 'StackDeals Giveaway', text: 'Join me in this free giveaway — we both get +' + num(r.referral_verify) + ' entries when you sign up.', url: url }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     copyRef(q('[data-act="copy"]'));
@@ -1020,7 +1168,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     setTimeout(function () { entry.classList.remove('flash'); }, 1400);
   }
 
-  /* ============================ EVENTS ============================ */
+  /* ---------- events ---------- */
   entry.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
     if (!t || !entry.contains(t)) return;
@@ -1034,19 +1182,27 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     if (a === 'recheck') { t.disabled = true; t.textContent = 'Checking…'; if (S.session) loadDashboard(); else location.reload(); return; }
     if (a === 'back') { S.pending = null; S.authConfig = null; S.view = 'signup'; renderEntry(); return; }
   });
-  entry.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'signupForm') { e.preventDefault(); submitEmail(); }
-  });
+  entry.addEventListener('submit', function (e) { if (e.target && e.target.id === 'signupForm') { e.preventDefault(); submitEmail(); } });
   entry.addEventListener('change', function (e) {
     var el = e.target;
     if (el && el.id === 'cbRules' && el.checked && S.pendingCred) {
       var c = S.pendingCred; S.pendingCred = null; clearMsg(); submitGoogle(c);
     }
   });
-  byId('navEnter').addEventListener('click', focusEntry);
+  byId('mbarBtn').addEventListener('click', focusEntry);
   byId('retry').addEventListener('click', boot);
 
-  /* ============================ PAGE RENDER ============================ */
+  var entryIO = null;
+  function observeEntry() {
+    if (entryIO) entryIO.disconnect();
+    entryIO = new IntersectionObserver(function (ents) {
+      S.entryVisible = ents.some(function (en) { return en.isIntersecting && en.intersectionRatio > 0.28; });
+      byId('mbar').classList.toggle('away', S.entryVisible || !S.live);
+    }, { threshold: [0, 0.28, 0.6] });
+    entryIO.observe(entry);
+  }
+
+  /* ---------- page render ---------- */
   function renderActions(raw) {
     var list = [];
     try { list = JSON.parse(raw || '[]'); } catch (e) { list = []; }
@@ -1058,36 +1214,41 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
       rows.map(function (a) {
         return '<div class="act-row"><span>' + esc(a.title) + '</span><a class="btn sm" href="' + esc(safeLink(a.link)) + '" target="_blank" rel="noopener noreferrer">Open →</a></div>';
       }).join('') +
-      '<p style="font-size:12px;color:#166534;margin-top:12px">Optional extras. Your entries are tracked in the entry stub.</p></div>';
+      '<p style="font-size:11.5px;color:#166534;margin-top:11px">Optional extras. Your entries are tracked in the entry stub.</p></div>';
   }
-  function renderWallCard(showIt) {
-    if (!showIt) return;
+  function renderWallCard(on) {
+    if (!on) return;
     byId('wallSlot').innerHTML =
       '<div class="card wall-card reveal"><h2><span class="ic">⚡</span>Bonus tasks</h2>' +
       '<p>Short tasks, usually 60–90 seconds, matched to your device. They credit automatically and your entry count updates in the stub without a refresh. Exact values and your remaining daily allowance are shown there.</p>' +
       '<button class="btn warm" id="wallJump">Go to my tasks →</button></div>';
-    var b = byId('wallJump');
-    if (b) b.addEventListener('click', focusEntry);
+    var b = byId('wallJump'); if (b) b.addEventListener('click', focusEntry);
   }
   function notice(kind, html) {
-    byId('noticeSlot').innerHTML = '<div class="notice ' + kind + '"><span class="ic">' + (kind === 'closed' ? '⛔' : kind === 'info' ? 'ℹ️' : '⚠️') + '</span><div>' + html + '</div></div>';
+    byId('noticeSlot').innerHTML = '<div class="notice ' + kind + '"><span class="ic">' + (kind === 'closed' ? '⛔' : '⚠️') + '</span><div>' + html + '</div></div>';
   }
-  function renderOthers() {
-    if (S.activeList.length < 2) return;
-    byId('otherSlot').innerHTML = '<div class="other"><span>Running now:</span>' +
+  function renderSwitch() {
+    if (S.activeList.length < 2) { hide('switch'); byId('drawerContests').innerHTML = ''; return; }
+    var html = S.activeList.map(function (c) {
+      var here = S.campaign && c.id === S.campaign.id;
+      return '<a class="' + (here ? 'here' : '') + '" href="' + esc(linkFor(c.id)) + '"><i></i>' + esc(c.title) + '</a>';
+    }).join('');
+    byId('switch').innerHTML = html; show('switch');
+    byId('drawerContests').innerHTML = '<div class="dhead">Running now</div>' +
       S.activeList.map(function (c) {
         var here = S.campaign && c.id === S.campaign.id;
-        return '<a class="' + (here ? 'here' : '') + '" href="?id=' + encodeURIComponent(c.id) + '">' + (here ? '● ' : '') + esc(c.title) + '</a>';
-      }).join('') + '</div>';
+        return '<a class="dl" href="' + esc(linkFor(c.id)) + '">' + esc(c.title) + '<small>' + (here ? 'Viewing' : 'Open') + '</small></a>';
+      }).join('');
   }
   function fail(title, body) {
     hide('loading'); hide('content'); hide('hero');
+    byId('mbar').classList.add('away');
     if (title) byId('errTitle').textContent = title;
     if (body) byId('errBody').textContent = body;
     show('error');
   }
 
-  /* ============================ BOOT ============================ */
+  /* ---------- boot ---------- */
   async function boot() {
     hide('error'); show('loading'); hide('content'); hide('hero');
 
@@ -1124,6 +1285,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
 
     var c = detail.campaign;
     S.campaign = c;
+    S.cover = safeImg(c.image_url || c.cover_image || c.image || c.banner_url || '');
     S.activeList = (listRes && listRes.ok && Array.isArray(listRes.campaigns)) ? listRes.campaigns : [];
     S.primary = S.activeList.length ? S.activeList[0] : null;
     var serverNow = num(c.now) || num(listRes && listRes.now) || Math.floor(Date.now() / 1000);
@@ -1137,6 +1299,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     document.title = c.title + ' | StackDeals Giveaway';
     var og = q('meta[property="og:title"]'); if (og) og.setAttribute('content', c.title + ' | StackDeals');
     var od = q('meta[property="og:description"]'); if (od) od.setAttribute('content', 'Win ' + (c.prize || 'a prize') + '. Free to enter. No purchase necessary.');
+    var oi = q('meta[property="og:image"]'); if (oi && S.cover) oi.setAttribute('content', S.cover);
 
     byId('hTitle').textContent = c.title;
     byId('hPrize').textContent = c.prize || 'Mystery prize';
@@ -1144,6 +1307,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     byId('pName').textContent = c.prize || 'Mystery prize';
     byId('pWinners').textContent = String(c.winners || 1);
     byId('pSerial').textContent = 'SD-' + String(c.id || '').toUpperCase().slice(0, 18);
+    byId('drawerPrize').textContent = c.prize || '—';
+    byId('mbarTitle').textContent = c.title;
 
     if (c.custom_instructions && String(c.custom_instructions).trim()) {
       var safe = sanitize(c.custom_instructions);
@@ -1151,20 +1316,21 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     }
     renderActions(c.custom_actions);
     renderWallCard(S.live && num(c.show_offerwall) !== 0);
-    renderOthers();
+    renderSwitch();
+    applyCover();
 
     if (!S.live) {
-      setLiveBadge(false, notExpired ? 'Opens soon' : 'Entries closed');
+      setBeacon(false, notExpired ? 'Opens soon' : 'Closed');
       var alt = S.primary && S.primary.id !== c.id
-        ? '<a href="?id=' + encodeURIComponent(S.primary.id) + '">Enter ' + esc(S.primary.title) + ' instead →</a>'
+        ? '<a href="' + esc(linkFor(S.primary.id)) + '">Enter ' + esc(S.primary.title) + ' instead →</a>'
         : '<a href="/">See what is live now →</a>';
       notice('closed', '<b>Entries are closed for this giveaway.</b>' + (notExpired ? 'It has not opened yet. ' : 'The timer ran out or the draw has taken place. ') + alt);
       byId('sideLabel').textContent = 'Entries closed';
       S.view = 'closed';
     } else {
-      setLiveBadge(true, 'Live giveaway');
+      setBeacon(true, 'Live giveaway');
       if (!S.isPrimary) {
-        notice('warn', '<b>One contest runs at a time.</b>You are viewing <strong>' + esc(c.title) + '</strong>, but entries earned right now are credited to <strong>' + esc(S.primary.title) + '</strong>. <a href="?id=' + encodeURIComponent(S.primary.id) + '">Open that giveaway →</a>');
+        notice('warn', '<b>One contest is open for tasks at a time.</b>You are viewing <strong>' + esc(c.title) + '</strong>, but task entries right now are credited to <strong>' + esc(S.primary.title) + '</strong>. <a href="' + esc(linkFor(S.primary.id)) + '">Open that giveaway →</a>');
         byId('sideLabel').textContent = 'Credits to ' + S.primary.title;
       } else {
         byId('sideLabel').textContent = 'Your entry stub';
@@ -1177,10 +1343,13 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
     if (S.clockTimer) clearInterval(S.clockTimer);
     S.clockTimer = setInterval(tickClock, 1000);
 
-    if (S.session && S.live) { await loadDashboard(); }
-    else { renderEntry(); }
+    if (S.session && S.live) await loadDashboard();
+    else renderEntry();
 
-    if (!S.pollTimer) {
+    byId('mbar').classList.toggle('away', !S.live || S.entryVisible);
+
+    if (!S.loopsOn) {
+      S.loopsOn = true;
       S.pollTimer = setInterval(function () {
         if (S.view !== 'dashboard' || document.visibilityState === 'hidden') return;
         var now = Date.now(), fast = now < S.fastUntil;
@@ -1190,24 +1359,24 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size
         if (document.visibilityState === 'visible' && S.view === 'dashboard') refresh();
       });
       window.addEventListener('focus', function () { if (S.view === 'dashboard') refresh(); });
+
+      var io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); } });
+      }, { threshold: 0.05 });
+      Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (n, i) {
+        n.style.transitionDelay = (Math.min(i, 5) * 45) + 'ms'; io.observe(n);
+      });
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links [data-nav]'));
+      var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      var onScroll = function () {
+        var y = window.scrollY + 110, active = -1;
+        secs.forEach(function (s, i) { if (s && s.offsetTop <= y) active = i; });
+        links.forEach(function (a, i) { a.classList.toggle('on', i === active); });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     }
-
-    var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); } });
-    }, { threshold: 0.06 });
-    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (n, i) {
-      n.style.transitionDelay = (Math.min(i, 5) * 50) + 'ms'; io.observe(n);
-    });
-
-    var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
-    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-    var onScroll = function () {
-      var y = window.scrollY + 120, active = -1;
-      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) active = i; });
-      links.forEach(function (a, i) { a.classList.toggle('on', i === active); });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
   }
 
   boot();
