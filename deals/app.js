@@ -1,5 +1,6 @@
 const WORKER_URL = "https://api2.getstackdeals.xyz"; // NO trailing slash
 const $ = (id) => document.getElementById(id);
+
 const ICONS = {
   thumb: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" /></svg>`,
   flag: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`,
@@ -7,11 +8,25 @@ const ICONS = {
   note: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>`,
   share: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>`,
   bars: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="6" y="6" width="3" height="9" rx="1"/><rect x="11" y="2" width="3" height="13" rx="1"/></svg>`,
+  star: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.2l-4.94 2.6.94-5.5-4-3.9 5.53-.8z"/></svg>`,
+  flame: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5c3.1 3.6 4.7 6.3 4.7 8.8A4.7 4.7 0 0110 18.5a4.7 4.7 0 01-4.7-8.2c0-2.5 1.6-5.2 4.7-8.8z"/></svg>`,
+  trend: `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5.5 5.5L12 8l5 5"/><path d="M17 9.5V13h-3.5"/></svg>`,
   noImage: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`
 };
+
+const TYPE_CHIP = { code: "Code", coupon: "Coupon", sns: "S&S", drop: "Price drop" };
+const TYPE_LABEL = { code: "Promo code", coupon: "Coupon", sns: "Subscribe & Save", drop: "Price drop" };
+const BADGES = [
+  { key: "choice", label: "Amazon's Choice", cls: "b-choice", icon: () => ICONS.star },
+  { key: "hot", label: "Hot", cls: "b-hot", icon: () => ICONS.flame },
+  { key: "low3m", label: "3-Month Low", cls: "b-low3m", icon: () => ICONS.trend }
+];
+
 let allDeals = [];
 const dealsById = new Map();
 let activeCategory = "All";
+let activeType = "all";
+let activeBadge = "";
 let searchQuery = "";
 let sortBy = "featured";
 let updatedAtText = "";
@@ -24,44 +39,83 @@ const sdSession = (() => {
   return localStorage.getItem("sd_session") || "";
 })();
 
+/* ---------- helpers ---------- */
 function fmtBought(n) {
   n = +n || 0;
   if (n >= 1000) { const k = n / 1000; return (Number.isInteger(k) ? k : Math.round(k)) + "k+"; }
   return n + "+";
 }
 function shortTitle(t) { return String(t || "").split("|")[0].trim() || String(t || ""); }
-function dealTypeLabel(d) {
-  if (d.promo_code) return "Code";
+function dealTypeKey(d) {
+  if (d.promo_code) return "code";
   const c = String(d.clip_coupon_text || "");
-  if (/^clip/i.test(c)) return "Coupon";
-  if (/^subscribe/i.test(c)) return "S&S";
-  return "Price drop";
+  if (/^clip/i.test(c)) return "coupon";
+  if (/^subscribe/i.test(c)) return "sns";
+  return "drop";
 }
-function cleanBlurb(b) { return String(b || "").replace(/\s*•\s*[\d.,]+k?\+\s*bought last month/gi, "").replace(/\s*•\s*$/,"").trim(); }
+function dealTypeLabel(d) { return TYPE_LABEL[dealTypeKey(d)]; }
+function cleanBlurb(b) { return String(b || "").replace(/\s*•\s*[\d.,]+k?\+\s*bought last month/gi, "").replace(/\s*•\s*$/, "").trim(); }
 function parseBadges(b) { try { const v = JSON.parse(b || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
+function badgeSet(d) {
+  const out = new Set();
+  const push = (raw) => {
+    const s = String(raw || "").toLowerCase();
+    if (!s) return;
+    if (/choice/.test(s)) out.add("choice");
+    if (/\bhot\b/.test(s)) out.add("hot");
+    if (/3[\s-]?month\s*low|low3m|3-month low/.test(s)) out.add("low3m");
+  };
+  parseBadges(d.badges).forEach(push);
+  push(d.badge);
+  if (+d.bought >= 10000) out.add("hot");
+  return out;
+}
+function savedOf(d) {
+  let s = d.saved_amount;
+  if (s == null && Number.isFinite(+d.regular_price) && Number.isFinite(+d.sale_price)) s = +d.regular_price - +d.sale_price;
+  return Number.isFinite(+s) ? +s : 0;
+}
+function expiryTs(d) {
+  if (!d.expiry_date) return Infinity;
+  const t = new Date(d.expiry_date).getTime();
+  return isNaN(t) ? Infinity : t;
+}
+function filtersActive() {
+  return activeCategory !== "All" || activeType !== "all" || !!activeBadge || !!searchQuery || sortBy !== "featured";
+}
 
+/* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const menuBtn = $("menu-btn"), mobileMenu = $("mobile-menu");
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener("click", () => { const open = mobileMenu.classList.toggle("hidden") === false; menuBtn.setAttribute("aria-expanded", String(open)); });
     mobileMenu.addEventListener("click", (e) => { if (e.target.closest("a")) mobileMenu.classList.add("hidden"); });
   }
+
+  renderBadgeChips();
+
   $("search-input").addEventListener("input", (e) => { searchQuery = e.target.value.toLowerCase().trim(); renderDeals(); });
   $("sort-select").addEventListener("change", (e) => { sortBy = e.target.value; renderDeals(); });
+  $("type-select").addEventListener("change", (e) => { activeType = e.target.value; renderDeals(); });
+  $("clear-filters").addEventListener("click", () => clearFilters(true));
+
   $("deals-grid").addEventListener("click", (e) => {
     const el = e.target.closest("[data-action]");
     if (!el) return;
+    const action = el.dataset.action;
+    if (action === "clear-filters") { clearFilters(true); return; }
     const card = e.target.closest("article[data-id]");
     const id = card ? card.dataset.id : "";
     if (!id) return;
-    const action = el.dataset.action;
     if (action === "cta") { trackClick(id); return; }
     if (action === "copy") { e.preventDefault(); copyCode(el); return; }
     if (action === "like") { handleUpvote(id, el); return; }
     if (action === "share") { openShareModal(id); return; }
     if (action === "details") { openDetails(id); return; }
+    if (action === "filter-type") { e.preventDefault(); setType(el.dataset.type); return; }
     if (action === "report") { openReportPage(id, el.dataset.asin || ""); }
   });
+
   $("share-close").addEventListener("click", closeShareModal);
   $("share-overlay").addEventListener("click", closeShareModal);
   $("details-close").addEventListener("click", closeDetails);
@@ -79,6 +133,31 @@ document.addEventListener("DOMContentLoaded", () => {
   fetchDeals();
 });
 
+function renderBadgeChips() {
+  const wrap = $("badge-chips");
+  wrap.innerHTML = BADGES.map(b => `<button class="badge-chip ${b.cls} shrink-0" data-badge="${b.key}">${b.icon()}<span>${b.label}</span></button>`).join("");
+  wrap.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-badge]");
+    if (!btn) return;
+    activeBadge = activeBadge === btn.dataset.badge ? "" : btn.dataset.badge;
+    renderDeals();
+  });
+}
+
+function setType(t) {
+  activeType = activeType === t ? "all" : t;
+  renderDeals();
+  showToast(activeType === "all" ? "Type filter cleared" : `Showing ${TYPE_LABEL[activeType]} deals`);
+}
+
+function clearFilters(announce) {
+  activeCategory = "All"; activeType = "all"; activeBadge = ""; searchQuery = ""; sortBy = "featured";
+  $("search-input").value = "";
+  renderDeals();
+  if (announce) showToast("Filters cleared");
+}
+
+/* ---------- data ---------- */
 async function fetchDeals() {
   try {
     const res = await fetch(`${WORKER_URL}/api/deals/public`);
@@ -98,6 +177,7 @@ async function fetchDeals() {
     $("last-updated").textContent = "Connection error";
   }
 }
+
 function renderCategoryPills() {
   const container = $("category-pills");
   container.innerHTML = `<button class="category-btn active shrink-0" data-cat="All">All Deals</button>`;
@@ -110,10 +190,10 @@ function renderCategoryPills() {
   container.addEventListener("click", (e) => {
     const btn = e.target.closest(".category-btn"); if (!btn) return;
     activeCategory = btn.dataset.cat;
-    container.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active"); renderDeals();
+    renderDeals();
   });
 }
+
 function formatExpiry(expiryDateStr, expiryHint) {
   if (!expiryDateStr && !expiryHint) return "";
   if (expiryDateStr) {
@@ -127,15 +207,54 @@ function formatExpiry(expiryDateStr, expiryHint) {
   }
   return expiryHint;
 }
+
+function syncControls() {
+  $("category-pills").querySelectorAll(".category-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCategory));
+  $("badge-chips").querySelectorAll("[data-badge]").forEach(b => b.classList.toggle("on", b.dataset.badge === activeBadge));
+  $("type-select").value = activeType;
+  $("sort-select").value = sortBy;
+  $("clear-filters").classList.toggle("hidden", !filtersActive());
+}
+
 function renderDeals() {
   let filtered = activeCategory === "All" ? [...allDeals] : allDeals.filter(d => d.category === activeCategory);
-  if (searchQuery) filtered = filtered.filter(d => (d.title || "").toLowerCase().includes(searchQuery) || (d.promo_code || "").toLowerCase().includes(searchQuery) || (d.category || "").toLowerCase().includes(searchQuery));
-  if (sortBy === "discount") filtered.sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0));
-  else if (sortBy === "likes") filtered.sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
-  else if (sortBy === "price_asc") filtered.sort((a, b) => (a.sale_price ?? 99999) - (b.sale_price ?? 99999));
+  if (activeType !== "all") filtered = filtered.filter(d => dealTypeKey(d) === activeType);
+  if (activeBadge) filtered = filtered.filter(d => badgeSet(d).has(activeBadge));
+  if (searchQuery) {
+    filtered = filtered.filter(d =>
+      (d.title || "").toLowerCase().includes(searchQuery) ||
+      (d.promo_code || "").toLowerCase().includes(searchQuery) ||
+      (d.category || "").toLowerCase().includes(searchQuery) ||
+      (d.merchant || "").toLowerCase().includes(searchQuery)
+    );
+  }
+
+  const cmp = {
+    featured: () => 0,
+    popular: (a, b) => (+b.bought || 0) - (+a.bought || 0),
+    saved: (a, b) => savedOf(b) - savedOf(a),
+    discount: (a, b) => (+b.discount_pct || 0) - (+a.discount_pct || 0),
+    price_asc: (a, b) => (a.sale_price ?? 99999) - (b.sale_price ?? 99999),
+    ending: (a, b) => expiryTs(a) - expiryTs(b),
+    newest: (a, b) => String(b.verified_at || "").localeCompare(String(a.verified_at || ""))
+  }[sortBy] || (() => 0);
+  const deadRank = (d) => Number(d.is_dead) === 1 ? 1 : 0;
+  filtered.sort((a, b) => deadRank(a) - deadRank(b) || cmp(a, b));
+
   $("last-updated").textContent = `${filtered.length} of ${allDeals.length} deals · Updated ${updatedAtText}`;
+  syncControls();
+
   const grid = $("deals-grid");
-  if (!filtered.length) { grid.innerHTML = `<div class="col-span-full text-center py-20 text-slate-500">No deals match your filters right now.</div>`; return; }
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="col-span-full text-center py-20 text-slate-500">
+      <p class="font-semibold mb-1">No deals match your filters right now.</p>
+      <p class="text-sm mb-4">Try a different type, badge or category.</p>
+      <button data-action="clear-filters" class="filter-clear mx-auto">✕ Clear filters</button>
+    </div>`;
+    if (impressionObserver) impressionObserver.disconnect();
+    return;
+  }
+
   grid.innerHTML = filtered.map(cardHTML).join("");
   if (impressionObserver) impressionObserver.disconnect();
   impressionObserver = new IntersectionObserver((entries) => {
@@ -148,6 +267,8 @@ function renderDeals() {
   }, { threshold: 0.5 });
   grid.querySelectorAll("article[data-id]").forEach(el => { if (!seenImpressions.has(el.dataset.id)) impressionObserver.observe(el); });
 }
+
+/* ---------- card ---------- */
 function cardHTML(deal) {
   const id = String(deal.id);
   const eid = escapeHtml(id);
@@ -156,28 +277,35 @@ function cardHTML(deal) {
   const reports = Number(deal.dead_reports) || 0;
   const sale = fmtMoney(deal.sale_price);
   const reg = fmtMoney(deal.regular_price);
-  let savedVal = deal.saved_amount;
-  if (savedVal == null && Number.isFinite(+deal.regular_price) && Number.isFinite(+deal.sale_price)) savedVal = +deal.regular_price - +deal.sale_price;
-  const saved = fmtMoney(savedVal);
+  const saved = fmtMoney(savedOf(deal)) && savedOf(deal) > 0 ? fmtMoney(savedOf(deal)) : "";
   const pct = Number(deal.discount_pct) > 0 ? `${Math.round(deal.discount_pct)}% OFF` : "";
+  const bset = badgeSet(deal);
+
   let rightBadge = "";
   if (dead) rightBadge = `<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10 shadow-sm">Expired</span>`;
   else if (reports > 0) rightBadge = `<span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded z-10 shadow-sm" title="${reports} community report(s)">⚠ ${reports}</span>`;
   else if (deal.badge) rightBadge = `<span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase z-10 shadow-sm">${escapeHtml(deal.badge)}</span>`;
+
   const backup = escapeHtml(deal.image_backup || "");
   const imageInner = deal.image_url
     ? `<img src="${escapeHtml(deal.image_url)}" data-backup="${backup}" alt="${escapeHtml(deal.title)}" class="max-h-full max-w-full object-contain ${dead ? "opacity-60" : ""}" loading="lazy" decoding="async" onerror="imgFallback(this)" />
 <div class="hidden absolute inset-0 items-center justify-center text-slate-400 text-xs flex-col gap-1">${ICONS.noImage}<span>No Image</span></div>`
     : `<div class="flex flex-col items-center justify-center text-slate-400 text-xs gap-1">${ICONS.noImage}<span>No Image Available</span></div>`;
+
   const smartExpiry = formatExpiry(deal.expiry_date, deal.expiry_hint);
   const noteInBox = !deal.promo_code && !!deal.clip_coupon_text;
   const metaBits = [];
   if (smartExpiry) metaBits.push(`<span class="flex items-center gap-1 min-w-0 ${smartExpiry === 'Expired' || smartExpiry === 'Ends today' ? 'text-red-600 font-semibold' : ''}">${ICONS.clock}<span class="truncate">${escapeHtml(smartExpiry)}</span></span>`);
   const metaHtml = metaBits.length ? `<div class="px-3 mt-1 flex items-center gap-3 text-[11px] text-slate-500 overflow-hidden">${metaBits.join("")}</div>` : "";
-  // Own amber demand chip (always present because we only publish >=1k bought)
-  const demandHtml = (+deal.bought > 0)
-    ? `<div class="px-3 mt-2"><span class="sd-demand">${ICONS.bars}<span>${fmtBought(deal.bought)} bought</span><span class="sd-demand-sub">in 30 days</span></span></div>`
+
+  // Type chip + demand chip share one line.
+  const tkey = dealTypeKey(deal);
+  const typeChip = `<button data-action="filter-type" data-type="${tkey}" class="sd-type t-${tkey}" title="Show only ${escapeHtml(TYPE_LABEL[tkey])} deals">${escapeHtml(TYPE_CHIP[tkey])}</button>`;
+  const demandChip = (+deal.bought > 0)
+    ? `<span class="sd-demand">${ICONS.bars}<span>${fmtBought(deal.bought)} bought</span><span class="sd-demand-sub">in 30 days</span></span>`
     : "";
+  const chipRow = `<div class="px-3 mt-2 flex items-center gap-2 flex-wrap">${typeChip}${demandChip}</div>`;
+
   let codeHtml = "";
   if (deal.promo_code) {
     codeHtml = `<div class="mx-3 mt-2 bg-slate-50 border border-dashed border-slate-300 rounded-md p-1.5 flex justify-between items-center gap-2">
@@ -186,11 +314,14 @@ function cardHTML(deal) {
   } else if (noteInBox) {
     codeHtml = `<div class="mx-3 mt-2 bg-green-50 border border-green-200 rounded-md p-1.5 text-center"><span class="text-[11px] font-bold text-green-800">🎟️ ${escapeHtml(deal.clip_coupon_text)}</span></div>`;
   }
+
   const ctaHtml = dead
     ? `<div class="w-full bg-slate-200 text-slate-500 text-sm font-bold py-2.5 text-center mt-3 cursor-not-allowed select-none">Deal Expired</div>`
     : `<a href="${url}" target="_blank" rel="nofollow sponsored noopener noreferrer" data-action="cta" class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 text-center mt-3 transition-colors">Get Deal on Amazon</a>`;
+
   const hasVoted = votedDeals.has(id);
   const likeClass = hasVoted ? "text-blue-600 bg-blue-50" : "text-slate-500 hover:text-blue-600 hover:bg-slate-100";
+
   return `
 <article data-id="${eid}" id="deal-${eid}" class="deal-card bg-white rounded-xl overflow-hidden flex flex-col h-full">
 <div class="relative bg-white h-40 flex items-center justify-center p-3 border-b border-slate-100">
@@ -209,7 +340,7 @@ ${reg ? `<span class="text-xs text-slate-400 line-through">${reg}</span>` : ""}
 ${saved ? `<span class="text-xs font-bold text-emerald-600">Save ${saved}</span>` : ""}
 ${pct ? `<span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">${pct}</span>` : ""}
 </div>
-${demandHtml}
+${chipRow}
 ${codeHtml}
 </div>
 ${ctaHtml}
@@ -221,34 +352,41 @@ ${ctaHtml}
 </div>
 </article>`;
 }
+
 function imgFallback(img) {
   const backup = img.dataset.backup;
   if (backup && img.src !== backup) { img.dataset.backup = ""; img.src = backup; return; }
   img.style.display = "none";
   if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
 }
+
+/* ---------- details ---------- */
 function openDetails(id) {
   const d = dealsById.get(id); if (!d) return;
   const badges = parseBadges(d.badges);
+  const tkey = dealTypeKey(d);
   const rows = [];
   rows.push(`<img src="${escapeHtml(d.image_url || d.image_backup || "")}" alt="" class="w-full h-44 object-contain bg-slate-50 rounded-lg border border-slate-100 mb-3" onerror="this.style.display='none'">`);
   rows.push(`<h4 class="font-bold text-slate-900 text-sm leading-snug mb-2">${escapeHtml(d.title || "")}</h4>`);
   if (d.blurb) rows.push(`<p class="text-xs text-slate-600 mb-3">${escapeHtml(cleanBlurb(d.blurb))}</p>`);
   const chips = [];
-  chips.push(`<span class="sd-demand">${ICONS.bars}<span>${fmtBought(d.bought)} bought</span><span class="sd-demand-sub">in 30 days</span></span>`);
-  chips.push(`<span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-1 rounded">${escapeHtml(dealTypeLabel(d))}</span>`);
+  chips.push(`<span class="sd-type t-${tkey}">${escapeHtml(TYPE_CHIP[tkey])}</span>`);
+  if (+d.bought > 0) chips.push(`<span class="sd-demand">${ICONS.bars}<span>${fmtBought(d.bought)} bought</span><span class="sd-demand-sub">in 30 days</span></span>`);
   badges.forEach(b => chips.push(`<span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded">${escapeHtml(b)}</span>`));
-  rows.push(`<div class="flex flex-wrap gap-1.5 mb-3">${chips.join("")}</div>`);
+  rows.push(`<div class="flex flex-wrap items-center gap-1.5 mb-3">${chips.join("")}</div>`);
   const facts = [];
   if (+d.rating > 0) facts.push(`Rating: ${d.rating}★ (${Number(d.ratings_count || 0).toLocaleString()} reviews)`);
   else if (+d.ratings_count > 0) facts.push(`${Number(d.ratings_count).toLocaleString()} ratings`);
   const exp = formatExpiry(d.expiry_date, d.expiry_hint); if (exp) facts.push(exp);
   if (d.merchant) facts.push(`Sold by: ${escapeHtml(d.merchant)}`);
+  if (d.source_site) facts.push(`Sourced from: ${escapeHtml(d.source_site)}`);
   if (facts.length) rows.push(`<ul class="text-xs text-slate-600 space-y-1 mb-1">${facts.map(f => `<li>• ${f}</li>`).join("")}</ul>`);
   $("details-body").innerHTML = rows.join("");
   const m = $("details-modal"); m.classList.remove("hidden"); m.classList.add("flex");
 }
 function closeDetails() { const m = $("details-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
+/* ---------- interactions ---------- */
 function handleUpvote(id, btn) {
   if (votedDeals.has(id)) return;
   votedDeals.add(id); localStorage.setItem("votedDeals", JSON.stringify([...votedDeals]));
@@ -289,7 +427,7 @@ function setShareCopyState(ok) {
   else btn.textContent = "Copy";
 }
 function closeShareModal() { const m = $("share-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-function openReportPage(id, asin) { window.open(`report.html?id=${encodeURIComponent(id)}&asin=${encodeURIComponent(asin)}`, "_blank", "width=500,height=640"); }
+function openReportPage(id, asin) { window.open(`report.html?id=${encodeURIComponent(id)}&asin=${encodeURIComponent(asin)}`, "_blank", "width=500,height=680"); }
 function trackClick(id) { beacon({ deal_id: id, type: "click" }); }
 function beacon(payload) {
   const data = JSON.stringify(payload); const endpoint = `${WORKER_URL}/api/analytics`;
