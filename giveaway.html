@@ -1,230 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giveaway Details | StackDeals</title>
-  <meta name="description" content="Enter this StackDeals giveaway for free, complete bonus tasks, and win.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
-  <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --line: #e2e8f0; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --radius: 12px; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-    header { background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 0; }
-    .nav-wrap { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 22px; font-weight: 800; color: var(--text); text-decoration: none; }
-    .layout { display: grid; grid-template-columns: 1fr 400px; gap: 40px; padding: 40px 0; }
-    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
-    .campaign-info h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; }
-    .prize-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 20px; margin: 24px 0; }
-    .prize-box h3 { color: var(--primary); font-size: 18px; margin-bottom: 8px; }
-    .countdown-strip { display: flex; gap: 12px; margin: 24px 0; }
-    .countdown-unit { background: var(--card); border: 1px solid var(--line); padding: 12px; border-radius: 8px; text-align: center; min-width: 70px; }
-    .countdown-unit span { display: block; font-size: 24px; font-weight: 800; color: var(--text); }
-    .countdown-unit small { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .rules-list { margin: 24px 0; padding-left: 20px; color: var(--muted); }
-    .rules-list li { margin-bottom: 8px; }
-    .widget-sticky { position: sticky; top: 100px; }
-    .loading-state { text-align: center; padding: 60px 20px; color: var(--muted); }
-    .btn { display: inline-block; padding: 10px 20px; background: var(--primary); color: #fff; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
-    .btn:hover { background: #1d4ed8; text-decoration: none; }
-    .custom-actions-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: var(--radius); padding: 20px; margin: 24px 0; }
-    .custom-actions-box h3 { color: #166534; font-size: 18px; margin-bottom: 12px; }
-    .custom-action-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #bbf7d0; }
-    .custom-action-item:last-child { border-bottom: none; }
-    .custom-action-item span { font-size: 15px; color: var(--text); }
-    .offerwall-box { background: #fef3c7; border: 1px solid #fde68a; border-radius: var(--radius); padding: 20px; margin: 24px 0; }
-    .offerwall-box h3 { color: #92400e; font-size: 18px; margin-bottom: 8px; }
-    .offerwall-box p { font-size: 15px; color: var(--text); margin-bottom: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giveaway Details | StackDeals</title>
+<meta name="description" content="Enter this StackDeals giveaway free. Claim daily check-ins, complete bonus tasks, refer friends, and stack your entries.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackDeals">
+<meta property="og:title" content="Free Giveaway | StackDeals">
+<meta property="og:description" content="No purchase necessary. Stack entries daily and win.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#fff; --line:#e2e8f0; --ink:#0f172a; --body:#475569; --muted:#64748b;
+    --indigo:#4f46e5; --violet:#7c3aed; --blue:#2563eb; --amber:#f59e0b; --emerald:#10b981; --rose:#ef4444;
+    --r:14px; --shadow:0 10px 30px -14px rgba(15,23,42,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:6px}
+  .container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:40}
+  .nav-wrap{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .logo{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+  .logo:hover{text-decoration:none}
+  .nav-links{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--blue);text-decoration:none}
+
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 52%,#2563eb 100%);color:#fff;padding:38px 0 30px;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 80% at 88% -10%,rgba(255,255,255,.32),transparent 60%),radial-gradient(80% 70% at 4% 110%,rgba(245,158,11,.30),transparent 60%)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.15;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:16px 16px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.94);margin-bottom:12px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.75);animation:pulse 2s infinite}
+  .dot.off{background:#fbbf24;animation:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  .hero h1{font-size:clamp(26px,4.4vw,38px);font-weight:900;letter-spacing:-.8px;line-height:1.14;max-width:22ch}
+  .hero .sub{margin-top:10px;font-size:15px;color:rgba(255,255,255,.92);max-width:60ch}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:12.5px;font-weight:700;backdrop-filter:blur(4px)}
+
+  .perf{position:relative;height:22px;background:var(--bg)}
+  .perf::before{content:"";position:absolute;left:20px;right:20px;top:10px;border-top:2px dashed #d7dfeb}
+  .perf i{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:#e9eef6;box-shadow:inset 0 0 0 1px var(--line)}
+  .perf i:first-child{left:-11px}
+  .perf i:last-child{right:-11px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;padding:30px 0 56px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;gap:26px;padding-top:22px}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:20px}
+  .card h2{font-size:16px;font-weight:800;letter-spacing:-.2px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2 .ic{font-size:18px}
+  .prize-card{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-color:#c7d2fe}
+  .prize-name{font-size:21px;font-weight:800;line-height:1.3;color:#312e81}
+  .prize-note{margin-top:9px;font-size:13.5px;color:var(--muted)}
+
+  .cd{display:flex;gap:9px;flex-wrap:wrap}
+  .cd-unit{flex:1;min-width:66px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px 8px;text-align:center}
+  .cd-unit b{display:block;font-size:25px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .cd-unit small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+  .cd-ended{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:11px;padding:14px;font-weight:700;font-size:14px;text-align:center}
+
+  .steps{list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px;font-size:14.5px;color:var(--body)}
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--indigo),var(--blue));color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .steps strong{color:var(--ink)}
+  .rich ul,.rich ol{margin:0 0 10px;padding-left:20px;color:var(--body);font-size:14.5px}
+  .rich li{margin-bottom:7px}
+  .rich p{margin-bottom:10px;font-size:14.5px;color:var(--body)}
+  .rich strong{color:var(--ink)}
+
+  .action-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e6f4ea}
+  .action-row:last-child{border-bottom:none;padding-bottom:0}
+  .action-row:first-of-type{padding-top:0}
+  .action-row span{font-size:14.5px;font-weight:600;min-width:0}
+  .actions-card{background:#f0fdf4;border-color:#bbf7d0}
+  .actions-card h2{color:#166534}
+
+  .wall-card{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a}
+  .wall-card h2{color:#92400e}
+  .wall-card p{font-size:14px;color:#78350f;margin-bottom:13px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;background:linear-gradient(135deg,var(--indigo),var(--blue));color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .12s,box-shadow .18s;box-shadow:0 6px 16px -9px rgba(37,99,235,.9)}
+  .btn:hover{text-decoration:none;color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,1)}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn-ghost:hover{background:#f8fafc;color:var(--ink)}
+  .btn-amber{background:linear-gradient(135deg,#d97706,var(--amber));box-shadow:0 6px 16px -9px rgba(217,119,6,.9)}
+
+  .notice{border-radius:var(--r);padding:15px 17px;margin-bottom:20px;font-size:14px;line-height:1.55;display:flex;gap:12px;align-items:flex-start}
+  .notice b{display:block;margin-bottom:3px}
+  .notice-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+  .notice-closed{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+  .notice .ic{font-size:19px;line-height:1.2;flex:0 0 auto}
+  .notice a{color:inherit;text-decoration:underline;font-weight:700}
+
+  .side{position:sticky;top:86px}
+  @media(max-width:900px){.side{position:static}}
+  .side-label{font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center}
+  #widget-shell{transition:box-shadow .3s,border-radius .3s}
+  #widget-shell.flash{box-shadow:0 0 0 4px rgba(79,70,229,.28);border-radius:20px}
+
+  .state{text-align:center;padding:70px 20px;color:var(--muted)}
+  .state h2{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .state p{margin-bottom:18px;font-size:15px}
+  .sk{max-width:1080px;margin:0 auto;padding:30px 20px}
+  .sk-row{height:15px;border-radius:8px;background:linear-gradient(90deg,#e9eef6 25%,#f3f6fb 50%,#e9eef6 75%);background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:12px}
+  @keyframes sh{to{background-position:-200% 0}}
+  .spin{width:26px;height:26px;border:3px solid #dbe3ef;border-top-color:var(--indigo);border-radius:50%;animation:sp .9s linear infinite;margin:0 auto 16px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size:13px;color:var(--muted)}
+  .foot-wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .foot-links{display:flex;gap:16px;flex-wrap:wrap}
+  .hidden{display:none !important}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav-wrap">
-      <a href="/" class="logo">🎟️ StackDeals</a>
-      <nav><a href="/">Back to Home</a></nav>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="/" class="logo">🎟️ StackDeals</a>
+    <nav class="nav-links">
+      <a href="/#giveaways">All giveaways</a>
+      <a href="/contest-rules.html">Rules</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hidden" id="hero">
+  <div class="container">
+    <div class="kicker"><span class="dot" id="live-dot"></span><span id="status-label">Live giveaway</span></div>
+    <h1 id="c-title">Giveaway</h1>
+    <p class="sub">Official entry page. No purchase necessary. Open to residents of the US, UK and Canada, 18+.</p>
+    <div class="hero-meta">
+      <span class="chip">🎁 <span id="c-prize-chip">Prize</span></span>
+      <span class="chip">🏆 <span id="c-winners-chip">1</span> winner(s)</span>
+      <span class="chip">🎟️ Free entry</span>
     </div>
-  </header>
+  </div>
+</section>
+<div class="perf hidden" id="perf"><i></i><i></i></div>
 
-  <main class="container">
-    <div id="loading" class="loading-state">Loading giveaway details...</div>
-    
-    <div id="content" class="layout" style="display: none;">
-      <div class="campaign-info">
-        <h1 id="c-title">Giveaway Title</h1>
-        <p style="color: var(--muted); font-size: 16px;">Official entry page. No purchase necessary. Open to residents of US, UK, and CA (18+).</p>
-        
-        <div class="prize-box">
-          <h3>🎁 Grand Prize</h3>
-          <p id="c-prize" style="font-size: 18px; font-weight: 600; color: var(--text);">Prize Description</p>
-          <p style="margin-top: 8px; font-size: 14px; color: var(--muted);"><span id="c-winners">1</span> winner(s) will be selected via a transparent, weighted random draw.</p>
+<main class="container">
+
+  <div id="loading" class="sk" aria-live="polite">
+    <div class="spin"></div>
+    <div class="sk-row" style="width:55%;height:26px"></div>
+    <div class="sk-row" style="width:80%"></div>
+    <div class="sk-row" style="width:68%"></div>
+    <div class="sk-row" style="width:40%"></div>
+  </div>
+
+  <div id="content" class="layout hidden">
+    <div>
+      <div id="notice-slot"></div>
+
+      <div class="card prize-card">
+        <h2><span class="ic">🎁</span>Grand prize</h2>
+        <p class="prize-name" id="c-prize">Prize description</p>
+        <p class="prize-note"><b id="c-winners">1</b> winner(s) selected by transparent, weighted random draw. More entries means better odds — never a guarantee.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="ic">⏰</span>Time remaining</h2>
+        <div class="cd" id="cd">
+          <div class="cd-unit"><b id="cd-d">00</b><small>Days</small></div>
+          <div class="cd-unit"><b id="cd-h">00</b><small>Hours</small></div>
+          <div class="cd-unit"><b id="cd-m">00</b><small>Mins</small></div>
+          <div class="cd-unit"><b id="cd-s">00</b><small>Secs</small></div>
         </div>
+        <div class="cd-ended hidden" id="cd-ended">This giveaway has closed. Winners are being contacted.</div>
+      </div>
 
-        <div id="custom-actions-container"></div>
-        <div id="offerwall-container"></div>
+      <div id="actions-slot"></div>
 
-        <h3>⏰ Time Remaining</h3>
-        <div class="countdown-strip">
-          <div class="countdown-unit"><span id="cd-d">00</span><small>Days</small></div>
-          <div class="countdown-unit"><span id="cd-h">00</span><small>Hours</small></div>
-          <div class="countdown-unit"><span id="cd-m">00</span><small>Mins</small></div>
-          <div class="countdown-unit"><span id="cd-s">00</span><small>Secs</small></div>
+      <div class="card">
+        <h2><span class="ic">📜</span>How to enter &amp; win</h2>
+        <div id="c-instructions">
+          <ol class="steps">
+            <li><strong>Enter free.</strong> Use the panel on this page — sign in with Google, or enter your email and confirm it. That locks in your base entry.</li>
+            <li><strong>Check in daily.</strong> One tap a day adds a bonus. The panel shows the exact amount.</li>
+            <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value you see in the panel is live and current.</li>
+            <li><strong>Draw.</strong> Winners are drawn when the timer hits zero and emailed claim instructions. Reply within 7 days.</li>
+          </ol>
         </div>
+      </div>
 
-        <h3>📜 How to Enter & Win</h3>
-        <div id="c-instructions" class="rules-list">
+      <div id="wall-slot"></div>
+
+      <div class="card">
+        <h2><span class="ic">⚖️</span>Fair play</h2>
+        <div class="rich">
           <ul>
-            <li><strong>Step 1:</strong> Enter your email in the widget on the right and verify it (grants 1 base entry).</li>
-            <li><strong>Step 2:</strong> Use the widget to claim your daily check-in bonus (+5 entries).</li>
-            <li><strong>Step 3:</strong> Complete 60-second bonus tasks or refer friends to stack your entries up to the fair-play cap.</li>
-            <li><strong>Step 4:</strong> Winners are drawn automatically when the timer hits zero and contacted via email within 48 hours.</li>
+            <li>One account per person. Duplicate or automated entries are removed.</li>
+            <li>Entry counts are capped at the draw so a single player cannot dominate the odds.</li>
+            <li>Bonus tasks are optional and free. Nothing here requires a purchase.</li>
+            <li>Full terms in the <a href="/contest-rules.html">Official Rules</a> and <a href="/privacy.html">Privacy Policy</a>.</li>
           </ul>
         </div>
-        <p style="font-size: 13px; color: var(--muted); margin-top: 24px;">
-          Full terms apply. See our <a href="/contest-rules.html">Official Rules</a> and <a href="/privacy.html">Privacy Policy</a>.
-        </p>
       </div>
+    </div>
 
-      <div class="widget-sticky">
+    <aside class="side">
+      <p class="side-label" id="side-label">Enter here</p>
+      <div id="widget-shell">
         <div id="stackdeals-widget"></div>
       </div>
-    </div>
+      <div id="closed-slot"></div>
+    </aside>
+  </div>
 
-    <div id="error" class="loading-state" style="display: none;">
-      <h2>Giveaway Not Found</h2>
-      <p>This campaign may have ended or the link is invalid.</p>
-      <a href="/" class="btn" style="margin-top:16px;">Return Home</a>
-    </div>
-  </main>
+  <div id="error" class="state hidden">
+    <h2 id="err-title">Giveaway not found</h2>
+    <p id="err-body">This campaign may have ended, or the link is invalid.</p>
+    <a href="/" class="btn">Return home</a>
+    <button class="btn btn-ghost" id="retry" style="margin-left:8px">Try again</button>
+  </div>
 
-  <script src="/js/widget.js"></script>
-  <script>
-    (function() {
-      const params = new URLSearchParams(window.location.search);
-      const campaignId = params.get('id');
-      
-      if (!campaignId) {
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('error').style.display = 'block';
+</main>
+
+<footer>
+  <div class="container foot-wrap">
+    <span>No purchase necessary. Void where prohibited. 18+, US/UK/CA.</span>
+    <span class="foot-links">
+      <a href="/contest-rules.html">Official Rules</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/contact.html">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = '/api';
+  var params = new URLSearchParams(location.search);
+  var requestedId = params.get('id');
+
+  var el = function (id) { return document.getElementById(id); };
+  var show = function (id) { var n = el(id); if (n) n.classList.remove('hidden'); };
+  var hide = function (id) { var n = el(id); if (n) n.classList.add('hidden'); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function safeLink(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^\/[^/]/.test(s) || s === '/') return s;
+    return '';
+  }
+
+  /* Sanitize admin-authored HTML: allowlist tags, strip every other attribute. */
+  var ALLOWED = { UL:[], OL:[], LI:[], P:[], STRONG:[], B:[], EM:[], I:[], BR:[], SMALL:[], SPAN:[], H4:[], CODE:[], A:['href'] };
+  var KILL = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, LINK:1, META:1, FORM:1, INPUT:1, BUTTON:1, SVG:1, IMG:1 };
+  function sanitize(html) {
+    var t = document.createElement('template');
+    t.innerHTML = String(html == null ? '' : html);
+    (function clean(node) {
+      var child = node.firstChild;
+      while (child) {
+        var next = child.nextSibling;
+        if (child.nodeType === 1) {
+          var tag = child.tagName;
+          if (KILL[tag]) { child.remove(); }
+          else if (!Object.prototype.hasOwnProperty.call(ALLOWED, tag)) {
+            clean(child);
+            while (child.firstChild) node.insertBefore(child.firstChild, child);
+            child.remove();
+          } else {
+            var keep = ALLOWED[tag];
+            Array.prototype.slice.call(child.attributes).forEach(function (a) {
+              if (keep.indexOf(a.name.toLowerCase()) === -1) child.removeAttribute(a.name);
+            });
+            if (tag === 'A') {
+              var href = safeLink(child.getAttribute('href'));
+              if (href) { child.setAttribute('href', href); child.setAttribute('target', '_blank'); child.setAttribute('rel', 'noopener noreferrer'); }
+              else { child.removeAttribute('href'); }
+            }
+            clean(child);
+          }
+        } else if (child.nodeType !== 3) { child.remove(); }
+        child = next;
+      }
+    })(t.content);
+    return t.innerHTML;
+  }
+
+  async function getJSON(path) {
+    try {
+      var r = await fetch(API + path, { headers: { 'Accept': 'application/json' } });
+      var txt = await r.text();
+      try { return JSON.parse(txt); } catch (e) { return { ok: false, error: 'Bad response (' + r.status + ')' }; }
+    } catch (e) { return { ok: false, error: 'Network error', _network: true }; }
+  }
+
+  function fail(title, body) {
+    hide('loading'); hide('content'); hide('hero'); hide('perf');
+    if (title) el('err-title').textContent = title;
+    if (body) el('err-body').textContent = body;
+    show('error');
+  }
+
+  /* ---- Widget is injected ONLY after the layout is visible, so Turnstile and
+         the Google button measure a real width. Config must exist beforehand. ---- */
+  var widgetMounted = false;
+  function mountWidget() {
+    if (widgetMounted) return;
+    widgetMounted = true;
+    window.StackDealsConfig = {
+      apiBase: API,
+      homeUrl: location.origin,
+      oneTap: true,
+      pollMs: 45000
+    };
+    requestAnimationFrame(function () {
+      var s = document.createElement('script');
+      s.src = '/js/widget.js';
+      s.async = true;
+      s.onerror = function () {
+        el('widget-shell').innerHTML =
+          '<div class="card" style="text-align:center"><h2 style="justify-content:center">Panel failed to load</h2>' +
+          '<p style="font-size:14px;color:var(--muted);margin-bottom:14px">Check your connection, then reload the page.</p>' +
+          '<button class="btn" onclick="location.reload()">Reload</button></div>';
+      };
+      document.body.appendChild(s);
+    });
+  }
+
+  function focusWidget() {
+    var shell = el('widget-shell');
+    if (!shell) return;
+    shell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    shell.classList.add('flash');
+    setTimeout(function () { shell.classList.remove('flash'); }, 1400);
+  }
+
+  var cdTimer = null;
+  function startCountdown(endsAt, serverNow) {
+    var offset = (Number(serverNow) || Math.floor(Date.now() / 1000)) - Math.floor(Date.now() / 1000);
+    function tick() {
+      var left = Number(endsAt) - (Math.floor(Date.now() / 1000) + offset);
+      if (left <= 0) {
+        hide('cd'); show('cd-ended');
+        el('status-label').textContent = 'Entries closed';
+        el('live-dot').classList.add('off');
+        if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
         return;
       }
+      var d = Math.floor(left / 86400),
+          h = Math.floor((left % 86400) / 3600),
+          m = Math.floor((left % 3600) / 60),
+          s = left % 60;
+      el('cd-d').textContent = String(d).padStart(2, '0');
+      el('cd-h').textContent = String(h).padStart(2, '0');
+      el('cd-m').textContent = String(m).padStart(2, '0');
+      el('cd-s').textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    if (cdTimer) clearInterval(cdTimer);
+    cdTimer = setInterval(tick, 1000);
+  }
 
-      function esc(s) { 
-        return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); 
-      }
+  function renderActions(raw) {
+    var actions = [];
+    try { actions = JSON.parse(raw || '[]'); } catch (e) { actions = []; }
+    if (!Array.isArray(actions)) return;
+    var rows = actions.filter(function (a) { return a && a.title && safeLink(a.link); });
+    if (!rows.length) return;
+    el('actions-slot').innerHTML =
+      '<div class="card actions-card"><h2><span class="ic">🎯</span>Bonus actions</h2>' +
+      rows.map(function (a) {
+        return '<div class="action-row"><span>' + esc(a.title) + '</span>' +
+          '<a class="btn" href="' + esc(safeLink(a.link)) + '" target="_blank" rel="noopener noreferrer">Open →</a></div>';
+      }).join('') +
+      '<p style="font-size:12.5px;color:#166534;margin-top:12px">These are optional extras. Your entries are tracked in the entry panel.</p></div>';
+  }
 
-      async function loadCampaign() {
-        try {
-          const res = await fetch(`/api/campaign?id=${encodeURIComponent(campaignId)}`);
-          const data = await res.json();
-          
-          if (!data.ok || !data.campaign) {
-            document.getElementById('loading').style.display = 'none';
-            document.getElementById('error').style.display = 'block';
-            return;
-          }
+  function renderWall(showWall) {
+    if (!showWall) return;
+    el('wall-slot').innerHTML =
+      '<div class="card wall-card"><h2><span class="ic">⚡</span>Bonus tasks</h2>' +
+      '<p>Short tasks, usually 60–90 seconds. They are matched to your device and credit automatically — ' +
+      'your entry count updates in the panel without a refresh. Exact values and your remaining daily allowance are shown there.</p>' +
+      '<button class="btn btn-amber" id="wall-jump">Go to my tasks →</button></div>';
+    var b = el('wall-jump');
+    if (b) b.addEventListener('click', focusWidget);
+  }
 
-          const c = data.campaign;
-          document.getElementById('c-title').textContent = c.title;
-          document.getElementById('c-prize').textContent = c.prize || 'Mystery Prize';
-          document.getElementById('c-winners').textContent = c.winners || 1;
-          
-          if (c.custom_instructions && c.custom_instructions.trim() !== '') {
-            document.getElementById('c-instructions').innerHTML = c.custom_instructions;
-          }
+  function renderNotice(kind, html) {
+    el('notice-slot').innerHTML =
+      '<div class="notice notice-' + kind + '"><span class="ic">' + (kind === 'closed' ? '⛔' : '⚠️') + '</span><div>' + html + '</div></div>';
+  }
 
-          // Render custom actions (multiple)
-          let actions = [];
-          try { actions = JSON.parse(c.custom_actions || '[]'); } catch (e) {}
-          
-          if (actions.length > 0) {
-            const container = document.getElementById('custom-actions-container');
-            container.innerHTML = `
-              <div class="custom-actions-box">
-                <h3>🎯 Bonus Actions</h3>
-                ${actions.map(a => `
-                  <div class="custom-action-item">
-                    <span>${esc(a.title)}</span>
-                    <a href="${esc(a.link)}" target="_blank" rel="noopener" class="btn">Take Action →</a>
-                  </div>
-                `).join('')}
-              </div>
-            `;
-          }
+  async function load() {
+    hide('error'); show('loading'); hide('content'); hide('hero'); hide('perf');
 
-          // Render offerwall box if enabled
-          if (c.show_offerwall !== 0) {
-            const container = document.getElementById('offerwall-container');
-            container.innerHTML = `
-              <div class="offerwall-box">
-                <h3>⚡ Bonus Tasks (60–90 sec each)</h3>
-                <p>Complete fast tasks to earn +50 to +300 entries each. Tasks are matched to your device and credit automatically.</p>
-                <a href="#" id="offerwall-btn" class="btn">Earn Bonus Entries →</a>
-              </div>
-            `;
-            
-            document.getElementById('offerwall-btn').addEventListener('click', async (e) => {
-              e.preventDefault();
-              const btn = e.target;
-              btn.textContent = 'Opening...';
-              btn.style.opacity = '0.6';
-              
-              try {
-                const session = localStorage.getItem('sd_session');
-                if (!session) {
-                  alert('Please sign up first to access bonus tasks.');
-                  btn.textContent = 'Earn Bonus Entries →';
-                  btn.style.opacity = '1';
-                  return;
-                }
-                
-                const res = await fetch(`/api/offerwall-link?session=${encodeURIComponent(session)}`);
-                const data = await res.json();
-                
-                if (data.ok && data.url) {
-                  window.open(data.url, '_blank', 'noopener');
-                } else {
-                  alert(data.error || 'Could not open bonus tasks. Please try again.');
-                }
-              } catch (err) {
-                alert('Network error. Please try again.');
-              }
-              
-              btn.textContent = 'Earn Bonus Entries →';
-              btn.style.opacity = '1';
-            });
-          }
-          
-          document.getElementById('loading').style.display = 'none';
-          document.getElementById('content').style.display = 'grid';
+    var results = await Promise.all([
+      getJSON('/campaigns'),
+      getJSON('/campaign' + (requestedId ? '?id=' + encodeURIComponent(requestedId) : ''))
+    ]);
+    var listRes = results[0], detailRes = results[1];
 
-          const endsAt = c.ends_at * 1000;
-          function tick() {
-            const diff = Math.max(0, endsAt - Date.now());
-            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((diff % (1000 * 60)) / 1000);
-            document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
-            document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
-            document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
-            document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
-          }
-          tick();
-          setInterval(tick, 1000);
+    if (!detailRes || !detailRes.ok || !detailRes.campaign) {
+      if (detailRes && detailRes._network) return fail('Connection problem', 'We could not reach the server. Check your connection and try again.');
+      return fail('Giveaway not found', 'This campaign may have ended, or the link is invalid.');
+    }
 
-        } catch (e) {
-          console.error(e);
-          document.getElementById('loading').style.display = 'none';
-          document.getElementById('error').style.display = 'block';
-        }
-      }
+    var c = detailRes.campaign;
+    var active = (listRes && listRes.ok && Array.isArray(listRes.campaigns)) ? listRes.campaigns : [];
+    var primary = active.length ? active[0] : null;
+    var serverNow = Number(c.now) || Number(listRes && listRes.now) || Math.floor(Date.now() / 1000);
 
-      loadCampaign();
-    })();
-  </script>
+    var inActiveList = active.some(function (x) { return x.id === c.id; });
+    var notExpired = Number(c.ends_at) > serverNow;
+    var isLive = inActiveList && notExpired;
+    var isPrimary = !!(primary && primary.id === c.id);
+
+    document.title = c.title + ' | StackDeals Giveaway';
+    var og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute('content', c.title + ' | StackDeals');
+    var od = document.querySelector('meta[property="og:description"]');
+    if (od) od.setAttribute('content', 'Win ' + (c.prize || 'a prize') + '. Free to enter. No purchase necessary.');
+
+    el('c-title').textContent = c.title;
+    el('c-prize').textContent = c.prize || 'Mystery prize';
+    el('c-prize-chip').textContent = c.prize || 'Mystery prize';
+    el('c-winners').textContent = String(c.winners || 1);
+    el('c-winners-chip').textContent = String(c.winners || 1);
+
+    if (c.custom_instructions && String(c.custom_instructions).trim() !== '') {
+      var safe = sanitize(c.custom_instructions);
+      if (safe.trim()) el('c-instructions').innerHTML = '<div class="rich">' + safe + '</div>';
+    }
+
+    renderActions(c.custom_actions);
+    renderWall(isLive && Number(c.show_offerwall) !== 0);
+
+    if (!isLive) {
+      el('status-label').textContent = 'Entries closed';
+      el('live-dot').classList.add('off');
+      var alt = primary && primary.id !== c.id
+        ? '<a href="/giveaway.html?id=' + encodeURIComponent(primary.id) + '">Enter ' + esc(primary.title) + ' instead →</a>'
+        : '<a href="/">See what is live now →</a>';
+      renderNotice('closed', '<b>Entries are closed for this giveaway.</b>' +
+        (notExpired ? 'It is not open for entries yet. ' : 'The draw has taken place or the timer ran out. ') + alt);
+      el('side-label').textContent = 'Entries closed';
+      el('closed-slot').innerHTML =
+        '<div class="card" style="text-align:center"><h2 style="justify-content:center">🔒 Closed</h2>' +
+        '<p style="font-size:14px;color:var(--muted);margin-bottom:14px">This giveaway is no longer accepting entries.</p>' +
+        (primary && primary.id !== c.id
+          ? '<a class="btn" href="/giveaway.html?id=' + encodeURIComponent(primary.id) + '">Enter the live giveaway</a>'
+          : '<a class="btn" href="/">Back to home</a>') + '</div>';
+    } else if (!isPrimary) {
+      renderNotice('warn', '<b>Heads up — one giveaway runs at a time.</b>' +
+        'You are viewing <strong>' + esc(c.title) + '</strong>, but entries earned right now are counted toward ' +
+        '<strong>' + esc(primary.title) + '</strong>. ' +
+        '<a href="/giveaway.html?id=' + encodeURIComponent(primary.id) + '">Open that giveaway →</a>');
+      el('side-label').textContent = 'Entries count toward ' + primary.title;
+    }
+
+    hide('loading');
+    el('content').classList.remove('hidden');
+    show('hero'); show('perf');
+
+    startCountdown(c.ends_at, serverNow);
+
+    if (isLive) mountWidget();
+  }
+
+  el('retry').addEventListener('click', load);
+  load();
+})();
+</script>
 </body>
 </html>
