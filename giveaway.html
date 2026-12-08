@@ -3,488 +3,1755 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Giveaway Details | StackDeals</title>
-<meta name="description" content="Enter this StackDeals giveaway free. Claim daily check-ins, complete bonus tasks, refer friends, and stack your entries.">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="StackDeals">
-<meta property="og:title" content="Free Giveaway | StackDeals">
-<meta property="og:description" content="No purchase necessary. Stack entries daily and win.">
-<meta name="twitter:card" content="summary_large_image">
+<title>Widget Deploy Console · StackDeals</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
 <style>
-  :root{
-    --bg:#f6f8fc; --card:#fff; --line:#e2e8f0; --ink:#0f172a; --body:#475569; --muted:#64748b;
-    --indigo:#4f46e5; --violet:#7c3aed; --blue:#2563eb; --amber:#f59e0b; --emerald:#10b981; --rose:#ef4444;
-    --r:14px; --shadow:0 10px 30px -14px rgba(15,23,42,.22);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:6px}
-  .container{max-width:1080px;margin:0 auto;padding:0 20px}
+:root{
+  --ink:#080b1a; --ink2:#0f1428; --surface:#151b33; --surface2:#1c2340; --overlay:#232b4d;
+  --line:#2c3560; --line2:#3a4578;
+  --indigo:#5b4bff; --violet:#8b3dff; --blue:#2f7bff; --amber:#ffb020; --gold:#ffd166;
+  --ok:#22d39a; --warn:#ffb020; --bad:#ff4d6d; --info:#4cc9ff;
+  --text:#eef1ff; --body:#b9c0e0; --muted:#8189b5; --scrim:rgba(6,9,22,.78);
+  --r:16px; --nav:64px;
+  --grad:linear-gradient(135deg,#5b4bff 0%,#8b3dff 46%,#2f7bff 100%);
+  --grad-warm:linear-gradient(135deg,#ff8a3d,#ffb020 55%,#ffd166);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 18px)}
+body{
+  background:var(--ink);color:var(--text);line-height:1.6;overflow-x:hidden;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 55% at 12% -8%,rgba(91,75,255,.34),transparent 62%),
+    radial-gradient(60% 50% at 92% 4%,rgba(139,61,255,.26),transparent 60%),
+    radial-gradient(70% 60% at 50% 108%,rgba(47,123,255,.22),transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.layer{position:relative;z-index:1}
+a{color:var(--info);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px}
 
-  header{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:40}
-  .nav-wrap{display:flex;justify-content:space-between;align-items:center;gap:14px}
-  .logo{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
-  .logo:hover{text-decoration:none}
-  .nav-links{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
-  .nav-links a{color:var(--muted)}
-  .nav-links a:hover{color:var(--blue);text-decoration:none}
+/* ---------- scrollbars ---------- */
+*{scrollbar-width:thin;scrollbar-color:var(--indigo) var(--ink2)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--ink2);border-radius:99px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--indigo),var(--violet));border-radius:99px;border:3px solid var(--ink2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--violet),var(--blue))}
+::-webkit-scrollbar-corner{background:var(--ink2)}
 
-  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 52%,#2563eb 100%);color:#fff;padding:38px 0 30px;isolation:isolate}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(110% 80% at 88% -10%,rgba(255,255,255,.32),transparent 60%),radial-gradient(80% 70% at 4% 110%,rgba(245,158,11,.30),transparent 60%)}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.15;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:16px 16px}
-  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.94);margin-bottom:12px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.75);animation:pulse 2s infinite}
-  .dot.off{background:#fbbf24;animation:none}
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-  .hero h1{font-size:clamp(26px,4.4vw,38px);font-weight:900;letter-spacing:-.8px;line-height:1.14;max-width:22ch}
-  .hero .sub{margin-top:10px;font-size:15px;color:rgba(255,255,255,.92);max-width:60ch}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:12.5px;font-weight:700;backdrop-filter:blur(4px)}
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;
+  background:rgba(8,11,26,.82);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:1400px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:-.4px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand .tk{font-size:21px;filter:drop-shadow(0 0 10px rgba(255,176,32,.6))}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-links a{
+  padding:7px 13px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);
+  transition:color .18s,background .18s
+}
+.nav-links a:hover,.nav-links a.on{color:var(--text);background:var(--surface);text-decoration:none}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;
+  font-size:12px;font-weight:800;letter-spacing:.3px;border:1px solid var(--line2);background:var(--surface)
+}
+.pill.ok{color:var(--ok);border-color:rgba(34,211,154,.4);background:rgba(34,211,154,.1)}
+.pill.bad{color:var(--bad);border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.1)}
+.pill .led{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+@media(max-width:860px){.nav-links{display:none}}
 
-  .perf{position:relative;height:22px;background:var(--bg)}
-  .perf::before{content:"";position:absolute;left:20px;right:20px;top:10px;border-top:2px dashed #d7dfeb}
-  .perf i{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:#e9eef6;box-shadow:inset 0 0 0 1px var(--line)}
-  .perf i:first-child{left:-11px}
-  .perf i:last-child{right:-11px}
+/* ---------- hero ---------- */
+header.hero{padding:calc(var(--nav) + 52px) 0 34px;position:relative;overflow:hidden}
+.hero-band{
+  position:relative;border-radius:26px;padding:38px 36px;overflow:hidden;
+  background:var(--grad);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 34px 70px -34px rgba(91,75,255,.9)
+}
+.hero-band::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(90% 80% at 88% -20%,rgba(255,255,255,.4),transparent 58%),
+             radial-gradient(70% 70% at 4% 120%,rgba(255,176,32,.42),transparent 60%)
+}
+.hero-band::after{
+  content:"";position:absolute;inset:0;opacity:.16;
+  background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:18px 18px
+}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}}
+.kick{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:14px}
+.kick .led{width:8px;height:8px;border-radius:50%;background:#5ef2b0;box-shadow:0 0 0 0 rgba(94,242,176,.8);animation:beat 2s infinite}
+@keyframes beat{70%{box-shadow:0 0 0 10px rgba(94,242,176,0)}100%{box-shadow:0 0 0 0 rgba(94,242,176,0)}}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:900;letter-spacing:-1.6px;line-height:1.04;color:#fff;max-width:17ch}
+.hero p.lede{margin-top:14px;font-size:16px;color:rgba(255,255,255,.94);max-width:62ch}
+.hero code{background:rgba(0,0,0,.3);padding:2px 7px;border-radius:6px;font-size:14px;font-family:ui-monospace,Menlo,monospace;color:var(--gold)}
+.metrics{display:flex;gap:11px;flex-wrap:wrap}
+.metric{
+  background:rgba(8,11,26,.42);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:13px 17px;min-width:112px;backdrop-filter:blur(8px)
+}
+.metric b{display:block;font-size:25px;font-weight:900;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.metric small{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;padding:30px 0 56px;align-items:start}
-  @media(max-width:900px){.layout{grid-template-columns:1fr;gap:26px;padding-top:22px}}
+.perf{position:relative;height:24px;margin:0 0 4px}
+.perf::before{content:"";position:absolute;left:26px;right:26px;top:11px;border-top:2px dashed var(--line2)}
+.perf i{position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.perf i:first-child{left:-12px}
+.perf i:last-child{right:-12px}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:20px}
-  .card h2{font-size:16px;font-weight:800;letter-spacing:-.2px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-  .card h2 .ic{font-size:18px}
-  .prize-card{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-color:#c7d2fe}
-  .prize-name{font-size:21px;font-weight:800;line-height:1.3;color:#312e81}
-  .prize-note{margin-top:9px;font-size:13.5px;color:var(--muted)}
+/* ---------- generic ---------- */
+section{padding:34px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-size:24px;font-weight:900;letter-spacing:-.7px;display:flex;align-items:center;gap:11px}
+.sec-head h2 .n{
+  width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;
+  font-size:13px;font-weight:900;color:#fff;box-shadow:0 8px 18px -9px var(--indigo)
+}
+.sec-head p{font-size:14px;color:var(--muted);max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card.tint{background:linear-gradient(160deg,var(--surface2),var(--surface))}
 
-  .cd{display:flex;gap:9px;flex-wrap:wrap}
-  .cd-unit{flex:1;min-width:66px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px 8px;text-align:center}
-  .cd-unit b{display:block;font-size:25px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-  .cd-unit small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
-  .cd-ended{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:11px;padding:14px;font-weight:700;font-size:14px;text-align:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:none;
+  border-radius:11px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;color:#fff;
+  background:var(--grad);box-shadow:0 10px 22px -12px var(--indigo);transition:transform .12s,box-shadow .2s,filter .2s
+}
+.btn:hover{box-shadow:0 16px 30px -14px var(--violet);filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn.warm{background:var(--grad-warm);color:#2a1a00;box-shadow:0 10px 22px -12px var(--amber)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--text);box-shadow:none}
+.btn.ghost:hover{background:var(--overlay)}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap}
 
-  .steps{list-style:none;counter-reset:s}
-  .steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px;font-size:14.5px;color:var(--body)}
-  .steps li:last-child{margin-bottom:0}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--indigo),var(--blue));color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
-  .steps strong{color:var(--ink)}
-  .rich ul,.rich ol{margin:0 0 10px;padding-left:20px;color:var(--body);font-size:14.5px}
-  .rich li{margin-bottom:7px}
-  .rich p{margin-bottom:10px;font-size:14.5px;color:var(--body)}
-  .rich strong{color:var(--ink)}
+/* ---------- studio ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:22px;align-items:start}
+@media(max-width:1080px){.studio{grid-template-columns:1fr}}
+.stage{
+  background:
+    linear-gradient(180deg,var(--surface2),var(--surface)),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px);
+  border:1px solid var(--line);border-radius:20px;padding:20px;min-height:600px;
+  display:flex;flex-direction:column;gap:14px
+}
+.stage-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.stage-bar .tag{padding:4px 10px;border-radius:99px;background:var(--ink2);border:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+.frame-hold{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:8px 0;overflow:auto}
+iframe#preview{
+  border:1px solid var(--line2);border-radius:18px;background:#f6f8fc;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transition:width .22s cubic-bezier(.2,.8,.3,1);display:block
+}
+.rail{position:sticky;top:calc(var(--nav) + 18px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--nav) - 36px);overflow:auto;padding-right:4px}
+@media(max-width:1080px){.rail{position:static;max-height:none}}
+.rail-title{font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.rail-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.ctl{margin-bottom:15px}
+.ctl:last-child{margin-bottom:0}
+.ctl label{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--body);margin-bottom:7px;gap:10px}
+.ctl label b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:12px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--indigo),var(--violet));outline:none;cursor:pointer
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;cursor:grab;
+  border:3px solid var(--indigo);box-shadow:0 3px 10px rgba(0,0,0,.6)
+}
+input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--indigo);cursor:grab}
+select,input[type=text],input[type=number],textarea{
+  width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--ink2);
+  color:var(--text);font:inherit;font-size:13px;outline:none;transition:border .18s,box-shadow .18s
+}
+select:focus,input:focus,textarea:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(91,75,255,.22)}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:12px;resize:vertical;min-height:110px;line-height:1.5}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{
+  width:32px;height:32px;flex:0 0 auto;border-radius:9px;border:1px solid var(--line2);background:var(--ink2);
+  color:var(--text);font-size:16px;font-weight:800;cursor:pointer;line-height:1;transition:background .16s
+}
+.stepper button:hover{background:var(--overlay);border-color:var(--indigo)}
+.stepper output{
+  flex:1;text-align:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;
+  background:var(--ink2);border:1px solid var(--line);border-radius:9px;padding:6px
+}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sw:last-of-type{border-bottom:none}
+.sw span{font-size:12.8px;font-weight:700;color:var(--body)}
+.sw small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.toggle{position:relative;width:46px;height:26px;flex:0 0 auto;border-radius:99px;background:var(--ink2);border:1px solid var(--line2);cursor:pointer;transition:background .2s,border-color .2s}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.toggle[aria-checked=true]{background:linear-gradient(90deg,var(--indigo),var(--violet));border-color:transparent}
+.toggle[aria-checked=true]::after{transform:translateX(20px);background:#fff}
 
-  .action-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e6f4ea}
-  .action-row:last-child{border-bottom:none;padding-bottom:0}
-  .action-row:first-of-type{padding-top:0}
-  .action-row span{font-size:14.5px;font-weight:600;min-width:0}
-  .actions-card{background:#f0fdf4;border-color:#bbf7d0}
-  .actions-card h2{color:#166534}
+/* ---------- repair ---------- */
+.repair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.repair{grid-template-columns:1fr}}
+.drop{
+  border:2px dashed var(--line2);border-radius:14px;padding:26px 20px;text-align:center;
+  transition:border-color .2s,background .2s;background:var(--ink2)
+}
+.drop.hot{border-color:var(--gold);background:rgba(255,176,32,.09)}
+.drop .ic{font-size:32px;display:block;margin-bottom:9px;filter:drop-shadow(0 0 14px rgba(255,176,32,.55))}
+.drop p{font-size:13px;color:var(--muted);margin-bottom:13px}
+.report{font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;
+  background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:280px;overflow:auto;color:var(--body)}
+.report .g{color:var(--ok)}.report .r{color:var(--bad)}.report .y{color:var(--gold)}.report .b{color:var(--info)}
+.verdict{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:12px;margin-bottom:13px;font-size:13.5px;font-weight:700}
+.verdict.good{background:rgba(34,211,154,.12);border:1px solid rgba(34,211,154,.38);color:var(--ok)}
+.verdict.bad{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.38);color:var(--bad)}
+.verdict.warn{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.38);color:var(--gold)}
+.verdict .ic{font-size:19px}
 
-  .wall-card{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a}
-  .wall-card h2{color:#92400e}
-  .wall-card p{font-size:14px;color:#78350f;margin-bottom:13px}
+/* ---------- code ---------- */
+.code-shell{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink)}
+.code-top{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--surface2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.code-top .fname{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--gold);font-weight:700}
+.code-top .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.code-body{display:flex;max-height:440px;overflow:auto}
+.gutter{
+  flex:0 0 auto;padding:14px 10px 14px 14px;text-align:right;color:#4a5488;background:var(--ink2);
+  font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;user-select:none;border-right:1px solid var(--line);white-space:pre
+}
+pre.code{flex:1;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;color:#cfd6ff;white-space:pre;overflow:visible}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;background:linear-gradient(135deg,var(--indigo),var(--blue));color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .12s,box-shadow .18s;box-shadow:0 6px 16px -9px rgba(37,99,235,.9)}
-  .btn:hover{text-decoration:none;color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,1)}
-  .btn:active{transform:translateY(1px)}
-  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-  .btn-ghost:hover{background:#f8fafc;color:var(--ink)}
-  .btn-amber{background:linear-gradient(135deg,#d97706,var(--amber));box-shadow:0 6px 16px -9px rgba(217,119,6,.9)}
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.step::before{
+  counter-increment:s;content:counter(s);position:absolute;top:-14px;right:-6px;font-size:66px;font-weight:900;
+  color:rgba(255,255,255,.045);line-height:1
+}
+.step h3{font-size:14.5px;font-weight:800;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.step p{font-size:13px;color:var(--muted)}
+.step code{background:var(--ink2);padding:2px 6px;border-radius:5px;font-size:12px;color:var(--gold);font-family:ui-monospace,Menlo,monospace}
 
-  .notice{border-radius:var(--r);padding:15px 17px;margin-bottom:20px;font-size:14px;line-height:1.55;display:flex;gap:12px;align-items:flex-start}
-  .notice b{display:block;margin-bottom:3px}
-  .notice-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
-  .notice-closed{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
-  .notice .ic{font-size:19px;line-height:1.2;flex:0 0 auto}
-  .notice a{color:inherit;text-decoration:underline;font-weight:700}
+/* ---------- diag ---------- */
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.diag{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px}
+.diag .k{font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.diag .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;word-break:break-word}
+.diag.pass{border-color:rgba(34,211,154,.34)} .diag.pass .v{color:var(--ok)}
+.diag.fail{border-color:rgba(255,77,109,.34)} .diag.fail .v{color:var(--bad)}
 
-  .side{position:sticky;top:86px}
-  @media(max-width:900px){.side{position:static}}
-  .side-label{font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center}
-  #widget-shell{transition:box-shadow .3s,border-radius .3s}
-  #widget-shell.flash{box-shadow:0 0 0 4px rgba(79,70,229,.28);border-radius:20px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:24px 0;font-size:13px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 
-  .state{text-align:center;padding:70px 20px;color:var(--muted)}
-  .state h2{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:8px}
-  .state p{margin-bottom:18px;font-size:15px}
-  .sk{max-width:1080px;margin:0 auto;padding:30px 20px}
-  .sk-row{height:15px;border-radius:8px;background:linear-gradient(90deg,#e9eef6 25%,#f3f6fb 50%,#e9eef6 75%);background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:12px}
-  @keyframes sh{to{background-position:-200% 0}}
-  .spin{width:26px;height:26px;border:3px solid #dbe3ef;border-top-color:var(--indigo);border-radius:50%;animation:sp .9s linear infinite;margin:0 auto 16px}
-  @keyframes sp{to{transform:rotate(360deg)}}
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:9px;width:min(92vw,440px);pointer-events:none}
+.toast{
+  pointer-events:auto;padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;
+  background:var(--surface2);border:1px solid var(--line2);box-shadow:0 18px 40px -18px #000;
+  opacity:0;transform:translateY(12px);transition:opacity .22s,transform .22s
+}
+.toast.in{opacity:1;transform:translateY(0)}
+.toast.ok{background:linear-gradient(135deg,#0f9d76,#22d39a);border-color:transparent}
+.toast.bad{background:linear-gradient(135deg,#c92a48,#ff4d6d);border-color:transparent}
+.toast.gold{background:var(--grad-warm);color:#2a1a00;border-color:transparent}
 
-  footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;font-size:13px;color:var(--muted)}
-  .foot-wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
-  .foot-links{display:flex;gap:16px;flex-wrap:wrap}
-  .hidden{display:none !important}
-  @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}html{scroll-behavior:auto}}
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.seen{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.8,.3,1),transform .6s cubic-bezier(.2,.8,.3,1)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="container nav-wrap">
-    <a href="/" class="logo">🎟️ StackDeals</a>
-    <nav class="nav-links">
-      <a href="/#giveaways">All giveaways</a>
-      <a href="/contest-rules.html">Rules</a>
-      <a href="/">Home</a>
-    </nav>
+<nav>
+  <div class="nav-in">
+    <a href="#top" class="brand"><span class="tk">🎟️</span>StackDeals</a>
+    <div class="nav-links">
+      <a href="#studio" data-nav>Studio</a>
+      <a href="#repair" data-nav>Repair</a>
+      <a href="#source" data-nav>Source</a>
+      <a href="#deploy" data-nav>Deploy</a>
+    </div>
+    <div class="nav-right">
+      <span class="pill" id="navStatus"><span class="led"></span><span>checking…</span></span>
+      <button class="btn warm sm" id="navDownload">⬇ widget.js</button>
+    </div>
+  </div>
+</nav>
+
+<div class="layer" id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-band">
+      <div class="hero-in">
+        <div>
+          <div class="kick"><span class="led"></span>Deploy console · v2.3.1</div>
+          <h1>Ship a clean widget.js</h1>
+          <p class="lede">Your live file begins with <code>```javascript</code> — a markdown fence saved into the JavaScript. The browser reads two backticks as an empty string, then calls it as a tag function: <code>"" is not a function</code>. Download a guaranteed-clean build below, or repair the file you already have.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="mBytes">0</b><small>Bytes</small></div>
+          <div class="metric"><b id="mLines">0</b><small>Lines</small></div>
+          <div class="metric"><b id="mSyntax">—</b><small>Syntax</small></div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<section class="hero hidden" id="hero">
-  <div class="container">
-    <div class="kicker"><span class="dot" id="live-dot"></span><span id="status-label">Live giveaway</span></div>
-    <h1 id="c-title">Giveaway</h1>
-    <p class="sub">Official entry page. No purchase necessary. Open to residents of the US, UK and Canada, 18+.</p>
-    <div class="hero-meta">
-      <span class="chip">🎁 <span id="c-prize-chip">Prize</span></span>
-      <span class="chip">🏆 <span id="c-winners-chip">1</span> winner(s)</span>
-      <span class="chip">🎟️ Free entry</span>
+<div class="wrap"><div class="perf"><i></i><i></i></div></div>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2><span class="n">1</span>Live studio</h2>
+        <p>The real widget running against a seeded mock API. Every control applies immediately — no reload, no settings modal.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost sm" id="btnRerun">↻ Rebuild preview</button>
+        <button class="btn ghost sm" id="btnDiag">Run diagnostics</button>
+      </div>
+    </div>
+
+    <div class="studio">
+      <div class="stage reveal">
+        <div class="stage-bar">
+          <span class="tag" id="tagSize">400 × 720</span>
+          <span class="tag" id="tagLatency">latency 220ms</span>
+          <span class="tag" id="tagState">signed out</span>
+          <span class="tag" id="tagPaint">painting…</span>
+        </div>
+        <div class="frame-hold">
+          <iframe id="preview" title="StackDeals widget preview" width="400" height="720" loading="eager"></iframe>
+        </div>
+      </div>
+
+      <div class="rail">
+        <div class="card tint">
+          <div class="rail-title">Viewport</div>
+          <div class="ctl">
+            <label>Frame width <b><span id="vWidth">400</span>px</b></label>
+            <input type="range" id="cWidth" min="300" max="560" step="4" value="400">
+          </div>
+          <div class="ctl">
+            <label>Device preset</label>
+            <select id="cDevice">
+              <option value="400">Sidebar · 400</option>
+              <option value="320">Small phone · 320</option>
+              <option value="375">iPhone · 375</option>
+              <option value="480">Large phone · 480</option>
+              <option value="560">Full width · 560</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label>Frame height <b><span id="vHeight">720</span>px</b></label>
+            <input type="range" id="cHeight" min="480" max="1000" step="20" value="720">
+          </div>
+        </div>
+
+        <div class="card tint">
+          <div class="rail-title">Behaviour</div>
+          <div class="sw"><span>Google sign-in<small>auth/config enabled</small></span><div class="toggle" id="cGoogle" role="switch" tabindex="0" aria-checked="true"></div></div>
+          <div class="sw"><span>One Tap prompt<small>returning visitors</small></span><div class="toggle" id="cOneTap" role="switch" tabindex="0" aria-checked="false"></div></div>
+          <div class="sw"><span>Offerwall open<small>flags.offerwall</small></span><div class="toggle" id="cWall" role="switch" tabindex="0" aria-checked="true"></div></div>
+          <div class="sw"><span>Verified email path<small>allow /signup</small></span><div class="toggle" id="cEmail" role="switch" tabindex="0" aria-checked="true"></div></div>
+          <div class="ctl" style="margin-top:13px">
+            <label>Network latency <b><span id="vLatency">220</span>ms</b></label>
+            <input type="range" id="cLatency" min="0" max="2000" step="20" value="220">
+          </div>
+          <div class="ctl">
+            <label>Refresh interval <b><span id="vPoll">45</span>s</b></label>
+            <input type="range" id="cPoll" min="15" max="120" step="5" value="45">
+          </div>
+        </div>
+
+        <div class="card tint">
+          <div class="rail-title">Seeded data</div>
+          <div class="ctl">
+            <label>Session</label>
+            <select id="cSession">
+              <option value="out">Signed out</option>
+              <option value="in">Verified entrant</option>
+              <option value="google">Google entrant</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label>Campaign</label>
+            <select id="cCampaign">
+              <option value="0">Weekly Tech Drop</option>
+              <option value="1">Holiday Grand Prize</option>
+              <option value="2">Flash 48-Hour Draw</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label>Entry balance</label>
+            <div class="stepper"><button type="button" data-step="points,-25">−</button><output id="oPoints">180</output><button type="button" data-step="points,25">+</button></div>
+          </div>
+          <div class="ctl">
+            <label>Unread notifications</label>
+            <div class="stepper"><button type="button" data-step="unread,-1">−</button><output id="oUnread">2</output><button type="button" data-step="unread,1">+</button></div>
+          </div>
+          <div class="ctl">
+            <label>Check-in points <b><span id="vCheckin">5</span></b></label>
+            <input type="range" id="cCheckin" min="1" max="50" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="card tint">
+          <div class="rail-title">Actions</div>
+          <div class="btn-row">
+            <button class="btn ghost sm" id="btnReset">Reset</button>
+            <button class="btn ghost sm" id="btnRandom">Randomize</button>
+            <button class="btn ghost sm" id="btnExport">Export config</button>
+          </div>
+          <div class="btn-row" style="margin-top:9px">
+            <button class="btn warm" id="btnDownload" style="flex:1">⬇ Download widget.js</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<div class="perf hidden" id="perf"><i></i><i></i></div>
 
-<main class="container">
-
-  <div id="loading" class="sk" aria-live="polite">
-    <div class="spin"></div>
-    <div class="sk-row" style="width:55%;height:26px"></div>
-    <div class="sk-row" style="width:80%"></div>
-    <div class="sk-row" style="width:68%"></div>
-    <div class="sk-row" style="width:40%"></div>
-  </div>
-
-  <div id="content" class="layout hidden">
-    <div>
-      <div id="notice-slot"></div>
-
-      <div class="card prize-card">
-        <h2><span class="ic">🎁</span>Grand prize</h2>
-        <p class="prize-name" id="c-prize">Prize description</p>
-        <p class="prize-note"><b id="c-winners">1</b> winner(s) selected by transparent, weighted random draw. More entries means better odds — never a guarantee.</p>
+<section id="repair">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2><span class="n">2</span>Repair bay</h2>
+        <p>Pull the broken file straight off your server, or drop one in. Fences, BOM and stray HTML are stripped, then the result is compile-checked before you can download it.</p>
       </div>
-
-      <div class="card">
-        <h2><span class="ic">⏰</span>Time remaining</h2>
-        <div class="cd" id="cd">
-          <div class="cd-unit"><b id="cd-d">00</b><small>Days</small></div>
-          <div class="cd-unit"><b id="cd-h">00</b><small>Hours</small></div>
-          <div class="cd-unit"><b id="cd-m">00</b><small>Mins</small></div>
-          <div class="cd-unit"><b id="cd-s">00</b><small>Secs</small></div>
+    </div>
+    <div class="repair">
+      <div class="card reveal">
+        <div class="ctl">
+          <label>Fetch from your site</label>
+          <input type="text" id="repairUrl" value="/js/widget.js" spellcheck="false">
         </div>
-        <div class="cd-ended hidden" id="cd-ended">This giveaway has closed. Winners are being contacted.</div>
-      </div>
-
-      <div id="actions-slot"></div>
-
-      <div class="card">
-        <h2><span class="ic">📜</span>How to enter &amp; win</h2>
-        <div id="c-instructions">
-          <ol class="steps">
-            <li><strong>Enter free.</strong> Use the panel on this page — sign in with Google, or enter your email and confirm it. That locks in your base entry.</li>
-            <li><strong>Check in daily.</strong> One tap a day adds a bonus. The panel shows the exact amount.</li>
-            <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value you see in the panel is live and current.</li>
-            <li><strong>Draw.</strong> Winners are drawn when the timer hits zero and emailed claim instructions. Reply within 7 days.</li>
-          </ol>
+        <div class="btn-row" style="margin-bottom:15px">
+          <button class="btn" id="btnFetch">Fetch &amp; repair</button>
+          <button class="btn ghost" id="btnUseBundled">Use bundled build</button>
         </div>
+        <div class="drop" id="drop">
+          <span class="ic">📄</span>
+          <p>Drop <strong>widget.js</strong> here, or paste its contents below</p>
+          <div class="btn-row" style="justify-content:center">
+            <button class="btn ghost sm" id="btnPick">Choose file</button>
+          </div>
+          <input type="file" id="fileInput" accept=".js,.txt,text/javascript" hidden>
+        </div>
+        <div class="ctl" style="margin-top:15px">
+          <label>Paste source</label>
+          <textarea id="pasteBox" spellcheck="false" placeholder="Paste the contents of widget.js here — markdown fences will be removed automatically."></textarea>
+        </div>
+        <button class="btn ghost sm" id="btnRepairPaste">Repair pasted source</button>
       </div>
 
-      <div id="wall-slot"></div>
-
-      <div class="card">
-        <h2><span class="ic">⚖️</span>Fair play</h2>
-        <div class="rich">
-          <ul>
-            <li>One account per person. Duplicate or automated entries are removed.</li>
-            <li>Entry counts are capped at the draw so a single player cannot dominate the odds.</li>
-            <li>Bonus tasks are optional and free. Nothing here requires a purchase.</li>
-            <li>Full terms in the <a href="/contest-rules.html">Official Rules</a> and <a href="/privacy.html">Privacy Policy</a>.</li>
-          </ul>
+      <div class="card reveal">
+        <div id="verdict" class="verdict warn"><span class="ic">⏳</span><span>Nothing inspected yet. Fetch your live file to begin.</span></div>
+        <div class="report" id="report">Awaiting input…</div>
+        <div class="btn-row" style="margin-top:15px">
+          <button class="btn warm" id="btnDownloadRepaired" disabled>⬇ Download repaired file</button>
+          <button class="btn ghost" id="btnPreviewRepaired" disabled>Preview repaired build</button>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <aside class="side">
-      <p class="side-label" id="side-label">Enter here</p>
-      <div id="widget-shell">
-        <div id="stackdeals-widget"></div>
+<section id="source">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <h2><span class="n">3</span>Bundled source</h2>
+        <p>Canonical v2.3.1 — guard flag now latches <em>after</em> the root element is found, so an early execution can never permanently disable the widget.</p>
       </div>
-      <div id="closed-slot"></div>
-    </aside>
+    </div>
+    <div class="code-shell reveal">
+      <div class="code-top">
+        <span class="fname">widget.js</span>
+        <span class="pill ok" id="srcPill"><span class="led"></span><span>validated</span></span>
+        <div class="sp">
+          <button class="btn ghost sm" id="btnCopy">Copy clean code</button>
+          <button class="btn warm sm" id="btnDownload2">⬇ Download</button>
+        </div>
+      </div>
+      <div class="code-body" id="codeBody">
+        <div class="gutter" id="gutter"></div>
+        <pre class="code" id="codeView"></pre>
+      </div>
+    </div>
   </div>
+</section>
 
-  <div id="error" class="state hidden">
-    <h2 id="err-title">Giveaway not found</h2>
-    <p id="err-body">This campaign may have ended, or the link is invalid.</p>
-    <a href="/" class="btn">Return home</a>
-    <button class="btn btn-ghost" id="retry" style="margin-left:8px">Try again</button>
+<section id="deploy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><h2><span class="n">4</span>Deploy &amp; verify</h2>
+      <p>Three steps, then a hard refresh. The diagnostics below run against the live preview and update on every rebuild.</p></div>
+    </div>
+    <div class="steps reveal" style="margin-bottom:22px">
+      <div class="step"><h3>⬇ Download</h3><p>Use any download button on this page. The file is written from a validated string — no clipboard, no fences.</p></div>
+      <div class="step"><h3>📤 Upload</h3><p>Replace the file at <code>/js/widget.js</code>. Keep the filename and path identical.</p></div>
+      <div class="step"><h3>🔄 Hard refresh</h3><p>Ctrl+F5 the giveaway page. The entry panel paints in the sidebar within a second.</p></div>
+    </div>
+    <div class="diag-grid reveal" id="diagGrid"></div>
   </div>
-
-</main>
+</section>
 
 <footer>
-  <div class="container foot-wrap">
-    <span>No purchase necessary. Void where prohibited. 18+, US/UK/CA.</span>
-    <span class="foot-links">
-      <a href="/contest-rules.html">Official Rules</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/contact.html">Contact</a>
-    </span>
+  <div class="wrap foot">
+    <span>StackDeals Widget Deploy Console · pairs with worker.js v2.8</span>
+    <span>No purchase necessary · Void where prohibited · 18+, US/UK/CA</span>
   </div>
 </footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="text/plain" id="src-widget">/**
+ * STACKDEALS EMBEDDABLE WIDGET - v2.3.1
+ * Pairs with worker.js v2.8. No build step, no dependencies.
+ *
+ * MOUNT
+ *   <div id="stackdeals-widget"></div>
+ *   <script src="/js/widget.js" defer><\/script>
+ *
+ * OPTIONAL CONFIG (set before this script)
+ *   window.StackDealsConfig = { apiBase, siteKey, homeUrl, oneTap, pollMs }
+ *
+ * v2.3.1
+ *   Guard flag latches AFTER the root element is resolved. An early execution
+ *   can no longer permanently disable the widget.
+ *   Waits for DOMContentLoaded when the mount node is not yet parsed.
+ *   Turnstile and Google failures degrade to the email path, never a blank box.
+ */
+(function () {
+  'use strict';
+
+  var rootEl = document.getElementById('stackdeals-widget');
+  if (!rootEl) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { boot(); }, { once: true });
+    }
+    return;
+  }
+  boot();
+
+  function boot() {
+    if (window.__sdWidgetLoaded) return;
+    rootEl = document.getElementById('stackdeals-widget');
+    if (!rootEl) return;
+    window.__sdWidgetLoaded = true;
+    main(rootEl);
+  }
+
+  function main(rootEl) {
+    var cfg = Object.assign({
+      apiBase: '/api',
+      siteKey: '0x4AAAAAAGFNBZrXJTf5C2J5',
+      homeUrl: 'https://getstackdeals.xyz',
+      oneTap: true,
+      pollMs: 45000
+    }, window.StackDealsConfig || {});
+
+    if (rootEl.dataset.sitekey) cfg.siteKey = rootEl.dataset.sitekey;
+    if (rootEl.dataset.apiBase) cfg.apiBase = rootEl.dataset.apiBase.replace(/\/$/, '');
+    cfg.pollMs = Math.max(15000, Number(cfg.pollMs) || 45000);
+
+    var REDUCED = false;
+    try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+    var WIDGET_CSS = [
+      '.sd-widget{--sd-indigo:#4f46e5;--sd-violet:#7c3aed;--sd-blue:#2563eb;--sd-amber:#f59e0b;--sd-emerald:#10b981;--sd-rose:#ef4444;--sd-line:#e2e8f0;--sd-slate:#64748b;--sd-body:#475569;position:relative;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--sd-line);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 10px 30px -12px rgba(15,23,42,.18)}',
+      '.sd-widget *{box-sizing:border-box;margin:0;padding:0}',
+      '.sd-widget .sd-hidden{display:none !important}',
+      '.sd-widget .sd-band{position:relative;padding:20px 22px 22px;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 52%,#2563eb 100%);color:#fff;isolation:isolate}',
+      '.sd-widget .sd-band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 88% -10%,rgba(255,255,255,.34),transparent 62%),radial-gradient(80% 70% at 6% 108%,rgba(245,158,11,.30),transparent 60%)}',
+      '.sd-widget .sd-band::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1px);background-size:14px 14px}',
+      '.sd-widget .sd-notch{position:relative;height:20px;background:#fff}',
+      '.sd-widget .sd-notch::before{content:"";position:absolute;left:14px;right:14px;top:9px;border-top:2px dashed #dbe3ef}',
+      '.sd-widget .sd-notch i{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:#f1f5f9;box-shadow:inset 0 0 0 1px var(--sd-line)}',
+      '.sd-widget .sd-notch i:first-child{left:-10px}',
+      '.sd-widget .sd-notch i:last-child{right:-10px}',
+      '.sd-widget .sd-body{padding:6px 22px 22px}',
+      '.sd-widget h2{font-size:21px;font-weight:800;letter-spacing:-.2px;line-height:1.2;color:#fff}',
+      '.sd-widget h3{font-size:13px;font-weight:800;margin:18px 0 9px;color:#0f172a;text-transform:uppercase;letter-spacing:.7px}',
+      '.sd-widget p{font-size:14px;color:var(--sd-body);line-height:1.55;margin-bottom:12px}',
+      '.sd-widget .sd-muted{color:var(--sd-slate);font-size:12.5px}',
+      '.sd-widget .sd-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:rgba(255,255,255,.92);margin-bottom:9px}',
+      '.sd-widget .sd-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.75);animation:sd-pulse 2s infinite}',
+      '@keyframes sd-pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}',
+      '.sd-widget .sd-prize{font-size:13.5px;color:rgba(255,255,255,.94);line-height:1.45;margin:8px 0 0;font-weight:500}',
+      '.sd-widget .sd-chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:700;color:#fff}',
+      '.sd-widget .sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}',
+      '.sd-widget .sd-user{display:flex;align-items:center;gap:11px;min-width:0}',
+      '.sd-widget .sd-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.2)}',
+      '.sd-widget .sd-avatar-fb{display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff}',
+      '.sd-widget .sd-hero{display:flex;align-items:flex-end;gap:10px;margin-top:16px}',
+      '.sd-widget .sd-hero-val{font-size:40px;font-weight:900;line-height:.95;letter-spacing:-1.5px;color:#fff;font-variant-numeric:tabular-nums}',
+      '.sd-widget .sd-hero-lbl{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.86);padding-bottom:5px}',
+      '.sd-widget .sd-bell{position:relative;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:11px;padding:8px 11px;font-size:16px;line-height:1;cursor:pointer;color:#fff;flex:0 0 auto;transition:background .18s,transform .18s}',
+      '.sd-widget .sd-bell:hover{background:rgba(255,255,255,.28)}',
+      '.sd-widget .sd-bell:active{transform:scale(.94)}',
+      '.sd-widget .sd-bell-ring{animation:sd-ring .7s ease}',
+      '@keyframes sd-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}',
+      '.sd-widget .sd-bell-badge{position:absolute;top:-6px;right:-6px;background:var(--sd-rose);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:2px 6px;border:2px solid #6d28d9}',
+      '.sd-widget label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px}',
+      '.sd-widget input[type="email"]{width:100%;padding:12px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;outline:none;transition:border .18s,box-shadow .18s;background:#fff;color:#0f172a}',
+      '.sd-widget input[type="email"]:focus{border-color:var(--sd-blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}',
+      '.sd-widget .sd-check{display:flex;align-items:flex-start;gap:9px;margin:0 0 10px;font-size:12.5px;color:var(--sd-body);font-weight:400;line-height:1.5;cursor:pointer}',
+      '.sd-widget .sd-check input{margin-top:2px;accent-color:var(--sd-indigo);flex:0 0 auto;width:16px;height:16px;cursor:pointer}',
+      '.sd-widget .sd-check a{color:var(--sd-blue);text-decoration:underline}',
+      '.sd-widget .sd-consent-box{background:#f8fafc;border:1px solid var(--sd-line);border-radius:12px;padding:12px 13px 4px;margin-bottom:14px}',
+      '.sd-widget .sd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .18s;text-decoration:none;font-family:inherit}',
+      '.sd-widget .sd-btn:active{transform:translateY(1px)}',
+      '.sd-widget .sd-btn-primary{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;box-shadow:0 6px 16px -8px rgba(37,99,235,.9)}',
+      '.sd-widget .sd-btn-primary:disabled{background:#94a3b8;box-shadow:none;cursor:not-allowed;transform:none}',
+      '.sd-widget .sd-btn-success{background:var(--sd-emerald);color:#fff}',
+      '.sd-widget .sd-btn-ghost{background:#f1f5f9;color:#0f172a;border:1px solid var(--sd-line)}',
+      '.sd-widget .sd-msg{padding:11px 13px;border-radius:10px;font-size:13.5px;margin-bottom:14px;line-height:1.5}',
+      '.sd-widget .sd-msg-ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}',
+      '.sd-widget .sd-msg-err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}',
+      '.sd-widget .sd-msg-warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}',
+      '.sd-widget .sd-google-wrap{position:relative;min-height:44px;margin-bottom:2px}',
+      '.sd-widget .sd-google{display:flex;justify-content:center;min-height:44px}',
+      '.sd-widget .sd-google-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.92);border-radius:99px;font-size:13px;font-weight:700;color:var(--sd-slate)}',
+      '.sd-widget .sd-divider{display:flex;align-items:center;gap:11px;margin:15px 0;color:#94a3b8;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px}',
+      '.sd-widget .sd-divider::before,.sd-widget .sd-divider::after{content:"";flex:1;height:1px;background:var(--sd-line)}',
+      '.sd-widget .sd-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}',
+      '.sd-widget .sd-mini-card{background:#f8fafc;border:1px solid var(--sd-line);border-radius:12px;padding:12px 13px}',
+      '.sd-widget .sd-mini-val{font-size:22px;font-weight:800;color:#0f172a;line-height:1.1;font-variant-numeric:tabular-nums}',
+      '.sd-widget .sd-mini-lbl{font-size:10.5px;color:var(--sd-slate);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-top:3px}',
+      '.sd-widget .sd-ref{display:flex;gap:8px;margin-bottom:9px}',
+      '.sd-widget .sd-ref input{flex:1;min-width:0;padding:10px 11px;background:#f8fafc;border:1px solid var(--sd-line);border-radius:9px;font-size:12.5px;color:var(--sd-body);font-family:ui-monospace,Menlo,monospace}',
+      '.sd-widget .sd-ref button{width:auto;padding:10px 15px;flex:0 0 auto;font-size:13px}',
+      '.sd-widget .sd-tasks{display:flex;flex-direction:column;gap:9px}',
+      '.sd-widget .sd-task{display:flex;justify-content:space-between;align-items:center;padding:13px;background:#fff;border:1px solid var(--sd-line);border-radius:12px;gap:11px;transition:border-color .18s,box-shadow .18s}',
+      '.sd-widget .sd-task:hover{border-color:#c7d2fe;box-shadow:0 4px 14px -10px rgba(79,70,229,.8)}',
+      '.sd-widget .sd-task-info{display:flex;flex-direction:column;min-width:0}',
+      '.sd-widget .sd-task-title{font-size:14px;font-weight:700;color:#0f172a}',
+      '.sd-widget .sd-task-desc{font-size:12px;color:var(--sd-slate);margin-top:2px;line-height:1.4}',
+      '.sd-widget .sd-task button{width:auto;flex:0 0 auto;padding:9px 15px;font-size:13px;border-radius:9px}',
+      '.sd-widget .sd-badge-done{background:#dcfce7;color:#166534;padding:7px 13px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;flex:0 0 auto}',
+      '.sd-widget .sd-badge-off{background:#f1f5f9;color:var(--sd-slate);padding:7px 13px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;flex:0 0 auto}',
+      '.sd-widget .sd-spinner{width:20px;height:20px;border:3px solid #e2e8f0;border-top-color:var(--sd-indigo);border-radius:50%;animation:sd-spin .9s linear infinite;margin:26px auto}',
+      '.sd-widget .sd-spinner-sm{width:15px;height:15px;border-width:2px;margin:0}',
+      '.sd-widget .sd-spinner-light{border-color:rgba(255,255,255,.35);border-top-color:#fff}',
+      '@keyframes sd-spin{to{transform:rotate(360deg)}}',
+      '.sd-widget .sd-notifs{background:#f8fafc;border:1px solid var(--sd-line);border-radius:12px;margin:0 0 6px;max-height:236px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c7d2fe #eef2f7}',
+      '.sd-widget .sd-notifs::-webkit-scrollbar{width:9px}',
+      '.sd-widget .sd-notifs::-webkit-scrollbar-track{background:#eef2f7;border-radius:99px}',
+      '.sd-widget .sd-notifs::-webkit-scrollbar-thumb{background:#c7d2fe;border-radius:99px;border:2px solid #eef2f7}',
+      '.sd-widget .sd-notifs::-webkit-scrollbar-thumb:hover{background:var(--sd-indigo)}',
+      '.sd-widget .sd-notif{padding:10px 13px;border-bottom:1px solid #eef2f7;font-size:12.8px;color:#334155;line-height:1.5;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}',
+      '.sd-widget .sd-notif:last-child{border-bottom:none}',
+      '.sd-widget .sd-notif-unread{background:#eff6ff}',
+      '.sd-widget .sd-notif-time{color:#94a3b8;font-size:10.5px;white-space:nowrap;flex:0 0 auto;padding-top:2px}',
+      '.sd-widget .sd-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:linear-gradient(135deg,#eef2ff,#eff6ff);border:1px solid #c7d2fe;color:#3730a3;border-radius:11px;padding:10px 13px;font-size:12.8px;font-weight:700;cursor:pointer;margin:0 0 12px;font-family:inherit}',
+      '.sd-widget .sd-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--sd-line);flex-wrap:wrap}',
+      '.sd-widget .sd-link{background:none;border:none;color:var(--sd-slate);font-size:12px;cursor:pointer;text-decoration:underline;padding:0;font-weight:700;font-family:inherit}',
+      '.sd-widget .sd-legal{text-align:center;margin-top:15px;font-size:11.5px;color:#94a3b8;line-height:1.5}',
+      '.sd-widget .sd-steps{margin:0 0 14px;padding-left:18px;color:var(--sd-body);font-size:13.5px;line-height:1.7}',
+      '.sd-widget .sd-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}',
+      '.sd-widget .sd-confetti span{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:sd-fall 1500ms cubic-bezier(.2,.6,.4,1) forwards}',
+      '@keyframes sd-fall{0%{opacity:1;transform:translate3d(0,-20px,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}',
+      '.sd-widget :focus-visible{outline:2px solid var(--sd-indigo);outline-offset:2px;border-radius:6px}',
+      '.sd-toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,420px);font-family:system-ui,sans-serif}',
+      '.sd-toast{pointer-events:auto;width:100%;padding:11px 15px;border-radius:11px;font-size:13.5px;font-weight:600;line-height:1.45;color:#fff;background:#0f172a;box-shadow:0 12px 28px -12px rgba(15,23,42,.7);opacity:0;transform:translateY(10px);transition:opacity .22s,transform .22s}',
+      '.sd-toast.sd-in{opacity:1;transform:translateY(0)}',
+      '.sd-toast-ok{background:linear-gradient(135deg,#059669,#10b981)}',
+      '.sd-toast-err{background:linear-gradient(135deg,#b91c1c,#ef4444)}',
+      '.sd-toast-gold{background:linear-gradient(135deg,#b45309,#f59e0b)}',
+      '@media (max-width:480px){.sd-widget{border-radius:15px}.sd-widget .sd-band{padding:17px 16px 19px}.sd-widget .sd-body{padding:6px 16px 18px}.sd-widget h2{font-size:18.5px}.sd-widget .sd-hero-val{font-size:34px}.sd-widget .sd-mini-val{font-size:19px}.sd-widget .sd-task{padding:11px}}',
+      '@media (prefers-reduced-motion:reduce){.sd-widget *{animation-duration:.001ms !important;transition-duration:.001ms !important}}'
+    ].join('\n');
+
+    var styleEl = document.createElement('style');
+    styleEl.textContent = WIDGET_CSS;
+    document.head.appendChild(styleEl);
+
+    function $(s, c) { return (c || document).querySelector(s); }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+    function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+    function num(n) { var v = Number(n); return isFinite(v) ? v : 0; }
+    function fmt(n) { return num(n).toLocaleString(); }
+
+    var store = {
+      get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+      del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+    };
+
+    async function api(path, opts) {
+      var res;
+      try { res = await fetch(cfg.apiBase + path, opts || {}); }
+      catch (e) { return { ok: false, error: 'Cannot reach the server. Check your connection and try again.', _network: true }; }
+      var text = '';
+      try { text = await res.text(); } catch (e) {}
+      try {
+        var d = JSON.parse(text);
+        if (d && typeof d === 'object') return d;
+        return { ok: false, error: 'Unexpected server response (HTTP ' + res.status + ').' };
+      } catch (e) {
+        return { ok: false, error: 'Server error (HTTP ' + res.status + '). Please try again in a few minutes.' };
+      }
+    }
+
+    function copyText(text, btn) {
+      var done = function () {
+        if (!btn) return;
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { if (btn) btn.textContent = old; }, 1800);
+        toast('Referral link copied.', 'ok');
+      };
+      var fb = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { toast('Select the link and copy it manually.', 'err'); }
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fb);
+      else fb();
+    }
+
+    function ago(ts) {
+      var s = Math.max(0, Math.floor(Date.now() / 1000) - num(ts));
+      if (s < 60) return 'now';
+      if (s < 3600) return Math.floor(s / 60) + 'm';
+      if (s < 86400) return Math.floor(s / 3600) + 'h';
+      return Math.floor(s / 86400) + 'd';
+    }
+    function currentRef() {
+      var p = new URLSearchParams(location.search);
+      return p.get('ref') || store.get('sd_ref') || '';
+    }
+
+    var toastHost = null;
+    function toast(msg, kind, ms) {
+      if (!toastHost) {
+        toastHost = document.createElement('div');
+        toastHost.className = 'sd-toasts';
+        toastHost.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toastHost);
+      }
+      var e = document.createElement('div');
+      e.className = 'sd-toast' + (kind ? ' sd-toast-' + kind : '');
+      e.textContent = String(msg);
+      toastHost.appendChild(e);
+      requestAnimationFrame(function () { e.classList.add('sd-in'); });
+      setTimeout(function () {
+        e.classList.remove('sd-in');
+        setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 260);
+      }, Math.max(1600, num(ms) || 3200));
+      while (toastHost.children.length > 3) toastHost.removeChild(toastHost.firstChild);
+    }
+    function showMsg(t, k) { var b = $('#sd-msg'); if (!b) return; b.className = 'sd-msg sd-msg-' + (k || 'ok'); b.textContent = t; }
+    function clearMsg() { var b = $('#sd-msg'); if (b) { b.className = 'sd-msg sd-hidden'; b.textContent = ''; } }
+
+    rootEl.className = 'sd-widget';
+
+    var state = {
+      session: store.get('sd_session'), view: 'loading', me: null, today: null, rates: null,
+      flags: { offerwall: true, google_auth: false }, campaign: null,
+      referrals: { total: 0, qualified: 0 }, unread: 0, clockOffset: 0, turnstileId: null,
+      verifyError: null, pending: null, notifsOpen: false, notifs: null, authConfig: null,
+      pendingCredential: null, googleBusy: false, lastFetch: 0, fastUntil: 0,
+      refreshing: false, celebrate: false, clockTimer: null, pollTimer: null
+    };
+    var DEF_RATES = { checkin: 5, signup: 1, referral_verify: 10, referral_offer: 90, streak_bonus: 50, streak_days: 3 };
+    function rates() { return state.rates || DEF_RATES; }
+
+    function clearTurnstile() {
+      if (state.turnstileId != null && window.turnstile && window.turnstile.remove) {
+        try { window.turnstile.remove(state.turnstileId); } catch (e) {}
+      }
+      state.turnstileId = null;
+    }
+    function render() {
+      clearTurnstile();
+      rootEl.innerHTML = '';
+      if (state.view === 'loading') return renderLoading();
+      if (state.view === 'signup') return renderSignup();
+      if (state.view === 'pending') return renderPending();
+      if (state.view === 'dashboard') return renderDashboard();
+    }
+    function band(inner) { return '<div class="sd-band">' + inner + '</div><div class="sd-notch"><i></i><i></i></div>'; }
+    function chip() { return '<span class="sd-chip" id="sd-countdown-wrap"><span aria-hidden="true">⏳</span><span id="sd-countdown">—</span></span>'; }
+    function renderLoading() { rootEl.innerHTML = '<div class="sd-body"><div class="sd-spinner"></div></div>'; }
+
+    function renderSignup() {
+      var c = state.campaign;
+      var title = c && c.title ? esc(c.title) : 'Enter the Giveaway';
+      var prize = c && c.prize ? '<p class="sd-prize">🏆 ' + esc(c.prize) + '</p>' : '<p class="sd-prize">Free to enter. Stack entries every day.</p>';
+      rootEl.innerHTML =
+        band('<div class="sd-kicker"><span class="sd-dot"></span>Live giveaway</div><h2>' + title + '</h2>' + prize + chip()) +
+        '<div class="sd-body">' +
+          '<div id="sd-msg" class="sd-msg sd-hidden"></div>' +
+          (state.verifyError ? '<div class="sd-msg sd-msg-warn">' + esc(state.verifyError) + '</div>' : '') +
+          '<form id="sd-form" novalidate>' +
+            '<div class="sd-consent-box">' +
+              '<label class="sd-check"><input type="checkbox" id="sd-rules"><span>I agree to the <a href="/contest-rules.html" target="_blank" rel="noopener">Official Rules</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I am 18+ and a resident of the US, UK, or Canada.</span></label>' +
+              '<label class="sd-check"><input type="checkbox" id="sd-consent"><span>Email me the best deals &amp; giveaway news. <strong>Optional</strong> — unsubscribe any time.</span></label>' +
+            '</div>' +
+            '<div class="sd-google-wrap" id="sd-google-wrap"><div id="sd-google" class="sd-google"></div><div id="sd-google-busy" class="sd-google-busy sd-hidden"><span class="sd-spinner sd-spinner-sm"></span>Signing you in…</div></div>' +
+            '<div class="sd-divider" id="sd-divider">or use your email</div>' +
+            '<label for="sd-email">Email address</label>' +
+            '<input type="email" id="sd-email" required placeholder="you@example.com" autocomplete="email" inputmode="email">' +
+            '<div id="sd-turnstile" style="margin:14px 0;min-height:65px"></div>' +
+            '<button type="submit" id="sd-submit" class="sd-btn sd-btn-primary" disabled>Loading security check…</button>' +
+          '</form>' +
+          '<p class="sd-legal">No purchase necessary. Void where prohibited.<br>Entries are free and always will be.</p>' +
+        '</div>';
+      mountTurnstile(); setupGoogle(); updateCountdown();
+    }
+
+    function mountTurnstile() {
+      var box = $('#sd-turnstile'); if (!box) return;
+      var ready = function () { var b = $('#sd-submit'); if (b && b.disabled) { b.disabled = false; b.textContent = 'Get My Entries'; } };
+      var busy = function (l) { var b = $('#sd-submit'); if (b) { b.disabled = true; b.textContent = l; } };
+      var fail = function (t) {
+        var x = $('#sd-turnstile');
+        if (x) x.innerHTML = '<div class="sd-msg sd-msg-warn" style="margin:0">' + esc(t) + '</div>';
+        var b = $('#sd-submit'); if (b) { b.disabled = false; b.textContent = 'Get My Entries'; }
+      };
+      var mount = function () {
+        try {
+          state.turnstileId = window.turnstile.render('#sd-turnstile', {
+            sitekey: cfg.siteKey, callback: ready,
+            'expired-callback': function () { busy('Check expired — complete it again'); },
+            'error-callback': function () { fail('Security check failed to load. You can still enter below.'); }
+          });
+        } catch (e) { fail('Security check unavailable. You can still enter below.'); }
+      };
+      if (window.turnstile && window.turnstile.render) { mount(); return; }
+      if (window.__sdTurnstileLoading) {
+        var w = setInterval(function () { if (window.turnstile && window.turnstile.render) { clearInterval(w); mount(); } }, 150);
+        setTimeout(function () { clearInterval(w); if (!window.turnstile) fail('Security check blocked by your browser. You can still enter below.'); }, 9000);
+        return;
+      }
+      window.__sdTurnstileLoading = true;
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.defer = true;
+      s.onload = function () { window.__sdTurnstileLoading = false; mount(); };
+      s.onerror = function () { window.__sdTurnstileLoading = false; fail('Security check blocked by your browser. You can still enter below.'); };
+      setTimeout(function () { if (!window.turnstile) { window.__sdTurnstileLoading = false; fail('Security check timed out. You can still enter below.'); } }, 10000);
+      document.head.appendChild(s);
+    }
+
+    function renderPending() {
+      var p = state.pending || {}, isLogin = p.kind === 'login';
+      rootEl.innerHTML =
+        band('<div class="sd-kicker"><span class="sd-dot"></span>One step left</div><h2>' + (isLogin ? '🔑 Sign-in link sent' : '📬 Check your inbox') + '</h2><p class="sd-prize">' + esc(p.email ? 'Sent to ' + p.email : 'Check the email address you used.') + '</p>') +
+        '<div class="sd-body">' +
+          '<div class="sd-msg sd-msg-ok">' + esc(p.message || 'We sent you a link. Open it to continue.') + '</div>' +
+          '<ol class="sd-steps"><li>Open the email from StackDeals.</li><li>Tap the button inside it.</li><li>Come back here — you\'ll be signed in automatically.</li></ol>' +
+          '<p class="sd-muted">' + (isLogin ? 'The sign-in link works once and expires in 15 minutes.' : 'The confirmation link expires in 72 hours. Your +1 entry is reserved until then.') + ' Not there? Check spam or promotions.</p>' +
+          '<button class="sd-btn sd-btn-ghost" data-act="refresh-status" style="margin-bottom:9px">I clicked it — check my status</button>' +
+          '<button class="sd-btn sd-btn-ghost" data-act="back-signup">Use a different method</button>' +
+          '<p class="sd-legal">Tip: <strong>Sign in with Google</strong> skips these emails entirely.</p>' +
+        '</div>';
+    }
+
+    function offersDesc(left, cap, on) {
+      if (!on) return 'Paused for maintenance — your entries are safe';
+      return left > 0 ? left + ' of ' + cap + ' left today · 60–90 sec each' : 'Daily limit reached — back tomorrow!';
+    }
+    function wallBtn(left, on) {
+      if (!on) return '<span class="sd-badge-off">Paused</span>';
+      return '<button class="sd-btn sd-btn-primary" data-act="offerwall" id="sd-offerwall-btn">' + (left > 0 ? 'Earn entries' : 'View') + '</button>';
+    }
+
+    function renderDashboard() {
+      var me = state.me || {}, today = state.today || {}, refs = state.referrals || {}, R = rates(), c = state.campaign;
+      var cap = num(today.offer_daily_cap) || 10, left = Math.max(0, cap - num(today.offers_completed));
+      var refUrl = cfg.homeUrl + '/?ref=' + encodeURIComponent(me.referral_code || '');
+      var first = (me.name || '').trim().split(/\s+/)[0] || '';
+      var av = safeUrl(me.avatar), on = state.flags.offerwall !== false;
+      var avHtml = av
+        ? '<img class="sd-avatar" src="' + esc(av) + '" alt="" referrerpolicy="no-referrer">'
+        : '<div class="sd-avatar sd-avatar-fb">🎟️</div>';
+      rootEl.innerHTML =
+        band(
+          '<div class="sd-head"><div class="sd-user">' + avHtml +
+          '<div style="min-width:0"><h2>' + (first ? 'You\'re in, ' + esc(first) : 'You\'re entered!') + '</h2>' +
+          '<p class="sd-prize" style="margin-top:3px">' + (c && c.title ? esc(c.title) : 'Active giveaway') + '</p></div></div>' +
+          '<button class="sd-bell" data-act="bell" id="sd-bell" aria-label="Notifications">🔔' + (state.unread > 0 ? '<span class="sd-bell-badge" id="sd-bell-badge">' + num(state.unread) + '</span>' : '') + '</button></div>' +
+          '<div class="sd-hero"><span class="sd-hero-val" id="sd-points">' + fmt(me.points) + '</span><span class="sd-hero-lbl">Entries</span></div>' + chip()
+        ) +
+        '<div class="sd-body">' +
+          '<button class="sd-pill' + (state.unread > 0 ? '' : ' sd-hidden') + '" data-act="bell" id="sd-pill"><span id="sd-pill-text">' + (state.unread > 0 ? '🔔 ' + num(state.unread) + ' new update' + (num(state.unread) === 1 ? '' : 's') : '') + '</span><span aria-hidden="true">›</span></button>' +
+          '<div id="sd-notifs" class="sd-notifs sd-hidden"></div>' +
+          '<div class="sd-mini">' +
+            '<div class="sd-mini-card"><div class="sd-mini-val" id="sd-friends">' + fmt(refs.total) + '</div><div class="sd-mini-lbl">Friends joined</div></div>' +
+            '<div class="sd-mini-card"><div class="sd-mini-val" id="sd-left">' + left + '</div><div class="sd-mini-lbl">Tasks left today</div></div>' +
+          '</div>' +
+          '<h3>Your referral link</h3>' +
+          '<p class="sd-muted" style="margin-bottom:8px">+' + num(R.referral_verify) + ' entries when a friend joins · +' + num(R.referral_offer) + ' more when they finish their first task.</p>' +
+          '<div class="sd-ref"><input type="text" id="sd-ref-link" value="' + esc(refUrl) + '" readonly aria-label="Your referral link">' +
+          '<button class="sd-btn sd-btn-primary" data-act="copy-ref">Copy</button>' +
+          '<button class="sd-btn sd-btn-ghost" data-act="share-ref">Share</button></div>' +
+          '<h3>Ways to earn</h3><div class="sd-tasks">' +
+            '<div class="sd-task"><div class="sd-task-info"><span class="sd-task-title">Daily check-in</span><span class="sd-task-desc">Come back every day to claim</span></div>' +
+            '<span id="sd-checkin-slot" data-state="' + (today.checked_in ? 'done' : 'open') + '">' + (today.checked_in ? '<span class="sd-badge-done">Claimed ✓</span>' : '<button class="sd-btn sd-btn-success" data-act="checkin">+' + num(R.checkin) + '</button>') + '</span></div>' +
+            '<div class="sd-task"><div class="sd-task-info"><span class="sd-task-title">Bonus tasks</span><span class="sd-task-desc" id="sd-offers-desc">' + offersDesc(left, cap, on) + '</span></div><span id="sd-offerwall-slot">' + wallBtn(left, on) + '</span></div>' +
+            '<div class="sd-task"><div class="sd-task-info"><span class="sd-task-title">Streak bonus</span><span class="sd-task-desc">Complete a task ' + num(R.streak_days) + ' days in a row for +' + num(R.streak_bonus) + ' entries</span></div><span class="sd-badge-off">Auto</span></div>' +
+          '</div>' +
+          '<div class="sd-foot"><span class="sd-muted">🔒 Verified &amp; secure · credits land automatically</span><button class="sd-link" data-act="signout">Sign out</button></div>' +
+        '</div>';
+      if (state.notifsOpen && state.notifs) paintNotifs(state.notifs);
+      updateCountdown();
+      if (state.celebrate) { state.celebrate = false; celebrate(); }
+    }
+
+    function animateNumber(el, from, to) {
+      if (!el) return;
+      if (REDUCED || to === from) { el.textContent = fmt(to); return; }
+      if (el._sdRaf) cancelAnimationFrame(el._sdRaf);
+      var t0 = performance.now(), dur = 650;
+      var step = function (t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(Math.round(from + (to - from) * e));
+        if (k < 1) el._sdRaf = requestAnimationFrame(step); else el._sdRaf = null;
+      };
+      el._sdRaf = requestAnimationFrame(step);
+    }
+
+    function patchDashboard(prev) {
+      if (state.view !== 'dashboard') return;
+      var me = state.me || {}, today = state.today || {}, refs = state.referrals || {}, R = rates();
+      var cap = num(today.offer_daily_cap) || 10, left = Math.max(0, cap - num(today.offers_completed));
+      var on = state.flags.offerwall !== false;
+      var p = $('#sd-points');
+      if (p) {
+        var n = num(me.points);
+        if (n !== prev) { animateNumber(p, prev, n); if (n > prev) toast('+' + fmt(n - prev) + ' entries confirmed 🎉', 'gold'); }
+        else p.textContent = fmt(n);
+      }
+      var f = $('#sd-friends'); if (f) f.textContent = fmt(refs.total);
+      var l = $('#sd-left'); if (l) l.textContent = String(left);
+      var d = $('#sd-offers-desc'); if (d) d.textContent = offersDesc(left, cap, on);
+      var o = $('#sd-offerwall-slot'); if (o) o.innerHTML = wallBtn(left, on);
+      var cs = $('#sd-checkin-slot');
+      if (cs) {
+        var want = today.checked_in ? 'done' : 'open';
+        if (cs.getAttribute('data-state') !== want) {
+          cs.setAttribute('data-state', want);
+          cs.innerHTML = today.checked_in ? '<span class="sd-badge-done">Claimed ✓</span>' : '<button class="sd-btn sd-btn-success" data-act="checkin">+' + num(R.checkin) + '</button>';
+        }
+      }
+      var bell = $('#sd-bell');
+      if (bell) {
+        var b = $('#sd-bell-badge');
+        if (state.unread > 0) {
+          if (!b) {
+            b = document.createElement('span'); b.className = 'sd-bell-badge'; b.id = 'sd-bell-badge'; bell.appendChild(b);
+            if (!REDUCED) { bell.classList.add('sd-bell-ring'); setTimeout(function () { bell.classList.remove('sd-bell-ring'); }, 750); }
+          }
+          b.textContent = String(num(state.unread));
+        } else if (b) b.parentNode.removeChild(b);
+      }
+      var pill = $('#sd-pill'), pt = $('#sd-pill-text');
+      if (pill && pt) {
+        if (state.unread > 0) { pt.textContent = '🔔 ' + num(state.unread) + ' new update' + (num(state.unread) === 1 ? '' : 's'); pill.classList.remove('sd-hidden'); }
+        else pill.classList.add('sd-hidden');
+      }
+    }
+
+    function paintNotifs(list) {
+      var box = $('#sd-notifs'); if (!box) return;
+      box.innerHTML = (!list || !list.length)
+        ? '<div class="sd-notif"><span>No updates yet — complete a bonus task to get your first one.</span></div>'
+        : list.map(function (n) {
+            return '<div class="sd-notif' + (num(n.read) === 0 ? ' sd-notif-unread' : '') + '"><span>' + esc(n.message) + '</span><span class="sd-notif-time">' + esc(ago(n.created_at)) + '</span></div>';
+          }).join('');
+      box.classList.remove('sd-hidden');
+      state.notifsOpen = true;
+    }
+
+    async function toggleNotifs() {
+      var box = $('#sd-notifs'); if (!box) return;
+      if (state.notifsOpen) { box.classList.add('sd-hidden'); state.notifsOpen = false; return; }
+      box.innerHTML = '<div class="sd-notif"><span>Loading…</span></div>';
+      box.classList.remove('sd-hidden'); state.notifsOpen = true;
+      var res = await api('/notifications?session=' + encodeURIComponent(state.session));
+      if (!res || !res.ok) { box.innerHTML = '<div class="sd-notif"><span>' + esc((res && res.error) || 'Could not load updates.') + '</span></div>'; return; }
+      state.notifs = res.notifications || [];
+      paintNotifs(state.notifs);
+      if (state.unread > 0) {
+        await api('/notifications/read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: state.session }) });
+        state.unread = 0;
+        state.notifs = state.notifs.map(function (n) { n.read = 1; return n; });
+        patchDashboard(num(state.me && state.me.points));
+      }
+    }
+
+    function celebrate() {
+      if (REDUCED) return;
+      var layer = document.createElement('div'); layer.className = 'sd-confetti';
+      var colors = ['#4f46e5', '#7c3aed', '#2563eb', '#f59e0b', '#10b981', '#ef4444'];
+      var h = rootEl.clientHeight || 400;
+      for (var i = 0; i < 28; i++) {
+        var s = document.createElement('span');
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.background = colors[i % colors.length];
+        s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+        s.style.setProperty('--dy', (h + 40) + 'px');
+        s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        s.style.animationDelay = (Math.random() * 260) + 'ms';
+        layer.appendChild(s);
+      }
+      rootEl.appendChild(layer);
+      setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 2100);
+    }
+
+    function updateCountdown() {
+      var el = $('#sd-countdown'), wrap = $('#sd-countdown-wrap');
+      if (!el) return;
+      var c = state.campaign;
+      if (!c || !c.ends_at) { if (wrap) wrap.classList.add('sd-hidden'); return; }
+      var left = num(c.ends_at) - (Math.floor(Date.now() / 1000) + num(state.clockOffset));
+      if (left <= 0) { el.textContent = 'Draw closed'; return; }
+      var d = Math.floor(left / 86400), h = Math.floor((left % 86400) / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
+      el.textContent = d > 0 ? d + 'd ' + h + 'h ' + m + 'm left' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's left' : m + 'm ' + s + 's left');
+    }
+
+    var gisPromise = null;
+    function loadGis() {
+      if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(true);
+      if (gisPromise) return gisPromise;
+      gisPromise = new Promise(function (resolve) {
+        var done = false, fin = function (v) { if (!done) { done = true; resolve(v); } };
+        var s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true;
+        s.onload = function () { fin(!!(window.google && window.google.accounts && window.google.accounts.id)); };
+        s.onerror = function () { fin(false); };
+        setTimeout(function () { fin(!!(window.google && window.google.accounts && window.google.accounts.id)); }, 9000);
+        document.head.appendChild(s);
+      });
+      return gisPromise;
+    }
+    function hideGoogle() {
+      var w = $('#sd-google-wrap'), d = $('#sd-divider');
+      if (w) w.classList.add('sd-hidden');
+      if (d) d.classList.add('sd-hidden');
+    }
+    async function setupGoogle() {
+      var host = $('#sd-google'); if (!host) return;
+      try {
+        if (!state.authConfig) {
+          var res = await api('/auth/config');
+          if (state.view !== 'signup') return;
+          state.authConfig = (!res || !res.ok || !res.enabled || !res.client_id)
+            ? { enabled: false } : { enabled: true, client_id: res.client_id, nonce: res.nonce };
+        }
+        if (!state.authConfig.enabled) { hideGoogle(); return; }
+        var ok = await loadGis();
+        if (state.view !== 'signup') return;
+        host = $('#sd-google'); if (!host) return;
+        if (!ok) { hideGoogle(); return; }
+        host.setAttribute('data-use_fedcm_for_button', 'true');
+        window.google.accounts.id.initialize({
+          client_id: state.authConfig.client_id, nonce: state.authConfig.nonce,
+          callback: onGoogleCredential, auto_select: false, cancel_on_tap_outside: true,
+          use_fedcm_for_prompt: true, itp_support: true
+        });
+        var w = Math.max(200, Math.min(400, host.clientWidth || (rootEl.clientWidth - 44) || 320));
+        window.google.accounts.id.renderButton(host, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: w });
+        maybeOneTap();
+      } catch (e) { hideGoogle(); }
+    }
+    function maybeOneTap() {
+      if (!cfg.oneTap || state.session || state.view !== 'signup') return;
+      if (Date.now() < num(store.get('sd_ot_until'))) return;
+      try {
+        window.google.accounts.id.prompt(function (n) {
+          try {
+            var dis = n && typeof n.isDismissedMoment === 'function' && n.isDismissedMoment();
+            var ski = n && typeof n.isSkippedMoment === 'function' && n.isSkippedMoment();
+            if (dis || ski) store.set('sd_ot_until', String(Date.now() + 3 * 86400000));
+          } catch (e) {}
+        });
+      } catch (e) {}
+    }
+    function setGoogleBusy(on) {
+      state.googleBusy = !!on;
+      var b = $('#sd-google-busy'); if (b) b.classList.toggle('sd-hidden', !on);
+    }
+    function onGoogleCredential(r) {
+      var cred = r && r.credential; if (!cred) return;
+      var rules = $('#sd-rules');
+      if (rules && !rules.checked) {
+        state.pendingCredential = cred;
+        showMsg('Almost there — tick the Official Rules box above to finish entering.', 'warn');
+        try { rules.focus(); } catch (e) {}
+        return;
+      }
+      submitGoogle(cred);
+    }
+    async function submitGoogle(cred) {
+      if (state.googleBusy) return;
+      var r = $('#sd-rules'), c = $('#sd-consent');
+      setGoogleBusy(true);
+      var res = await api('/auth/google', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          credential: cred, nonce: (state.authConfig && state.authConfig.nonce) || '',
+          rules: !!(r && r.checked), consent: !!(c && c.checked), ref: currentRef()
+        })
+      });
+      setGoogleBusy(false);
+      if (res && res.ok && res.session) {
+        store.set('sd_session', res.session); state.session = res.session;
+        state.verifyError = null; state.pendingCredential = null; state.celebrate = true;
+        clearMsg(); await loadDashboard(); return;
+      }
+      showMsg((res && res.error) || 'Google sign-in failed. Please use the email option below.', 'err');
+      state.pendingCredential = null; state.authConfig = null; setupGoogle();
+    }
+
+    async function submitEmail() {
+      var btn = $('#sd-submit'), em = $('#sd-email'), r = $('#sd-rules'), c = $('#sd-consent');
+      if (!btn || !em) return;
+      if (!r || !r.checked) { showMsg('Please accept the Official Rules and Privacy Policy to enter.', 'err'); try { r.focus(); } catch (e) {} return; }
+      var email = String(em.value || '').trim();
+      if (!email || email.indexOf('@') < 1) { showMsg('Please enter a valid email address.', 'err'); em.focus(); return; }
+      var token = '';
+      try { token = window.turnstile ? (window.turnstile.getResponse(state.turnstileId) || '') : ''; } catch (e) {}
+      btn.disabled = true;
+      btn.innerHTML = '<span class="sd-spinner sd-spinner-sm sd-spinner-light"></span>';
+      clearMsg();
+      var res = await api('/signup', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, rules: true, consent: !!(c && c.checked), ref: currentRef(), 'cf-turnstile-response': token })
+      });
+      if (res && res.ok) {
+        state.pending = { kind: res.needs_auth ? 'login' : 'verify', email: email, message: res.message || 'Check your inbox for the link.' };
+        state.view = 'pending'; render(); return;
+      }
+      showMsg((res && res.error) || 'Signup failed. Please try again.', 'err');
+      btn.disabled = false; btn.textContent = 'Get My Entries';
+      try { if (window.turnstile) window.turnstile.reset(state.turnstileId); } catch (e) {}
+    }
+
+    function applyMe(res) {
+      state.me = res.me; state.today = res.today || {};
+      state.referrals = res.referrals || { total: 0, qualified: 0 };
+      state.unread = num(res.unread_notifications);
+      state.rates = res.rates || DEF_RATES;
+      state.flags = res.flags || { offerwall: true, google_auth: false };
+      if (res.campaign) {
+        state.campaign = res.campaign;
+        if (res.campaign.now) state.clockOffset = num(res.campaign.now) - Math.floor(Date.now() / 1000);
+      }
+      state.lastFetch = Date.now();
+    }
+    async function loadDashboard() {
+      state.view = 'loading'; render();
+      var res = await api('/me?session=' + encodeURIComponent(state.session));
+      if (!res || !res.ok || !res.me) { hardSignOut(false); return; }
+      applyMe(res); state.view = 'dashboard'; render();
+    }
+    async function refresh() {
+      if (!state.session || state.view !== 'dashboard' || state.refreshing) return;
+      state.refreshing = true;
+      var prev = num(state.me && state.me.points);
+      var res = await api('/me?session=' + encodeURIComponent(state.session));
+      state.refreshing = false;
+      if (!res || !res.ok || !res.me) { if (res && res._network) return; hardSignOut(false); return; }
+      applyMe(res); patchDashboard(prev); updateCountdown();
+    }
+    function hardSignOut(notify) {
+      store.del('sd_session');
+      state.session = null; state.me = null; state.today = null; state.notifs = null;
+      state.notifsOpen = false; state.unread = 0; state.authConfig = null;
+      try { if (window.google && window.google.accounts && window.google.accounts.id) window.google.accounts.id.disableAutoSelect(); } catch (e) {}
+      state.view = 'signup'; render(); loadCampaign();
+      if (notify) toast('Signed out.', 'ok');
+    }
+    async function loadCampaign() {
+      var res = await api('/campaign');
+      if (res && res.ok && res.campaign) {
+        state.campaign = res.campaign;
+        if (res.campaign.now) state.clockOffset = num(res.campaign.now) - Math.floor(Date.now() / 1000);
+        if (state.view === 'signup') {
+          var h = $('h2', rootEl), p = $('.sd-prize', rootEl);
+          if (h && res.campaign.title) h.textContent = res.campaign.title;
+          if (p && res.campaign.prize) p.textContent = '🏆 ' + res.campaign.prize;
+        }
+        updateCountdown();
+      }
+    }
+
+    async function doCheckin(btn) {
+      if (!btn) return;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="sd-spinner sd-spinner-sm sd-spinner-light"></span>';
+      var res = await api('/checkin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: state.session }) });
+      if (res && res.ok) {
+        var prev = num(state.me && state.me.points);
+        state.me.points = prev + num(res.awarded); state.today.checked_in = true;
+        var slot = $('#sd-checkin-slot');
+        if (slot) { slot.setAttribute('data-state', 'done'); slot.innerHTML = '<span class="sd-badge-done">Claimed ✓</span>'; }
+        animateNumber($('#sd-points'), prev, num(state.me.points));
+        toast('+' + num(res.awarded) + ' entries — see you tomorrow!', 'ok');
+      } else {
+        btn.disabled = false; btn.textContent = '+' + num(rates().checkin);
+        toast((res && res.error) || 'Check-in failed. Please try again.', 'err');
+        if (res && /already/i.test(String(res.error || ''))) { state.today.checked_in = true; patchDashboard(num(state.me.points)); }
+      }
+    }
+    async function doOfferwall(btn) {
+      if (!btn) return;
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Opening…';
+      var res = await api('/offerwall-link?session=' + encodeURIComponent(state.session));
+      if (res && res.ok && res.url) {
+        var w = window.open(res.url, '_blank', 'noopener');
+        state.fastUntil = Date.now() + 180000; state.lastFetch = 0;
+        toast(w ? 'Complete a task — your entries update here automatically.' : 'Allow pop-ups, then tap Earn entries again.', w ? 'ok' : 'err', 4200);
+      } else {
+        toast((res && res.error) || 'Could not open the bonus wall. Try again.', 'err');
+        if (res && /paused/i.test(String(res.error || ''))) { state.flags.offerwall = false; patchDashboard(num(state.me && state.me.points)); }
+      }
+      var live = $('#sd-offerwall-btn');
+      if (live) { live.disabled = false; live.textContent = label; }
+    }
+    async function doShare() {
+      var me = state.me || {}, R = rates();
+      var url = cfg.homeUrl + '/?ref=' + encodeURIComponent(me.referral_code || '');
+      if (navigator.share) {
+        try { await navigator.share({ title: 'StackDeals Giveaway', text: 'Join me in this free giveaway — we both get +' + num(R.referral_verify) + ' entries when you sign up.', url: url }); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      copyText(url, $('[data-act="copy-ref"]'));
+    }
+
+    function onClick(e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!t || !rootEl.contains(t)) return;
+      var a = t.getAttribute('data-act');
+      if (a === 'copy-ref') return copyText($('#sd-ref-link') ? $('#sd-ref-link').value : '', t);
+      if (a === 'share-ref') return doShare();
+      if (a === 'checkin') return doCheckin(t);
+      if (a === 'offerwall') return doOfferwall(t);
+      if (a === 'bell') return toggleNotifs();
+      if (a === 'signout') return hardSignOut(true);
+      if (a === 'refresh-status') { t.disabled = true; t.textContent = 'Checking…'; if (state.session) loadDashboard(); else location.reload(); return; }
+      if (a === 'back-signup') { state.pending = null; state.view = 'signup'; state.authConfig = null; render(); loadCampaign(); return; }
+    }
+    function onSubmit(e) { if (e.target && e.target.id === 'sd-form') { e.preventDefault(); submitEmail(); } }
+    function onChange(e) {
+      var el = e.target; if (!el) return;
+      if (el.id === 'sd-rules' && el.checked && state.pendingCredential) {
+        var c = state.pendingCredential; state.pendingCredential = null; clearMsg(); submitGoogle(c);
+      }
+    }
+
+    function startLoops() {
+      if (state.clockTimer) clearInterval(state.clockTimer);
+      state.clockTimer = setInterval(updateCountdown, 1000);
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(function () {
+        if (state.view !== 'dashboard' || document.visibilityState === 'hidden') return;
+        var now = Date.now(), fast = now < state.fastUntil;
+        if (fast ? (now - state.lastFetch >= 8000) : (now - state.lastFetch >= cfg.pollMs)) refresh();
+      }, 4000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && state.view === 'dashboard') refresh();
+      });
+      window.addEventListener('focus', function () { if (state.view === 'dashboard') refresh(); });
+    }
+
+    async function init() {
+      rootEl.addEventListener('click', onClick);
+      rootEl.addEventListener('submit', onSubmit);
+      rootEl.addEventListener('change', onChange);
+      startLoops();
+      var params = new URLSearchParams(location.search);
+      var ref = params.get('ref');
+      if (ref && /^[a-zA-Z0-9_-]{3,20}$/.test(ref)) store.set('sd_ref', ref);
+      var vt = params.get('verify'), lt = params.get('login'), token = vt || lt;
+      if (token) {
+        state.view = 'loading'; render();
+        var res = await api((vt ? '/verify?token=' : '/login?token=') + encodeURIComponent(token));
+        if (res && res.ok && res.session) {
+          store.set('sd_session', res.session); state.session = res.session;
+          state.verifyError = null; state.celebrate = !!vt;
+        } else {
+          state.verifyError = (res && res.error) || 'That link is invalid or has expired.';
+          store.del('sd_session'); state.session = null;
+        }
+        var keep = params.get('ref');
+        try { history.replaceState({}, document.title, location.pathname + (keep ? '?ref=' + encodeURIComponent(keep) : '')); } catch (e) {}
+      }
+      if (state.session) { await loadDashboard(); return; }
+      state.view = 'signup'; render(); loadCampaign();
+    }
+    init();
+  }
+})();
+</script>
 
 <script>
 (function () {
   'use strict';
 
-  var API = '/api';
-  var params = new URLSearchParams(location.search);
-  var requestedId = params.get('id');
+  var $ = function (s) { return document.querySelector(s); };
+  var byId = function (i) { return document.getElementById(i); };
 
-  var el = function (id) { return document.getElementById(id); };
-  var show = function (id) { var n = el(id); if (n) n.classList.remove('hidden'); };
-  var hide = function (id) { var n = el(id); if (n) n.classList.add('hidden'); };
+  /* ---------------- toasts ---------------- */
+  var toastHost = byId('toasts');
+  function toast(msg, kind) {
+    var t = document.createElement('div');
+    t.className = 'toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    toastHost.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('in'); });
+    setTimeout(function () { t.classList.remove('in'); setTimeout(function () { t.remove(); }, 260); }, 3400);
+    while (toastHost.children.length > 3) toastHost.removeChild(toastHost.firstChild);
+  }
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  /* ---------------- source cleaning ---------------- */
+  var RAW = byId('src-widget').textContent.replace(/^\uFEFF/, '');
+
+  function cleanSource(raw) {
+    var s = String(raw == null ? '' : raw).replace(/^\uFEFF/, '');
+    var trimmed = s.trim();
+    var out = { code: '', removed: [], ok: false, error: '', hadFence: false, hadHtml: false, bytesIn: s.length };
+    if (/^<!doctype html/i.test(trimmed) || /^<html/i.test(trimmed)) {
+      out.hadHtml = true;
+      out.error = 'This is an HTML document, not JavaScript. The server returned a page instead of the script.';
+      return out;
+    }
+    var lines = s.split('\n');
+    var kept = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (/^\s*(```|~~~)[A-Za-z0-9_-]*\s*$/.test(lines[i])) { out.removed.push(i + 1); out.hadFence = true; continue; }
+      kept.push(lines[i]);
+    }
+    var code = kept.join('\n').replace(/^\s+/, '').replace(/\s+$/, '') + '\n';
+    out.code = code;
+    try { new Function(code); out.ok = true; }
+    catch (e) { out.error = (e && e.message) || String(e); }
+    return out;
+  }
+
+  var BUNDLED = cleanSource(RAW);
+  var ACTIVE = BUNDLED;
+
+  /* ---------------- metrics + code view ---------------- */
+  function paintSource(res, label) {
+    byId('mBytes').textContent = res.code.length.toLocaleString();
+    byId('mLines').textContent = res.code.split('\n').length.toLocaleString();
+    byId('mSyntax').textContent = res.ok ? 'PASS' : 'FAIL';
+
+    var pill = byId('srcPill'), nav = byId('navStatus');
+    pill.className = 'pill ' + (res.ok ? 'ok' : 'bad');
+    pill.lastElementChild.textContent = res.ok ? 'validated' : 'syntax error';
+    nav.className = 'pill ' + (res.ok ? 'ok' : 'bad');
+    nav.lastElementChild.textContent = res.ok ? (label || 'build ready') : 'build broken';
+
+    var lines = res.code.split('\n');
+    var nums = [];
+    for (var i = 1; i <= lines.length; i++) nums.push(i);
+    byId('gutter').textContent = nums.join('\n');
+    byId('codeView').textContent = res.code;
+  }
+  paintSource(BUNDLED, 'build ready');
+
+  var codeBody = byId('codeBody');
+  codeBody.addEventListener('scroll', function () { byId('gutter').style.transform = 'translateY(' + (-codeBody.scrollTop) + 'px)'; });
+
+  /* ---------------- download / copy ---------------- */
+  function download(text, name) {
+    var blob = new Blob([text], { type: 'text/javascript;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast('Saved ' + name + ' · ' + text.length.toLocaleString() + ' bytes', 'gold');
+  }
+  function downloadActive() {
+    if (!ACTIVE.ok) { toast('Build has a syntax error — repair it first.', 'bad'); return; }
+    download(ACTIVE.code, 'widget.js');
+  }
+  ['navDownload', 'btnDownload', 'btnDownload2'].forEach(function (id) { byId(id).addEventListener('click', downloadActive); });
+
+  byId('btnCopy').addEventListener('click', function () {
+    var write = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(ACTIVE.code)
+      : Promise.reject();
+    write.then(function () { toast('Clean source copied — no fences included.', 'ok'); })
+      .catch(function () {
+        var ta = document.createElement('textarea');
+        ta.value = ACTIVE.code; ta.style.cssText = 'position:fixed;left:-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Clean source copied.', 'ok'); }
+        catch (e) { toast('Copy blocked — use Download instead.', 'bad'); }
+        ta.remove();
+      });
+  });
+
+  /* ---------------- config ---------------- */
+  var DEFAULTS = {
+    width: 400, height: 720, latency: 220, poll: 45, checkin: 5,
+    google: true, oneTap: false, wall: true, email: true,
+    session: 'out', campaign: 0, points: 180, unread: 2
+  };
+  var C = Object.assign({}, DEFAULTS);
+
+  var CAMPAIGNS = [
+    { id: 'weekly-tech', title: 'Weekly Tech Drop', prize: 'Wireless earbuds + 3 months of premium deals', days: 4.2 },
+    { id: 'holiday-grand', title: 'Holiday Grand Prize', prize: '$500 shopping credit + curated deal bundle', days: 12.6 },
+    { id: 'flash-48', title: 'Flash 48-Hour Draw', prize: 'Smart home starter kit', days: 1.4 }
+  ];
+
+  function syncUI() {
+    byId('cWidth').value = C.width; byId('vWidth').textContent = C.width;
+    byId('cHeight').value = C.height; byId('vHeight').textContent = C.height;
+    byId('cLatency').value = C.latency; byId('vLatency').textContent = C.latency;
+    byId('cPoll').value = C.poll; byId('vPoll').textContent = C.poll;
+    byId('cCheckin').value = C.checkin; byId('vCheckin').textContent = C.checkin;
+    byId('cSession').value = C.session;
+    byId('cCampaign').value = String(C.campaign);
+    byId('oPoints').textContent = C.points;
+    byId('oUnread').textContent = C.unread;
+    ['cGoogle', 'cOneTap', 'cWall', 'cEmail'].forEach(function (id) {
+      var key = { cGoogle: 'google', cOneTap: 'oneTap', cWall: 'wall', cEmail: 'email' }[id];
+      byId(id).setAttribute('aria-checked', String(!!C[key]));
     });
-  }
-  function safeLink(u) {
-    var s = String(u == null ? '' : u).trim();
-    if (/^https?:\/\//i.test(s)) return s;
-    if (/^\/[^/]/.test(s) || s === '/') return s;
-    return '';
-  }
-
-  /* Sanitize admin-authored HTML: allowlist tags, strip every other attribute. */
-  var ALLOWED = { UL:[], OL:[], LI:[], P:[], STRONG:[], B:[], EM:[], I:[], BR:[], SMALL:[], SPAN:[], H4:[], CODE:[], A:['href'] };
-  var KILL = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, LINK:1, META:1, FORM:1, INPUT:1, BUTTON:1, SVG:1, IMG:1 };
-  function sanitize(html) {
-    var t = document.createElement('template');
-    t.innerHTML = String(html == null ? '' : html);
-    (function clean(node) {
-      var child = node.firstChild;
-      while (child) {
-        var next = child.nextSibling;
-        if (child.nodeType === 1) {
-          var tag = child.tagName;
-          if (KILL[tag]) { child.remove(); }
-          else if (!Object.prototype.hasOwnProperty.call(ALLOWED, tag)) {
-            clean(child);
-            while (child.firstChild) node.insertBefore(child.firstChild, child);
-            child.remove();
-          } else {
-            var keep = ALLOWED[tag];
-            Array.prototype.slice.call(child.attributes).forEach(function (a) {
-              if (keep.indexOf(a.name.toLowerCase()) === -1) child.removeAttribute(a.name);
-            });
-            if (tag === 'A') {
-              var href = safeLink(child.getAttribute('href'));
-              if (href) { child.setAttribute('href', href); child.setAttribute('target', '_blank'); child.setAttribute('rel', 'noopener noreferrer'); }
-              else { child.removeAttribute('href'); }
-            }
-            clean(child);
-          }
-        } else if (child.nodeType !== 3) { child.remove(); }
-        child = next;
-      }
-    })(t.content);
-    return t.innerHTML;
+    var dev = byId('cDevice');
+    var match = Array.prototype.filter.call(dev.options, function (o) { return Number(o.value) === C.width; });
+    dev.value = match.length ? String(C.width) : '';
+    byId('tagSize').textContent = C.width + ' × ' + C.height;
+    byId('tagLatency').textContent = 'latency ' + C.latency + 'ms';
+    byId('tagState').textContent = C.session === 'out' ? 'signed out' : (C.session === 'google' ? 'google entrant' : 'verified entrant');
+    var f = byId('preview');
+    f.setAttribute('width', C.width); f.setAttribute('height', C.height);
+    f.style.width = C.width + 'px'; f.style.height = C.height + 'px';
   }
 
-  async function getJSON(path) {
-    try {
-      var r = await fetch(API + path, { headers: { 'Accept': 'application/json' } });
-      var txt = await r.text();
-      try { return JSON.parse(txt); } catch (e) { return { ok: false, error: 'Bad response (' + r.status + ')' }; }
-    } catch (e) { return { ok: false, error: 'Network error', _network: true }; }
-  }
-
-  function fail(title, body) {
-    hide('loading'); hide('content'); hide('hero'); hide('perf');
-    if (title) el('err-title').textContent = title;
-    if (body) el('err-body').textContent = body;
-    show('error');
-  }
-
-  /* ---- Widget is injected ONLY after the layout is visible, so Turnstile and
-         the Google button measure a real width. Config must exist beforehand. ---- */
-  var widgetMounted = false;
-  function mountWidget() {
-    if (widgetMounted) return;
-    widgetMounted = true;
-    window.StackDealsConfig = {
-      apiBase: API,
-      homeUrl: location.origin,
-      oneTap: true,
-      pollMs: 45000
+  /* ---------------- mock harness ---------------- */
+  function harness() {
+    var camp = CAMPAIGNS[C.campaign];
+    var now = Math.floor(Date.now() / 1000);
+    var seed = {
+      camp: { id: camp.id, title: camp.title, prize: camp.prize, ends_at: now + Math.round(camp.days * 86400), now: now, winners: 1 },
+      points: C.points, unread: C.unread, checkin: C.checkin,
+      wall: C.wall, google: C.google, email: C.email, latency: C.latency,
+      session: C.session, checkedIn: false, offersDone: 3,
+      notifs: [
+        { id: 1, type: 'offer_credit', message: '+150 entries confirmed (+50 streak bonus!).', created_at: now - 420, read: 0 },
+        { id: 2, type: 'referral_offer', message: 'Your friend completed their first task: +90 entries for you!', created_at: now - 5400, read: 0 },
+        { id: 3, type: 'welcome', message: '🎉 You\'re in! Daily check-in and bonus tasks are unlocked.', created_at: now - 90000, read: 1 },
+        { id: 4, type: 'countdown', message: '⏳ 48 hours left — stack more entries now.', created_at: now - 170000, read: 1 }
+      ]
     };
-    requestAnimationFrame(function () {
-      var s = document.createElement('script');
-      s.src = '/js/widget.js';
-      s.async = true;
-      s.onerror = function () {
-        el('widget-shell').innerHTML =
-          '<div class="card" style="text-align:center"><h2 style="justify-content:center">Panel failed to load</h2>' +
-          '<p style="font-size:14px;color:var(--muted);margin-bottom:14px">Check your connection, then reload the page.</p>' +
-          '<button class="btn" onclick="location.reload()">Reload</button></div>';
-      };
-      document.body.appendChild(s);
+    seed.notifs.forEach(function (n, i) { n.read = i < C.unread ? 0 : 1; });
+
+    return [
+      '(function(){',
+      'var S=' + JSON.stringify(seed) + ';',
+      'var realFetch=window.fetch;',
+      'function J(o){return new Response(JSON.stringify(o),{status:200,headers:{"Content-Type":"application/json"}})}',
+      'function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}',
+      'window.fetch=async function(u,o){',
+      '  var url=String(u&&u.url?u.url:u);',
+      '  if(url.indexOf("/api/")!==0) return realFetch.apply(window,arguments);',
+      '  await wait(S.latency);',
+      '  var body={};try{body=o&&o.body?JSON.parse(o.body):{}}catch(e){}',
+      '  if(url.indexOf("/api/auth/config")===0) return J(S.google?{ok:true,enabled:true,client_id:"mock.apps.googleusercontent.com",nonce:"n"+Math.random().toString(36).slice(2)}:{ok:true,enabled:false});',
+      '  if(url.indexOf("/api/auth/google")===0){if(!body.rules)return J({ok:false,error:"Please accept the Official Rules and Privacy Policy to enter."});return J({ok:true,session:"mock.session",referral_code:"SDMOCK1",message:"You\'re entered!"})}',
+      '  if(url.indexOf("/api/campaigns")===0) return J({ok:true,campaigns:[{id:S.camp.id,title:S.camp.title,prize_description:S.camp.prize,starts_at:S.camp.now-86400,ends_at:S.camp.ends_at,winners_count:1}],now:S.camp.now});',
+      '  if(url.indexOf("/api/campaign")===0) return J({ok:true,campaign:S.camp});',
+      '  if(url.indexOf("/api/signup")===0){if(!S.email)return J({ok:false,error:"Email entry is disabled in this preview."});return J({ok:true,message:"Almost done! Click the confirmation link we just emailed you."})}',
+      '  if(url.indexOf("/api/verify")===0||url.indexOf("/api/login")===0) return J({ok:true,session:"mock.session",message:"Entry confirmed!"});',
+      '  if(url.indexOf("/api/me")===0){return J({ok:true,me:{id:"u1",email:"alex@example.com",referral_code:"SDMOCK1",points:S.points,name:S.session==="google"?"Alex Rivera":"",avatar:"",auth_provider:S.session==="google"?"google":"email"},today:{checked_in:S.checkedIn,offers_completed:S.offersDone,offer_daily_cap:10},referrals:{total:3,qualified:2},unread_notifications:S.unread,rates:{checkin:S.checkin,signup:1,referral_verify:10,referral_offer:90,streak_bonus:50,streak_days:3},flags:{offerwall:S.wall,google_auth:S.google},campaign:S.camp})}',
+      '  if(url.indexOf("/api/checkin")===0){if(S.checkedIn)return J({ok:false,error:"Already checked in today."});S.checkedIn=true;S.points+=S.checkin;return J({ok:true,awarded:S.checkin})}',
+      '  if(url.indexOf("/api/notifications/read")===0){S.unread=0;S.notifs.forEach(function(n){n.read=1});return J({ok:true})}',
+      '  if(url.indexOf("/api/notifications")===0) return J({ok:true,notifications:S.notifs});',
+      '  if(url.indexOf("/api/offerwall-link")===0){if(!S.wall)return J({ok:false,error:"Bonus tasks are paused right now. Your entries are safe — check back soon."});S.offersDone=Math.min(10,S.offersDone+1);S.points+=120;S.unread+=1;S.notifs.unshift({id:Date.now(),type:"offer_credit",message:"+120 entries confirmed.",created_at:Math.floor(Date.now()/1000),read:0});return J({ok:true,url:"about:blank"})}',
+      '  return J({ok:false,error:"Unhandled mock route"});',
+      '};',
+      'window.turnstile={render:function(sel,opt){var h=document.querySelector(sel);if(h){h.innerHTML=\'<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#f8fafc;font-size:12.5px;color:#475569;display:flex;align-items:center;gap:9px"><span style="width:16px;height:16px;border-radius:4px;background:#10b981;display:inline-block"></span>Security check passed (preview)</div>\';}setTimeout(function(){opt&&opt.callback&&opt.callback("mock-token")},60);return "mock-id"},getResponse:function(){return "mock-token"},reset:function(){},remove:function(){}};',
+      'window.google={accounts:{id:{_c:null,initialize:function(o){this._c=o},renderButton:function(host,o){host.innerHTML="";var b=document.createElement("button");b.type="button";b.style.cssText="display:flex;align-items:center;justify-content:center;gap:10px;width:"+(o.width||300)+"px;height:44px;border-radius:99px;border:1px solid #dadce0;background:#fff;color:#3c4043;font:600 14px system-ui;cursor:pointer";b.innerHTML=\'<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.1 5.3-4.5 7l7 5.4c4.1-3.8 6.5-9.4 6.5-16.9z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7-5.4c-2 1.3-4.5 2.1-8.9 2.1-6.4 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google\';var self=this;b.addEventListener("click",function(){self._c&&self._c.callback&&self._c.callback({credential:"mock.credential"})});host.appendChild(b)},prompt:function(){},disableAutoSelect:function(){}}}};',
+      'try{localStorage.removeItem("sd_session");localStorage.removeItem("sd_ot_until");}catch(e){}',
+      (C.session !== 'out' ? 'try{localStorage.setItem("sd_session","mock.session")}catch(e){}' : ''),
+      'window.StackDealsConfig={apiBase:"/api",homeUrl:"https://getstackdeals.xyz",oneTap:' + (C.oneTap ? 'true' : 'false') + ',pollMs:' + (C.poll * 1000) + ',siteKey:"preview"};',
+      'window.addEventListener("error",function(e){parent.postMessage({sd:"error",msg:String(e.message)},"*")});',
+      '})();'
+    ].join('\n');
+  }
+
+  var paintTimer = null, lastPaint = 0;
+  function buildPreview() {
+    var f = byId('preview');
+    byId('tagPaint').textContent = 'painting…';
+    var src = ACTIVE.ok ? ACTIVE.code : BUNDLED.code;
+    var doc = [
+      '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<style>html,body{margin:0;background:#f6f8fc;font-family:system-ui,sans-serif}body{padding:16px}',
+      '::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#e9eef6;border-radius:99px}',
+      '::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:99px;border:2px solid #e9eef6}',
+      '::-webkit-scrollbar-thumb:hover{background:#7c3aed}</style></head><body>',
+      '<div id="stackdeals-widget"></div>',
+      '<scr' + 'ipt>' + harness() + '</scr' + 'ipt>',
+      '<scr' + 'ipt>' + src.replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>',
+      '</body></html>'
+    ].join('');
+    f.srcdoc = doc;
+    lastPaint = performance.now();
+    clearTimeout(paintTimer);
+    paintTimer = setTimeout(verifyPaint, 1400);
+  }
+
+  var diagState = {};
+  function verifyPaint() {
+    var f = byId('preview'), d = null;
+    try { d = f.contentDocument; } catch (e) {}
+    var root = d && d.getElementById('stackdeals-widget');
+    var painted = !!(root && root.querySelector('.sd-band, .sd-body, .sd-spinner'));
+    var ms = Math.round(performance.now() - lastPaint);
+    byId('tagPaint').textContent = painted ? 'painted in ' + ms + 'ms' : 'not painted';
+    diagState = {
+      painted: painted, ms: ms,
+      children: root ? root.childElementCount : 0,
+      bytes: ACTIVE.code.length,
+      syntax: ACTIVE.ok,
+      fence: ACTIVE.hadFence,
+      guard: !!(f.contentWindow && f.contentWindow.__sdWidgetLoaded),
+      view: root ? (root.querySelector('.sd-hero') ? 'dashboard' : (root.querySelector('#sd-form') ? 'signup' : (root.querySelector('.sd-spinner') ? 'loading' : 'pending'))) : 'none'
+    };
+    renderDiag();
+  }
+
+  function renderDiag() {
+    var items = [
+      { k: 'Syntax check', v: diagState.syntax ? 'PASS' : 'FAIL', pass: !!diagState.syntax },
+      { k: 'Widget painted', v: diagState.painted ? 'YES' : 'NO', pass: !!diagState.painted },
+      { k: 'Paint time', v: (diagState.ms || 0) + ' ms', pass: diagState.painted && diagState.ms < 2500 },
+      { k: 'Rendered view', v: diagState.view || '—', pass: diagState.view === 'signup' || diagState.view === 'dashboard' },
+      { k: 'DOM children', v: String(diagState.children || 0), pass: (diagState.children || 0) > 0 },
+      { k: 'Guard latched', v: diagState.guard ? 'YES' : 'NO', pass: !!diagState.guard },
+      { k: 'Fences stripped', v: ACTIVE.hadFence ? ACTIVE.removed.length + ' lines' : 'none found', pass: true },
+      { k: 'File size', v: (diagState.bytes || 0).toLocaleString() + ' B', pass: (diagState.bytes || 0) > 1000 }
+    ];
+    byId('diagGrid').innerHTML = items.map(function (i) {
+      return '<div class="diag ' + (i.pass ? 'pass' : 'fail') + '"><div class="k">' + i.k + '</div><div class="v">' + i.v + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------------- repair ---------------- */
+  function showVerdict(kind, text) {
+    var v = byId('verdict');
+    v.className = 'verdict ' + kind;
+    v.innerHTML = '<span class="ic">' + (kind === 'good' ? '✅' : kind === 'bad' ? '⛔' : '⚠️') + '</span><span></span>';
+    v.lastElementChild.textContent = text;
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
+
+  function inspect(raw, origin) {
+    var res = cleanSource(raw);
+    var lines = [];
+    lines.push('<span class="b">source</span>  ' + esc(origin));
+    lines.push('<span class="b">bytes in</span>  ' + res.bytesIn.toLocaleString());
+    if (res.hadHtml) {
+      lines.push('<span class="r">✖ HTML document returned — not JavaScript.</span>');
+      showVerdict('bad', 'That URL returns an HTML page. The script is not at this path.');
+      byId('report').innerHTML = lines.join('\n');
+      byId('btnDownloadRepaired').disabled = true;
+      byId('btnPreviewRepaired').disabled = true;
+      return;
+    }
+    if (res.hadFence) {
+      lines.push('<span class="y">⚠ markdown fences on line(s) ' + res.removed.join(', ') + ' — removed</span>');
+      lines.push('<span class="r">✖ original would throw: "" is not a function</span>');
+    } else {
+      lines.push('<span class="g">✔ no markdown fences</span>');
+    }
+    lines.push('<span class="b">bytes out</span> ' + res.code.length.toLocaleString());
+    lines.push('<span class="b">lines out</span> ' + res.code.split('\n').length.toLocaleString());
+    if (res.ok) {
+      lines.push('<span class="g">✔ compiles cleanly — safe to deploy</span>');
+      showVerdict(res.hadFence ? 'warn' : 'good', res.hadFence ? 'Repaired. Fences removed and the build now compiles.' : 'Already clean. This build compiles.');
+      ACTIVE = res;
+      paintSource(res, res.hadFence ? 'repaired' : 'build ready');
+      byId('btnDownloadRepaired').disabled = false;
+      byId('btnPreviewRepaired').disabled = false;
+    } else {
+      lines.push('<span class="r">✖ ' + esc(res.error) + '</span>');
+      showVerdict('bad', 'Still invalid after cleaning: ' + res.error);
+      byId('btnDownloadRepaired').disabled = true;
+      byId('btnPreviewRepaired').disabled = true;
+    }
+    byId('report').innerHTML = lines.join('\n');
+  }
+
+  byId('btnFetch').addEventListener('click', async function () {
+    var url = byId('repairUrl').value.trim() || '/js/widget.js';
+    showVerdict('warn', 'Fetching ' + url + '…');
+    byId('report').textContent = 'Requesting…';
+    try {
+      var r = await fetch(url, { cache: 'no-store' });
+      var t = await r.text();
+      inspect(t, url + '  ·  HTTP ' + r.status + '  ·  ' + (r.headers.get('content-type') || 'unknown'));
+    } catch (e) {
+      showVerdict('bad', 'Could not fetch that path from this origin.');
+      byId('report').textContent = String((e && e.message) || e) + '\n\nOpen this console from your own domain so the fetch is same-origin, or drop the file in manually.';
+    }
+  });
+
+  byId('btnUseBundled').addEventListener('click', function () {
+    ACTIVE = BUNDLED;
+    paintSource(BUNDLED, 'build ready');
+    inspect(RAW, 'bundled v2.3.1');
+    buildPreview();
+    toast('Bundled build loaded into the studio.', 'ok');
+  });
+
+  byId('btnRepairPaste').addEventListener('click', function () {
+    var v = byId('pasteBox').value;
+    if (!v.trim()) { toast('Paste some source first.', 'bad'); return; }
+    inspect(v, 'pasted source');
+  });
+
+  byId('btnDownloadRepaired').addEventListener('click', function () {
+    if (!ACTIVE.ok) return;
+    download(ACTIVE.code, 'widget.js');
+  });
+  byId('btnPreviewRepaired').addEventListener('click', function () {
+    buildPreview();
+    byId('studio').scrollIntoView({ behavior: 'smooth' });
+    toast('Repaired build is now running in the studio.', 'ok');
+  });
+
+  var drop = byId('drop'), fileInput = byId('fileInput');
+  byId('btnPick').addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () { if (fileInput.files[0]) readFile(fileInput.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('hot'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hot'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) readFile(f);
+  });
+  function readFile(f) {
+    var fr = new FileReader();
+    fr.onload = function () { inspect(String(fr.result), f.name + '  ·  ' + f.size.toLocaleString() + ' bytes'); };
+    fr.onerror = function () { toast('Could not read that file.', 'bad'); };
+    fr.readAsText(f);
+  }
+
+  /* ---------------- controls ---------------- */
+  var rebuildTimer = null;
+  function schedule() { clearTimeout(rebuildTimer); rebuildTimer = setTimeout(buildPreview, 140); }
+
+  function bindRange(id, key, after) {
+    byId(id).addEventListener('input', function () {
+      C[key] = Number(this.value); syncUI(); if (after) after(); else schedule();
     });
   }
+  bindRange('cWidth', 'width', function () { /* resize only */ });
+  bindRange('cHeight', 'height', function () { /* resize only */ });
+  bindRange('cLatency', 'latency');
+  bindRange('cPoll', 'poll');
+  bindRange('cCheckin', 'checkin');
 
-  function focusWidget() {
-    var shell = el('widget-shell');
-    if (!shell) return;
-    shell.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    shell.classList.add('flash');
-    setTimeout(function () { shell.classList.remove('flash'); }, 1400);
-  }
+  byId('cDevice').addEventListener('change', function () { C.width = Number(this.value); syncUI(); });
+  byId('cSession').addEventListener('change', function () { C.session = this.value; syncUI(); schedule(); });
+  byId('cCampaign').addEventListener('change', function () { C.campaign = Number(this.value); syncUI(); schedule(); });
 
-  var cdTimer = null;
-  function startCountdown(endsAt, serverNow) {
-    var offset = (Number(serverNow) || Math.floor(Date.now() / 1000)) - Math.floor(Date.now() / 1000);
-    function tick() {
-      var left = Number(endsAt) - (Math.floor(Date.now() / 1000) + offset);
-      if (left <= 0) {
-        hide('cd'); show('cd-ended');
-        el('status-label').textContent = 'Entries closed';
-        el('live-dot').classList.add('off');
-        if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-        return;
-      }
-      var d = Math.floor(left / 86400),
-          h = Math.floor((left % 86400) / 3600),
-          m = Math.floor((left % 3600) / 60),
-          s = left % 60;
-      el('cd-d').textContent = String(d).padStart(2, '0');
-      el('cd-h').textContent = String(h).padStart(2, '0');
-      el('cd-m').textContent = String(m).padStart(2, '0');
-      el('cd-s').textContent = String(s).padStart(2, '0');
+  [['cGoogle', 'google'], ['cOneTap', 'oneTap'], ['cWall', 'wall'], ['cEmail', 'email']].forEach(function (p) {
+    var node = byId(p[0]);
+    function flip() { C[p[1]] = !C[p[1]]; syncUI(); schedule(); }
+    node.addEventListener('click', flip);
+    node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-step]'), function (b) {
+    b.addEventListener('click', function () {
+      var parts = b.getAttribute('data-step').split(',');
+      var key = parts[0], delta = Number(parts[1]);
+      C[key] = Math.max(0, Math.min(key === 'points' ? 100000 : 4, C[key] + delta));
+      syncUI(); schedule();
+    });
+  });
+
+  byId('btnReset').addEventListener('click', function () {
+    C = Object.assign({}, DEFAULTS); ACTIVE = BUNDLED;
+    paintSource(BUNDLED, 'build ready'); syncUI(); buildPreview();
+    toast('Console reset to defaults.', 'ok');
+  });
+  byId('btnRandom').addEventListener('click', function () {
+    var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+    C.width = pick([320, 375, 400, 480, 560]);
+    C.height = pick([620, 720, 820, 900]);
+    C.latency = Math.round(Math.random() * 900 / 20) * 20;
+    C.poll = pick([15, 30, 45, 60, 90]);
+    C.checkin = 1 + Math.floor(Math.random() * 25);
+    C.google = Math.random() > 0.25; C.oneTap = Math.random() > 0.6;
+    C.wall = Math.random() > 0.25; C.email = Math.random() > 0.15;
+    C.session = pick(['out', 'in', 'google']);
+    C.campaign = Math.floor(Math.random() * CAMPAIGNS.length);
+    C.points = Math.floor(Math.random() * 4000);
+    C.unread = Math.floor(Math.random() * 5);
+    syncUI(); buildPreview();
+    toast('Randomized — every control updated live.', 'gold');
+  });
+  byId('btnExport').addEventListener('click', function () {
+    download(JSON.stringify({ config: C, campaign: CAMPAIGNS[C.campaign], generated: new Date().toISOString() }, null, 2), 'stackdeals-preview-config.json');
+  });
+  byId('btnRerun').addEventListener('click', function () { buildPreview(); toast('Preview rebuilt.', 'ok'); });
+  byId('btnDiag').addEventListener('click', function () { verifyPaint(); byId('deploy').scrollIntoView({ behavior: 'smooth' }); toast('Diagnostics refreshed.', 'ok'); });
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.sd === 'error') {
+      byId('tagPaint').textContent = 'runtime error';
+      toast('Preview error: ' + e.data.msg, 'bad');
     }
-    tick();
-    if (cdTimer) clearInterval(cdTimer);
-    cdTimer = setInterval(tick, 1000);
+  });
+
+  /* ---------------- nav + reveals ---------------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.scrollY + 120, active = -1;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) active = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle('on', i === active); });
   }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  function renderActions(raw) {
-    var actions = [];
-    try { actions = JSON.parse(raw || '[]'); } catch (e) { actions = []; }
-    if (!Array.isArray(actions)) return;
-    var rows = actions.filter(function (a) { return a && a.title && safeLink(a.link); });
-    if (!rows.length) return;
-    el('actions-slot').innerHTML =
-      '<div class="card actions-card"><h2><span class="ic">🎯</span>Bonus actions</h2>' +
-      rows.map(function (a) {
-        return '<div class="action-row"><span>' + esc(a.title) + '</span>' +
-          '<a class="btn" href="' + esc(safeLink(a.link)) + '" target="_blank" rel="noopener noreferrer">Open →</a></div>';
-      }).join('') +
-      '<p style="font-size:12.5px;color:#166534;margin-top:12px">These are optional extras. Your entries are tracked in the entry panel.</p></div>';
-  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (n, i) {
+    n.style.transitionDelay = (Math.min(i, 6) * 45) + 'ms';
+    io.observe(n);
+  });
 
-  function renderWall(showWall) {
-    if (!showWall) return;
-    el('wall-slot').innerHTML =
-      '<div class="card wall-card"><h2><span class="ic">⚡</span>Bonus tasks</h2>' +
-      '<p>Short tasks, usually 60–90 seconds. They are matched to your device and credit automatically — ' +
-      'your entry count updates in the panel without a refresh. Exact values and your remaining daily allowance are shown there.</p>' +
-      '<button class="btn btn-amber" id="wall-jump">Go to my tasks →</button></div>';
-    var b = el('wall-jump');
-    if (b) b.addEventListener('click', focusWidget);
-  }
-
-  function renderNotice(kind, html) {
-    el('notice-slot').innerHTML =
-      '<div class="notice notice-' + kind + '"><span class="ic">' + (kind === 'closed' ? '⛔' : '⚠️') + '</span><div>' + html + '</div></div>';
-  }
-
-  async function load() {
-    hide('error'); show('loading'); hide('content'); hide('hero'); hide('perf');
-
-    var results = await Promise.all([
-      getJSON('/campaigns'),
-      getJSON('/campaign' + (requestedId ? '?id=' + encodeURIComponent(requestedId) : ''))
-    ]);
-    var listRes = results[0], detailRes = results[1];
-
-    if (!detailRes || !detailRes.ok || !detailRes.campaign) {
-      if (detailRes && detailRes._network) return fail('Connection problem', 'We could not reach the server. Check your connection and try again.');
-      return fail('Giveaway not found', 'This campaign may have ended, or the link is invalid.');
-    }
-
-    var c = detailRes.campaign;
-    var active = (listRes && listRes.ok && Array.isArray(listRes.campaigns)) ? listRes.campaigns : [];
-    var primary = active.length ? active[0] : null;
-    var serverNow = Number(c.now) || Number(listRes && listRes.now) || Math.floor(Date.now() / 1000);
-
-    var inActiveList = active.some(function (x) { return x.id === c.id; });
-    var notExpired = Number(c.ends_at) > serverNow;
-    var isLive = inActiveList && notExpired;
-    var isPrimary = !!(primary && primary.id === c.id);
-
-    document.title = c.title + ' | StackDeals Giveaway';
-    var og = document.querySelector('meta[property="og:title"]');
-    if (og) og.setAttribute('content', c.title + ' | StackDeals');
-    var od = document.querySelector('meta[property="og:description"]');
-    if (od) od.setAttribute('content', 'Win ' + (c.prize || 'a prize') + '. Free to enter. No purchase necessary.');
-
-    el('c-title').textContent = c.title;
-    el('c-prize').textContent = c.prize || 'Mystery prize';
-    el('c-prize-chip').textContent = c.prize || 'Mystery prize';
-    el('c-winners').textContent = String(c.winners || 1);
-    el('c-winners-chip').textContent = String(c.winners || 1);
-
-    if (c.custom_instructions && String(c.custom_instructions).trim() !== '') {
-      var safe = sanitize(c.custom_instructions);
-      if (safe.trim()) el('c-instructions').innerHTML = '<div class="rich">' + safe + '</div>';
-    }
-
-    renderActions(c.custom_actions);
-    renderWall(isLive && Number(c.show_offerwall) !== 0);
-
-    if (!isLive) {
-      el('status-label').textContent = 'Entries closed';
-      el('live-dot').classList.add('off');
-      var alt = primary && primary.id !== c.id
-        ? '<a href="/giveaway.html?id=' + encodeURIComponent(primary.id) + '">Enter ' + esc(primary.title) + ' instead →</a>'
-        : '<a href="/">See what is live now →</a>';
-      renderNotice('closed', '<b>Entries are closed for this giveaway.</b>' +
-        (notExpired ? 'It is not open for entries yet. ' : 'The draw has taken place or the timer ran out. ') + alt);
-      el('side-label').textContent = 'Entries closed';
-      el('closed-slot').innerHTML =
-        '<div class="card" style="text-align:center"><h2 style="justify-content:center">🔒 Closed</h2>' +
-        '<p style="font-size:14px;color:var(--muted);margin-bottom:14px">This giveaway is no longer accepting entries.</p>' +
-        (primary && primary.id !== c.id
-          ? '<a class="btn" href="/giveaway.html?id=' + encodeURIComponent(primary.id) + '">Enter the live giveaway</a>'
-          : '<a class="btn" href="/">Back to home</a>') + '</div>';
-    } else if (!isPrimary) {
-      renderNotice('warn', '<b>Heads up — one giveaway runs at a time.</b>' +
-        'You are viewing <strong>' + esc(c.title) + '</strong>, but entries earned right now are counted toward ' +
-        '<strong>' + esc(primary.title) + '</strong>. ' +
-        '<a href="/giveaway.html?id=' + encodeURIComponent(primary.id) + '">Open that giveaway →</a>');
-      el('side-label').textContent = 'Entries count toward ' + primary.title;
-    }
-
-    hide('loading');
-    el('content').classList.remove('hidden');
-    show('hero'); show('perf');
-
-    startCountdown(c.ends_at, serverNow);
-
-    if (isLive) mountWidget();
-  }
-
-  el('retry').addEventListener('click', load);
-  load();
+  /* ---------------- boot ---------------- */
+  syncUI();
+  buildPreview();
+  inspect(RAW, 'bundled v2.3.1');
 })();
 </script>
 </body>
