@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 14px);-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);line-height:1.6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:0}
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(56% 40% at 6% -6%,rgba(124,58,237,.10),transparent 62%),
              radial-gradient(50% 38% at 98% 2%,rgba(14,165,233,.10),transparent 60%),
@@ -46,7 +46,6 @@ a:hover{text-decoration:underline}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--violet),var(--sky))}
 .hide{display:none !important}
 
-/* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1120px;margin:0 auto;padding:0 18px;height:100%;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:900;letter-spacing:-.4px;color:var(--ink);flex:0 0 auto}
@@ -56,7 +55,6 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:
 .nav-links a:hover,.nav-links a.on{color:var(--ink);background:#eef2f9;text-decoration:none}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 
-/* radiating status dot */
 .beacon{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
 .beacon i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--emerald);flex:0 0 auto;box-shadow:0 0 8px rgba(16,185,129,.9)}
 .beacon i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(16,185,129,.55);animation:radar 2s cubic-bezier(.2,.6,.3,1) infinite}
@@ -80,9 +78,11 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:
 .drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:75;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -22px rgba(12,17,36,.4);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.24s cubic-bezier(.2,.8,.3,1);max-height:calc(100vh - var(--nav));overflow-y:auto}
 .drawer.open{transform:none;opacity:1;pointer-events:auto}
 .drawer-in{padding:14px 18px 18px}
-.drawer a.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);margin-bottom:8px;background:#fbfcfe}
+.drawer a.dl{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);margin-bottom:8px;background:#fbfcfe}
 .drawer a.dl:hover{border-color:var(--indigo);background:#f5f7ff;text-decoration:none}
-.drawer a.dl small{font-size:11.5px;color:var(--muted);font-weight:600}
+.drawer a.dl .g{flex:1;min-width:0}
+.drawer a.dl small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.drawer a.dl .th{width:34px;height:34px;border-radius:9px;background:var(--grad);background-size:cover;background-position:center;flex:0 0 auto}
 .drawer .dhead{font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 0 9px}
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(12,17,36,.42);opacity:0;pointer-events:none;transition:.24s}
 .scrim.open{opacity:1;pointer-events:auto}
@@ -98,7 +98,6 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:
 .btn.ghost:hover{background:#f2f6fc;color:var(--ink)}
 .btn.full{width:100%}
 
-/* ---------- hero ---------- */
 .hero{padding:calc(var(--nav) + 22px) 0 0}
 .band{position:relative;border-radius:22px 22px 0 0;padding:28px 26px 24px;background:var(--grad);color:#fff;overflow:hidden;isolation:isolate;background-size:cover;background-position:center}
 .band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(94% 80% at 88% -18%,rgba(255,255,255,.32),transparent 58%),radial-gradient(70% 68% at 2% 118%,rgba(245,158,11,.34),transparent 60%)}
@@ -120,15 +119,15 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:
 .perf i{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
 .perf i:first-child{left:-10px}.perf i:last-child{right:-10px}
 
-/* ---------- contest switcher ---------- */
 .switch{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .switch::-webkit-scrollbar{height:6px}
-.switch a{scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line2);font-size:12.5px;font-weight:800;color:var(--body);white-space:nowrap;flex:0 0 auto;transition:.16s}
+.switch a{scroll-snap-align:start;display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;border-radius:99px;background:#fff;border:1px solid var(--line2);font-size:12.5px;font-weight:800;color:var(--body);white-space:nowrap;flex:0 0 auto;transition:.16s}
 .switch a:hover{border-color:var(--indigo);color:var(--indigo);text-decoration:none}
 .switch a.here{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px -10px var(--indigo)}
-.switch a i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto;opacity:.8}
+.switch a .th{width:26px;height:26px;border-radius:50%;background:var(--stub);background-size:cover;background-position:center;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.switch a .tx{display:flex;flex-direction:column;line-height:1.25}
+.switch a .tx small{font-size:9.5px;font-weight:700;opacity:.75}
 
-/* ---------- layout ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:30px;padding:16px 0 46px;align-items:start}
 .col-main{min-width:0}
 .side{position:sticky;top:calc(var(--nav) + 14px);min-width:0}
@@ -166,9 +165,9 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:
 .notice .ic{font-size:17px;flex:0 0 auto;line-height:1.3}
 .notice.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
 .notice.closed{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.notice.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
 .notice a{color:inherit;text-decoration:underline;font-weight:800}
 
-/* ---------- entry stub ---------- */
 #entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -22px rgba(49,46,129,.42);transition:box-shadow .3s}
 #entry.flash{box-shadow:0 0 0 4px rgba(79,70,229,.26),0 20px 44px -22px rgba(49,46,129,.42)}
 .sband{position:relative;padding:18px 20px 20px;background:var(--stub);color:#fff;isolation:isolate;background-size:cover;background-position:center}
@@ -181,6 +180,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:80;background:
 .sbody{padding:5px 20px 20px}
 .sband h3{font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1.22;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.28)}
 .sband .ssub{font-size:12.5px;color:rgba(255,255,255,.95);margin:6px 0 0;font-weight:600;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.sband .slife{font-size:10.5px;color:rgba(255,255,255,.8);margin:7px 0 0;font-weight:700;letter-spacing:.2px}
 .sbody p{font-size:13.5px;color:var(--body);line-height:1.55;margin-bottom:11px}
 .sbody h4{font-size:11px;font-weight:900;margin:16px 0 8px;color:var(--ink);text-transform:uppercase;letter-spacing:.9px}
 .muted{color:var(--muted);font-size:12.5px}
@@ -243,6 +243,12 @@ input[type=email]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99
 .notif:last-child{border-bottom:none}
 .notif.unread{background:#eff6ff}
 .notif time{color:#98a2bb;font-size:10.5px;white-space:nowrap;flex:0 0 auto;padding-top:2px}
+.others{display:flex;flex-direction:column;gap:7px}
+.others a{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;color:var(--ink);font-size:12.5px;font-weight:700}
+.others a:hover{border-color:var(--indigo);background:#f5f7ff;text-decoration:none}
+.others a .th{width:30px;height:30px;border-radius:8px;background:var(--stub);background-size:cover;background-position:center;flex:0 0 auto}
+.others a .g{flex:1;min-width:0}
+.others a small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
 .sfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line);flex-wrap:wrap}
 .link-btn{background:none;border:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
 .link-btn:hover{color:var(--blue)}
@@ -264,8 +270,7 @@ input[type=email]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99
 .confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:fall 1500ms cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes fall{0%{opacity:1;transform:translate3d(0,-20px,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}
 
-/* ---------- mobile action bar ---------- */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:78;height:var(--bar);display:none;align-items:center;gap:12px;padding:0 14px calc(env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--line);box-shadow:0 -10px 26px -18px rgba(12,17,36,.4);transform:translateY(0);transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:78;height:var(--bar);display:none;align-items:center;gap:12px;padding:0 14px calc(env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--line);box-shadow:0 -10px 26px -18px rgba(12,17,36,.4);transition:transform .26s cubic-bezier(.2,.8,.3,1)}
 .mbar.away{transform:translateY(130%)}
 .mbar-i{min-width:0;flex:1}
 .mbar-i b{display:block;font-size:12.5px;font-weight:900;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -288,13 +293,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
 .reveal{opacity:0;transform:translateY(18px)}
 .reveal.seen{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.8,.3,1),transform .5s cubic-bezier(.2,.8,.3,1)}
 
-/* ---------- responsive ---------- */
 @media(max-width:960px){
   .layout{grid-template-columns:1fr;gap:20px;padding:12px 0 34px}
   .side{position:static;order:-1}
   .col-main{order:1}
   .hero-grid{grid-template-columns:1fr;gap:16px}
-  .cd{justify-content:flex-start}
   .nav-links{display:none}
   .burger{display:grid}
   .mbar{display:flex}
@@ -359,15 +362,15 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer">
   <div class="drawer-in">
-    <a class="dl" href="#entry" data-jump>Enter this giveaway <small>Free · 18+</small></a>
-    <a class="dl" href="#prize">Grand prize <small id="drawerPrize">—</small></a>
-    <a class="dl" href="#how">How to win <small>4 steps</small></a>
-    <a class="dl" href="#fair">Fair play <small>Rules &amp; odds</small></a>
+    <a class="dl" href="#entry" data-jump><span class="g">Enter this giveaway<small>Free · 18+</small></span></a>
+    <a class="dl" href="#prize"><span class="g">Grand prize<small id="drawerPrize">—</small></span></a>
+    <a class="dl" href="#how"><span class="g">How to win<small>4 steps</small></span></a>
+    <a class="dl" href="#fair"><span class="g">Fair play<small>Rules &amp; odds</small></span></a>
     <div id="drawerContests"></div>
     <div class="dhead">Legal</div>
-    <a class="dl" href="/contest-rules.html">Official Rules <small>Terms</small></a>
-    <a class="dl" href="/privacy.html">Privacy Policy <small>Data</small></a>
-    <a class="dl" href="/">Back to StackDeals <small>Home</small></a>
+    <a class="dl" href="/contest-rules.html"><span class="g">Official Rules<small>Terms</small></span></a>
+    <a class="dl" href="/privacy.html"><span class="g">Privacy Policy<small>Data</small></span></a>
+    <a class="dl" href="/"><span class="g">Back to StackDeals<small>Home</small></span></a>
   </div>
 </div>
 
@@ -378,7 +381,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     <div class="band" id="heroBand">
       <div class="hero-grid">
         <div>
-          <div class="kick" id="heroKick"><span id="heroState">Live giveaway</span></div>
+          <div class="kick"><span id="heroState">Live giveaway</span></div>
           <h1 id="hTitle">Giveaway</h1>
           <p class="lede">Official entry page. No purchase necessary. Open to residents of the US, UK and Canada, 18+.</p>
           <div class="chips">
@@ -425,10 +428,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
         <h2><span class="ic">📜</span>How to enter &amp; win</h2>
         <div id="instructions">
           <ol class="steps">
-            <li><strong>Enter free.</strong> Use the entry stub — Google in one tap, or email and confirm. That locks in your base entry.</li>
-            <li><strong>Check in daily.</strong> One tap a day adds a bonus. The stub always shows the current amount.</li>
-            <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value in the stub is live.</li>
-            <li><strong>Draw.</strong> Winners are drawn when the timer hits zero and emailed claim instructions. Reply within 7 days.</li>
+            <li><strong>Enter free.</strong> Use the entry stub — Google in one tap, or email and confirm. That locks in your base entry for this contest.</li>
+            <li><strong>Check in daily.</strong> One tap a day adds a bonus. Each contest has its own daily check-in.</li>
+            <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value in the stub is live and belongs to this contest.</li>
+            <li><strong>Draw.</strong> Winners are drawn when the timer hits zero and emailed claim instructions.</li>
           </ol>
         </div>
       </div>
@@ -439,6 +442,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
         <h2><span class="ic">⚖️</span>Fair play</h2>
         <div class="rich"><ul>
           <li>One account per person. Duplicate or automated entries are removed.</li>
+          <li>Every contest keeps its own entry balance — points earned here never leak into another draw.</li>
           <li>Entry counts are capped at the draw so no single player can dominate the odds.</li>
           <li>Bonus tasks are optional and free. Nothing here requires a purchase.</li>
           <li>Full terms in the <a href="/contest-rules.html">Official Rules</a> and <a href="/privacy.html">Privacy Policy</a>.</li>
@@ -511,6 +515,18 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
   function safeImg(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
   function cid() { return S.campaign ? S.campaign.id : (requestedId || ''); }
   function linkFor(id) { return SELF + '?id=' + encodeURIComponent(id); }
+  function daysLeft(ts) {
+    var left = num(ts) - (Math.floor(Date.now() / 1000) + S.offset);
+    if (left <= 0) return 'closed';
+    var d = Math.floor(left / 86400);
+    if (d >= 1) return d + 'd left';
+    var h = Math.floor(left / 3600);
+    return h >= 1 ? h + 'h left' : Math.max(1, Math.floor(left / 60)) + 'm left';
+  }
+  function thumbStyle(u) {
+    var s = safeImg(u);
+    return s ? 'style="background-image:url(\'' + s.replace(/'/g, '%27') + '\')"' : '';
+  }
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -578,12 +594,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
   }
 
   var S = {
-    campaign: null, activeList: [], primary: null, workerCampaignId: null,
-    cover: '', live: false, isPrimary: true, offset: 0,
+    campaign: null, activeList: [], primary: null, cover: '', live: false, offset: 0,
     session: store.get('sd_session'), view: 'loading',
     me: null, today: null, rates: null, flags: { offerwall: true, google_auth: false },
-    referrals: { total: 0, qualified: 0 }, unread: 0, scopedPoints: null,
-    turnstileId: null, authConfig: null, pendingCred: null, gBusy: false, gFailed: false,
+    referrals: { total: 0, qualified: 0 }, unread: 0, campaignPoints: null, offersHere: 0,
+    turnstileId: null, authConfig: null, pendingCred: null, gBusy: false,
     pending: null, verifyError: null, notifsOpen: false, notifs: null,
     lastFetch: 0, fastUntil: 0, refreshing: false, celebrate: false,
     clockTimer: null, pollTimer: null, loopsOn: false, entryVisible: false
@@ -591,7 +606,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
   var DEF_RATES = { checkin: 5, signup: 1, referral_verify: 10, referral_offer: 90, streak_bonus: 50, streak_days: 3 };
   function R() { return S.rates || DEF_RATES; }
   function refCode() { return params.get('ref') || store.get('sd_ref') || ''; }
-  function balance() { return S.scopedPoints != null ? S.scopedPoints : num(S.me && S.me.points); }
+  function balance() { return S.campaignPoints != null ? num(S.campaignPoints) : num(S.me && S.me.points); }
+  function lifetime() { return num(S.me && S.me.points); }
 
   /* ---------- drawer ---------- */
   var drawer = byId('drawer'), scrim = byId('scrim'), burger = byId('burger');
@@ -612,7 +628,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
 
-  /* ---------- cover image ---------- */
+  /* ---------- cover ---------- */
   function applyCover() {
     var url = S.cover;
     var targets = [byId('heroBand')].concat(Array.prototype.slice.call(document.querySelectorAll('.sband')));
@@ -622,11 +638,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
         n.style.backgroundImage = 'var(--cover-scrim), url("' + url.replace(/"/g, '%22') + '")';
         n.style.backgroundSize = 'cover, cover';
         n.style.backgroundPosition = 'center, center';
-      } else {
-        n.style.backgroundImage = '';
-        n.style.backgroundSize = '';
-        n.style.backgroundPosition = '';
-      }
+      } else { n.style.backgroundImage = ''; n.style.backgroundSize = ''; n.style.backgroundPosition = ''; }
     });
   }
 
@@ -723,7 +735,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     var skip = q('#gSkip');
     if (skip) skip.addEventListener('click', function () {
       hideGoogle();
-      var em = q('#email'); if (em) { em.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { em.focus(); }, 320); }
+      var em = q('#email');
+      if (em) { em.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { em.focus(); }, 320); }
     });
     tickClock();
   }
@@ -755,11 +768,23 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
 
   function offersText(left, cap, on) {
     if (!on) return 'Paused for maintenance — your entries are safe';
-    return left > 0 ? left + ' of ' + cap + ' left today · 60–90 sec each' : 'Daily limit reached — back tomorrow!';
+    var here = S.offersHere > 0 ? ' · ' + S.offersHere + ' done here' : '';
+    return left > 0 ? left + ' of ' + cap + ' left today' + here : 'Daily limit reached — back tomorrow!';
   }
   function wallButton(left, on) {
     if (!on) return '<span class="tag off">Paused</span>';
     return '<button class="btn" data-act="wall" id="wallBtn">' + (left > 0 ? 'Earn entries' : 'View') + '</button>';
+  }
+  function othersHtml() {
+    var c = S.campaign || {};
+    var rest = S.activeList.filter(function (x) { return x.id !== c.id; });
+    if (!rest.length) return '';
+    return '<h4>Also running — separate balances</h4><div class="others">' +
+      rest.map(function (x) {
+        return '<a href="' + esc(linkFor(x.id)) + '"><span class="th" ' + thumbStyle(x.image_url) + '></span>' +
+          '<span class="g">' + esc(x.title) + '<small>' + esc(daysLeft(x.ends_at)) + ' · ' + esc(x.prize_description || 'Prize') + '</small></span>' +
+          '<span aria-hidden="true">›</span></a>';
+      }).join('') + '</div>';
   }
 
   function viewDashboard() {
@@ -770,8 +795,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     var first = (me.name || '').trim().split(/\s+/)[0] || '';
     var av = safeImg(me.avatar);
     var avHtml = av ? '<img class="avatar" src="' + esc(av) + '" alt="" referrerpolicy="no-referrer">' : '<div class="avatar">🎟️</div>';
-    var mismatch = S.scopedPoints == null && S.workerCampaignId && c.id && S.workerCampaignId !== c.id;
-    var bal = balance();
+    var bal = balance(), life = lifetime();
+    var lifeLine = (S.campaignPoints != null && life > bal)
+      ? '<p class="slife">' + fmt(life) + ' lifetime entries across all contests</p>' : '';
 
     entry.innerHTML =
       band(
@@ -780,27 +806,27 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
           '<p class="ssub" style="margin-top:3px">' + esc(c.title || 'Active giveaway') + '</p></div></div>' +
           '<button class="bell" data-act="bell" id="bell" aria-label="Notifications">🔔' + (S.unread > 0 ? '<b id="bellBadge">' + num(S.unread) + '</b>' : '') + '</button>' +
         '</div>' +
-        '<div class="hnum"><b id="points">' + fmt(bal) + '</b><small>' + (S.scopedPoints != null ? 'Entries here' : 'Entries') + '</small></div>' + stubChip()
+        '<div class="hnum"><b id="points">' + fmt(bal) + '</b><small>Entries here</small></div>' +
+        lifeLine + stubChip()
       ) +
       '<div class="sbody">' +
-        (mismatch ? '<div class="msg warn" style="font-size:12.2px">Task entries are currently credited to <strong>' + esc(titleOf(S.workerCampaignId)) + '</strong>, the contest open for tasks right now.</div>' : '') +
         '<button class="pill-btn' + (S.unread > 0 ? '' : ' hide') + '" data-act="bell" id="pill"><span id="pillText">' + (S.unread > 0 ? '🔔 ' + num(S.unread) + ' new update' + (num(S.unread) === 1 ? '' : 's') : '') + '</span><span aria-hidden="true">›</span></button>' +
         '<div id="notifs" class="notifs hide"></div>' +
         '<div class="mini">' +
-          '<div class="mini-c"><b id="friends">' + fmt(refs.total) + '</b><small>Friends joined</small></div>' +
+          '<div class="mini-c"><b id="friends">' + fmt(refs.total) + '</b><small>Friends here</small></div>' +
           '<div class="mini-c"><b id="tasksLeft">' + left + '</b><small>Tasks left today</small></div>' +
         '</div>' +
         '<h4>Your referral link</h4>' +
-        '<p class="muted" style="margin-bottom:8px">+' + num(r.referral_verify) + ' entries when a friend joins · +' + num(r.referral_offer) + ' more when they finish their first task.</p>' +
+        '<p class="muted" style="margin-bottom:8px">+' + num(r.referral_verify) + ' entries when a friend joins this contest · +' + num(r.referral_offer) + ' more when they finish their first task.</p>' +
         '<div class="ref"><input type="text" id="refLink" value="' + esc(url) + '" readonly aria-label="Your referral link">' +
           '<button class="btn" data-act="copy">Copy</button><button class="btn ghost" data-act="share">Share</button></div>' +
-        '<h4>Ways to earn</h4><div class="tasks">' +
-          '<div class="task"><div class="task-i"><b>Daily check-in</b><small>Come back every day to claim</small></div>' +
+        '<h4>Ways to earn here</h4><div class="tasks">' +
+          '<div class="task"><div class="task-i"><b>Daily check-in</b><small>One per contest, every day</small></div>' +
             '<span id="checkinSlot" data-state="' + (today.checked_in ? 'done' : 'open') + '">' + (today.checked_in ? '<span class="tag done">Claimed ✓</span>' : '<button class="btn ok" data-act="checkin">+' + num(r.checkin) + '</button>') + '</span></div>' +
           '<div class="task"><div class="task-i"><b>Bonus tasks</b><small id="offersDesc">' + offersText(left, cap, on) + '</small></div><span id="wallSlot2">' + wallButton(left, on) + '</span></div>' +
           '<div class="task"><div class="task-i"><b>Streak bonus</b><small>Complete a task ' + num(r.streak_days) + ' days running for +' + num(r.streak_bonus) + ' entries</small></div><span class="tag off">Auto</span></div>' +
         '</div>' +
-        (S.activeList.length > 1 ? '<h4>Also running</h4><div class="switch" style="padding:0 0 4px">' + S.activeList.filter(function (x) { return x.id !== c.id; }).map(function (x) { return '<a href="' + esc(linkFor(x.id)) + '"><i></i>' + esc(x.title) + '</a>'; }).join('') + '</div>' : '') +
+        othersHtml() +
         '<div class="sfoot"><span class="muted">🔒 Verified · credits land automatically</span><button class="link-btn" data-act="signout">Sign out</button></div>' +
         legalBlock() +
       '</div>';
@@ -810,10 +836,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     if (S.celebrate) { S.celebrate = false; confetti(); }
   }
 
-  function titleOf(id) {
-    var hit = S.activeList.filter(function (x) { return x.id === id; })[0];
-    return hit ? hit.title : 'the open contest';
-  }
   function setMsg(text, kind) { var b = q('#msg'); if (!b) return; b.className = 'msg ' + (kind || 'ok'); b.textContent = text; }
   function clearMsg() { var b = q('#msg'); if (b) { b.className = 'msg hide'; b.textContent = ''; } }
 
@@ -978,7 +1000,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     if (d) d.classList.add('hide');
     if (h) h.classList.add('hide');
   }
-  function googleHelp(on) { var h = q('#gHelp'); if (h) h.classList.toggle('hide', !on); }
   async function setupGoogle() {
     var host = q('#gBtn'); if (!host) return;
     try {
@@ -994,17 +1015,13 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
       if (!ok) { hideGoogle(); return; }
       host.setAttribute('data-use_fedcm_for_button', 'true');
       window.google.accounts.id.initialize({
-        client_id: S.authConfig.client_id,
-        nonce: S.authConfig.nonce,
-        callback: onGoogleCred,
-        auto_select: false,
-        cancel_on_tap_outside: true,
-        use_fedcm_for_prompt: true,
-        itp_support: true
+        client_id: S.authConfig.client_id, nonce: S.authConfig.nonce,
+        callback: onGoogleCred, auto_select: false, cancel_on_tap_outside: true,
+        use_fedcm_for_prompt: true, itp_support: true
       });
       var w = Math.max(200, Math.min(400, host.clientWidth || (entry.clientWidth - 40) || 320));
       window.google.accounts.id.renderButton(host, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: w });
-      googleHelp(true);
+      var h = q('#gHelp'); if (h) h.classList.remove('hide');
     } catch (e) { hideGoogle(); }
   }
   function gBusy(on) { S.gBusy = !!on; var b = q('#gBusy'); if (b) b.classList.toggle('hide', !on); }
@@ -1035,8 +1052,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
       return;
     }
     setMsg((res && res.error) || 'Google sign-in could not be verified. Private browsing often blocks it — use the email option below instead.', 'err');
-    S.pendingCred = null; S.authConfig = null; S.gFailed = true;
-    setupGoogle();
+    S.pendingCred = null; S.authConfig = null; setupGoogle();
   }
 
   /* ---------- email ---------- */
@@ -1055,6 +1071,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, rules: true, consent: !!(c && c.checked), ref: refCode(), campaign_id: cid(), 'cf-turnstile-response': token })
     });
+    if (res && res.ok && res.session) {
+      store.set('sd_session', res.session); S.session = res.session;
+      S.verifyError = null; S.celebrate = true;
+      await loadDashboard();
+      return;
+    }
     if (res && res.ok) {
       S.pending = { kind: res.needs_auth ? 'login' : 'verify', email: email, message: res.message || 'Check your inbox for the link.' };
       S.view = 'pending'; renderEntry(); return;
@@ -1073,17 +1095,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     S.unread = num(res.unread_notifications);
     S.rates = res.rates || DEF_RATES;
     S.flags = res.flags || { offerwall: true, google_auth: false };
-    S.workerCampaignId = res.campaign ? res.campaign.id : null;
-    S.scopedPoints = (res.campaign_points != null) ? num(res.campaign_points)
-      : (res.campaign && res.campaign.id === cid() && res.campaign.points != null ? num(res.campaign.points) : null);
+    S.campaignPoints = res.campaign_points != null ? num(res.campaign_points) : null;
+    S.offersHere = num(res.today && res.today.offers_in_campaign);
     if (res.today && res.today.campaign_checked_in != null) S.today.checked_in = !!res.today.campaign_checked_in;
+    if (Array.isArray(res.campaigns) && res.campaigns.length) S.activeList = res.campaigns;
     S.lastFetch = Date.now();
   }
   async function loadDashboard() {
     S.view = 'loading'; renderEntry();
     var res = await api('/me?session=' + encodeURIComponent(S.session) + '&campaign_id=' + encodeURIComponent(cid()));
     if (!res || !res.ok || !res.me) { signOut(false); return; }
-    applyMe(res); S.view = 'dashboard'; renderEntry();
+    applyMe(res); S.view = 'dashboard'; renderEntry(); renderSwitch();
     setBeacon(S.live, S.live ? 'Live giveaway' : 'Closed');
   }
   async function refresh() {
@@ -1097,8 +1119,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
   }
   function signOut(notify) {
     store.del('sd_session');
-    S.session = null; S.me = null; S.today = null; S.notifs = null; S.scopedPoints = null;
-    S.notifsOpen = false; S.unread = 0; S.authConfig = null; S.workerCampaignId = null;
+    S.session = null; S.me = null; S.today = null; S.notifs = null; S.campaignPoints = null; S.offersHere = 0;
+    S.notifsOpen = false; S.unread = 0; S.authConfig = null;
     try { if (window.google && window.google.accounts && window.google.accounts.id) window.google.accounts.id.disableAutoSelect(); } catch (e) {}
     S.view = S.live ? 'signup' : 'closed';
     renderEntry();
@@ -1113,13 +1135,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     var res = await api('/checkin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: S.session, campaign_id: cid() }) });
     if (res && res.ok) {
       var prev = balance();
-      if (S.scopedPoints != null) S.scopedPoints = prev + num(res.awarded);
-      else S.me.points = num(S.me.points) + num(res.awarded);
+      var next = res.campaign_points != null ? num(res.campaign_points) : prev + num(res.awarded);
+      S.campaignPoints = next;
+      if (S.me) S.me.points = lifetime() + num(res.awarded);
       S.today.checked_in = true;
       var slot = q('#checkinSlot');
       if (slot) { slot.setAttribute('data-state', 'done'); slot.innerHTML = '<span class="tag done">Claimed ✓</span>'; }
-      animateNum(q('#points'), prev, balance());
-      toast('+' + num(res.awarded) + ' entries — see you tomorrow!', 'ok');
+      animateNum(q('#points'), prev, next);
+      toast('+' + num(res.awarded) + ' entries here — see you tomorrow!', 'ok');
     } else {
       btn.disabled = false; btn.textContent = '+' + num(R().checkin);
       toast((res && res.error) || 'Check-in failed. Please try again.', 'err');
@@ -1220,24 +1243,27 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     if (!on) return;
     byId('wallSlot').innerHTML =
       '<div class="card wall-card reveal"><h2><span class="ic">⚡</span>Bonus tasks</h2>' +
-      '<p>Short tasks, usually 60–90 seconds, matched to your device. They credit automatically and your entry count updates in the stub without a refresh. Exact values and your remaining daily allowance are shown there.</p>' +
+      '<p>Short tasks, usually 60–90 seconds, matched to your device. They credit automatically to <b>this contest</b> and your entry count updates in the stub without a refresh. Exact values and your remaining daily allowance are shown there.</p>' +
       '<button class="btn warm" id="wallJump">Go to my tasks →</button></div>';
     var b = byId('wallJump'); if (b) b.addEventListener('click', focusEntry);
   }
   function notice(kind, html) {
-    byId('noticeSlot').innerHTML = '<div class="notice ' + kind + '"><span class="ic">' + (kind === 'closed' ? '⛔' : '⚠️') + '</span><div>' + html + '</div></div>';
+    byId('noticeSlot').innerHTML = '<div class="notice ' + kind + '"><span class="ic">' + (kind === 'closed' ? '⛔' : kind === 'info' ? 'ℹ️' : '⚠️') + '</span><div>' + html + '</div></div>';
   }
   function renderSwitch() {
     if (S.activeList.length < 2) { hide('switch'); byId('drawerContests').innerHTML = ''; return; }
-    var html = S.activeList.map(function (c) {
+    byId('switch').innerHTML = S.activeList.map(function (c) {
       var here = S.campaign && c.id === S.campaign.id;
-      return '<a class="' + (here ? 'here' : '') + '" href="' + esc(linkFor(c.id)) + '"><i></i>' + esc(c.title) + '</a>';
+      return '<a class="' + (here ? 'here' : '') + '" href="' + esc(linkFor(c.id)) + '">' +
+        '<span class="th" ' + thumbStyle(c.image_url) + '></span>' +
+        '<span class="tx">' + esc(c.title) + '<small>' + esc(here ? 'Viewing now' : daysLeft(c.ends_at)) + '</small></span></a>';
     }).join('');
-    byId('switch').innerHTML = html; show('switch');
-    byId('drawerContests').innerHTML = '<div class="dhead">Running now</div>' +
+    show('switch');
+    byId('drawerContests').innerHTML = '<div class="dhead">Running now · separate balances</div>' +
       S.activeList.map(function (c) {
         var here = S.campaign && c.id === S.campaign.id;
-        return '<a class="dl" href="' + esc(linkFor(c.id)) + '">' + esc(c.title) + '<small>' + (here ? 'Viewing' : 'Open') + '</small></a>';
+        return '<a class="dl" href="' + esc(linkFor(c.id)) + '"><span class="th" ' + thumbStyle(c.image_url) + '></span>' +
+          '<span class="g">' + esc(c.title) + '<small>' + (here ? 'Viewing now' : esc(daysLeft(c.ends_at))) + '</small></span></a>';
       }).join('');
   }
   function fail(title, body) {
@@ -1257,7 +1283,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
 
     var vt = params.get('verify'), lt = params.get('login'), token = vt || lt;
     if (token) {
-      var vr = await api((vt ? '/verify?token=' : '/login?token=') + encodeURIComponent(token));
+      var vr = await api((vt ? '/verify?token=' : '/login?token=') + encodeURIComponent(token) + (requestedId ? '&campaign_id=' + encodeURIComponent(requestedId) : ''));
       if (vr && vr.ok && vr.session) {
         store.set('sd_session', vr.session); S.session = vr.session;
         S.verifyError = null; S.celebrate = !!vt;
@@ -1285,7 +1311,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
 
     var c = detail.campaign;
     S.campaign = c;
-    S.cover = safeImg(c.image_url || c.cover_image || c.image || c.banner_url || '');
+    S.cover = safeImg(c.image_url || c.cover_image_url || '');
     S.activeList = (listRes && listRes.ok && Array.isArray(listRes.campaigns)) ? listRes.campaigns : [];
     S.primary = S.activeList.length ? S.activeList[0] : null;
     var serverNow = num(c.now) || num(listRes && listRes.now) || Math.floor(Date.now() / 1000);
@@ -1294,7 +1320,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
     var listed = S.activeList.some(function (x) { return x.id === c.id; });
     var notExpired = num(c.ends_at) > serverNow;
     S.live = (listRes && listRes.ok) ? (listed && notExpired) : notExpired;
-    S.isPrimary = !!(S.primary && S.primary.id === c.id);
 
     document.title = c.title + ' | StackDeals Giveaway';
     var og = q('meta[property="og:title"]'); if (og) og.setAttribute('content', c.title + ' | StackDeals');
@@ -1329,11 +1354,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size
       S.view = 'closed';
     } else {
       setBeacon(true, 'Live giveaway');
-      if (!S.isPrimary) {
-        notice('warn', '<b>One contest is open for tasks at a time.</b>You are viewing <strong>' + esc(c.title) + '</strong>, but task entries right now are credited to <strong>' + esc(S.primary.title) + '</strong>. <a href="' + esc(linkFor(S.primary.id)) + '">Open that giveaway →</a>');
-        byId('sideLabel').textContent = 'Credits to ' + S.primary.title;
-      } else {
-        byId('sideLabel').textContent = 'Your entry stub';
+      byId('sideLabel').textContent = 'Your entry stub';
+      if (S.activeList.length > 1) {
+        notice('info', '<b>' + S.activeList.length + ' giveaways are running.</b> Each keeps its own entry balance, daily check-in and draw. Switch any time using the chips above — nothing you earn here is shared with another contest.');
       }
       S.view = S.session ? 'loading' : 'signup';
     }
