@@ -2,110 +2,234 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4f46e5">
+<meta http-equiv="accept-ch" content="Sec-CH-UA-Mobile, Sec-CH-UA-Platform, Sec-CH-UA-Model">
 <title>Bonus Tasks | StackDeals</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
 <style>
-:root{--bg:#f8fafc;--card:#ffffff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--primary:#2563eb;--primary2:#1d4ed8;--green:#10b981;--amber:#f59e0b;--radius:14px}
+:root{
+  --bg:#f3f6fc; --card:#fff; --line:#e2e8f4; --line2:#ccd6ea;
+  --ink:#0c1124; --body:#48536e; --muted:#78839f;
+  --indigo:#4f46e5; --violet:#7c3aed; --blue:#2563eb; --sky:#0ea5e9;
+  --amber:#f59e0b; --gold:#fbbf24; --emerald:#10b981; --rose:#ef4444;
+  --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 48%,#2563eb 100%);
+  --stub:linear-gradient(135deg,#6d28d9 0%,#4f46e5 54%,#0ea5e9 100%);
+  --warm:linear-gradient(135deg,#d97706,#f59e0b 55%,#fbbf24);
+  --cover-scrim:linear-gradient(135deg,rgba(67,56,202,.88),rgba(109,40,217,.82) 48%,rgba(29,78,216,.9));
+  --nav:58px; --r:16px; --sh:0 12px 30px -16px rgba(12,17,36,.26);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--primary);text-decoration:none}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.hwrap{max-width:960px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:19px;color:var(--text)}
-.back{font-size:14px;font-weight:600}
-main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:24px 18px 40px}
-.hero{text-align:center;margin-bottom:22px}
-.hero h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px}
-.hero p{color:var(--muted);max-width:560px;margin:10px auto 0;font-size:15px;line-height:1.6}
-.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--text)}
-.chip b{color:var(--primary)}
-.alert{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:var(--radius);padding:16px;font-size:14px;line-height:1.6;margin-bottom:18px}
-.alert.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
-.alert.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .15s,border-color .15s}
-.card:hover{border-color:#cbd5e1;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(56% 40% at 6% -6%,rgba(124,58,237,.10),transparent 62%),
+             radial-gradient(50% 38% at 98% 2%,rgba(14,165,233,.10),transparent 60%),
+             radial-gradient(58% 42% at 50% 106%,rgba(245,158,11,.08),transparent 62%)}
+.page{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px;width:100%}
+*{scrollbar-width:thin;scrollbar-color:#c2ccec #eef2f9}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:#eef2f9;border-radius:99px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--indigo),var(--violet));border-radius:99px;border:2px solid #eef2f9}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--violet),var(--sky))}
+.hide{display:none !important}
+
+nav{position:sticky;top:0;z-index:60;height:var(--nav);background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1000px;margin:0 auto;padding:0 18px;height:100%;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:900;letter-spacing:-.4px;color:var(--ink);flex:0 0 auto}
+.logo:hover{text-decoration:none}
+.nav-bal{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;background:linear-gradient(135deg,#eef2ff,#eff6ff);border:1px solid #c7d2fe;font-size:12.5px;font-weight:800;color:#3730a3;white-space:nowrap}
+.nav-bal b{font-variant-numeric:tabular-nums;font-size:14px}
+.nav-bal.bump{animation:bump .6s ease}
+@keyframes bump{0%,100%{transform:none}35%{transform:scale(1.09)}}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted);padding:7px 12px;border-radius:9px;border:1px solid var(--line2);background:#fff;white-space:nowrap;flex:0 0 auto}
+.back:hover{color:var(--indigo);border-color:var(--indigo);text-decoration:none}
+
+.hero{padding:22px 0 0}
+.band{position:relative;border-radius:22px 22px 0 0;padding:26px 26px 22px;background:var(--grad);color:#fff;overflow:hidden;isolation:isolate;background-size:cover;background-position:center}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(94% 80% at 88% -18%,rgba(255,255,255,.32),transparent 58%),radial-gradient(70% 68% at 2% 118%,rgba(245,158,11,.34),transparent 60%)}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:17px 17px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:10px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 9px #5eead4;flex:0 0 auto}
+.band h1{font-size:clamp(22px,4.2vw,33px);font-weight:900;letter-spacing:-1px;line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.22)}
+.band .lede{margin-top:9px;font-size:13.5px;color:rgba(255,255,255,.93);max-width:60ch}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);font-size:11.5px;font-weight:700;backdrop-filter:blur(5px)}
+.chip b{font-variant-numeric:tabular-nums;font-weight:900}
+.perf{position:relative;height:20px;background:var(--card);border-radius:0 0 22px 22px;box-shadow:var(--sh)}
+.perf::before{content:"";position:absolute;left:22px;right:22px;top:9px;border-top:2px dashed #dde4f0}
+.perf i{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.perf i:first-child{left:-10px}.perf i:last-child{right:-10px}
+
+main{flex:1;padding:18px 0 40px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line2);border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:7px 12px;border:none;background:none;border-radius:8px;font:inherit;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;transition:.16s;white-space:nowrap}
+.seg button:hover{color:var(--ink);background:#f2f6fc}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px var(--indigo)}
+.ctrl-lbl{font-size:10.5px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border:none;border-radius:10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:#fff;background:var(--grad);box-shadow:0 8px 20px -11px var(--indigo);transition:transform .12s,filter .18s;white-space:nowrap}
+.btn:hover{filter:brightness(1.07);color:#fff;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#9aa5bd;box-shadow:none;cursor:not-allowed;transform:none;filter:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{background:#f2f6fc}
+.btn.warm{background:var(--warm);color:#3a2500}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:9px}
+.spacer{flex:1}
+
+.alert{border-radius:var(--r);padding:15px 17px;font-size:13.5px;line-height:1.6;margin-bottom:14px;display:flex;gap:11px;align-items:flex-start}
+.alert .ic{font-size:17px;flex:0 0 auto;line-height:1.3}
+.alert.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.alert.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.alert.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.alert a{color:inherit;font-weight:800;text-decoration:underline}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--sh);transition:border-color .18s,box-shadow .18s,transform .18s}
+.card:hover{border-color:#c7d2fe;box-shadow:0 16px 34px -18px rgba(79,70,229,.5);transform:translateY(-2px)}
 .card-top{display:flex;gap:12px;align-items:center}
-.icon{width:46px;height:46px;border-radius:10px;background:#f1f5f9;border:1px solid var(--line);object-fit:cover;flex-shrink:0}
-.icon.ph{display:flex;align-items:center;justify-content:center;font-size:20px}
-.card h3{font-size:15px;font-weight:700;line-height:1.35}
-.card .net{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.card .desc{font-size:13px;color:var(--muted);line-height:1.5;flex:1}
-.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pts{background:#eff6ff;color:var(--primary);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap}
-.eta{font-size:12px;color:var(--muted);font-weight:600}
-.go{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}
-.go:hover{background:var(--primary2)}
-.go:disabled{background:#94a3b8;cursor:not-allowed}
-.sk{background:linear-gradient(100deg,#f1f5f9 40%,#fff 50%,#f1f5f9 60%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:var(--radius);height:170px}
+.icon{width:46px;height:46px;border-radius:12px;background:#f1f5f9;border:1px solid var(--line);object-fit:cover;flex:0 0 auto}
+.icon.ph{display:grid;place-items:center;font-size:20px}
+.net{font-size:10px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+.card h3{font-size:14.5px;font-weight:800;line-height:1.32;margin-top:2px}
+.desc{font-size:12.5px;color:var(--body);line-height:1.5;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:11px;border-top:1px dashed var(--line2)}
+.pts{background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#92400e;border:1px solid #fde68a;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk{background:linear-gradient(100deg,#e9eef6 40%,#f6f9fd 50%,#e9eef6 60%);background-size:200% 100%;animation:sh 1.25s infinite;border-radius:var(--r);height:186px}
 @keyframes sh{to{background-position:-200% 0}}
-.qr{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:22px;text-align:center}
-.qr.show{display:block}
-.qr h2{font-size:17px;margin-bottom:6px}
-.qr p{color:var(--muted);font-size:14px;max-width:480px;margin:0 auto 14px;line-height:1.55}
-.qr img{border:1px solid var(--line);border-radius:10px}
-.ticker{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:13px;color:var(--muted);text-align:center;font-weight:600;min-height:42px}
-.ticker b{color:var(--green)}
-.refresh{display:block;margin:18px auto 0;background:#fff;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer}
-footer{border-top:1px solid var(--line);background:#fff;padding:22px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:18px;box-shadow:var(--sh)}
+.qr{text-align:center;background:linear-gradient(150deg,#eef2ff,#f5f3ff 60%,#eff6ff);border-color:#c7d2fe}
+.qr h2{font-size:16px;font-weight:900;margin-bottom:7px;color:#312e81}
+.qr p{color:#5b5f8a;font-size:13px;max-width:470px;margin:0 auto 14px;line-height:1.55}
+.qr img{border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+.ticker{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:12.5px;color:var(--muted);text-align:center;font-weight:700;min-height:44px;box-shadow:var(--sh)}
+.ticker b{color:var(--emerald)}
+.diag{margin-top:16px;background:#0c1124;border:1px solid #242f4d;border-radius:var(--r);padding:15px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#a9b5d6;white-space:pre-wrap;word-break:break-word;line-height:1.6;max-height:280px;overflow:auto}
+.diag b{color:var(--gold);display:block;margin-bottom:8px;font-family:system-ui,sans-serif;font-size:12px}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:20px 18px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
+footer a{color:var(--muted);font-weight:700}
+footer a:hover{color:var(--blue)}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:700;color:#fff;background:#0c1124;box-shadow:0 16px 34px -16px rgba(12,17,36,.8);opacity:0;transform:translateY(10px);transition:.22s}
+.toast.in{opacity:1;transform:none}
+.toast.ok{background:linear-gradient(135deg,#059669,#10b981)}
+.toast.err{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.toast.gold{background:var(--warm);color:#3a2500}
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+  .wrap{padding:0 14px}.nav-in{padding:0 14px}
+  .band{padding:20px 17px 18px;border-radius:18px 18px 0 0}
+  .band h1{font-size:21px}.band .lede{font-size:12.5px}
+  .perf{border-radius:0 0 18px 18px}
+  .grid{grid-template-columns:1fr;gap:11px}
+  .card{padding:14px}.ctrl{gap:8px}
+  .seg button{padding:7px 10px;font-size:11.5px}
+  .nav-bal{font-size:11.5px;padding:5px 11px}
+  .back{padding:6px 10px;font-size:11.5px}
+  .logo span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header><div class="hwrap">
-  <span class="logo">🎟️ StackDeals</span>
-  <a class="back" href="https://getstackdeals.xyz">← Back to Giveaway</a>
-</div></header>
+<nav><div class="nav-in">
+  <a href="https://getstackdeals.xyz" class="logo">🎟️ <span>StackDeals</span></a>
+  <span class="nav-bal" id="navBal">🎟️ <b id="navPts">…</b> entries</span>
+  <a class="back" id="backLink" href="https://getstackdeals.xyz">← Contest</a>
+</div></nav>
 
-<main>
-  <section class="hero">
-    <h1>Stack Unlimited Bonus Entries</h1>
-    <p>Complete fast 60–90 second tasks matched to your device. Entries credit automatically to your giveaway profile — no codes to paste.</p>
+<div class="page">
+<section class="hero"><div class="wrap">
+  <div class="band" id="band">
+    <div class="kick"><i></i><span id="kickTxt">Bonus tasks</span></div>
+    <h1>Stack unlimited bonus entries</h1>
+    <p class="lede">Fast tasks matched to your device. Entries credit automatically to your giveaway balance — no codes to paste, nothing to claim.</p>
     <div class="chips">
-      <span class="chip">Your entries: <b id="chip-points">…</b></span>
-      <span class="chip">Participants: <b id="chip-users">…</b></span>
-      <span class="chip">Device: <b id="chip-device">…</b></span>
+      <span class="chip">🎟️ This contest: <b id="chipPts">…</b></span>
+      <span class="chip">⚡ Left today: <b id="chipLeft">…</b></span>
+      <span class="chip">📱 <b id="chipDevice">…</b></span>
+      <span class="chip hide" id="chipContest">🏆 <span id="chipContestName"></span></span>
     </div>
-  </section>
+  </div>
+  <div class="perf"><i></i><i></i></div>
+</div></section>
+
+<main><div class="wrap">
+  <div class="ctrl">
+    <span class="ctrl-lbl">Device</span>
+    <div class="seg" id="devSeg">
+      <button data-dev="auto" class="on">Auto</button>
+      <button data-dev="ios">iPhone</button>
+      <button data-dev="android">Android</button>
+      <button data-dev="desktop">Desktop</button>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn ghost sm" id="refreshBtn">↻ Refresh tasks</button>
+  </div>
 
   <div id="alerts"></div>
+  <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 
-  <div class="grid" id="grid">
-    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
-  </div>
-  <button class="refresh" id="refresh-btn">↻ Refresh tasks</button>
-
-  <section class="qr" id="qr-box">
+  <section class="panel qr hide" id="qrBox">
     <h2>📱 Want mobile app-install bonuses too?</h2>
-    <p>Scan this with your iPhone or Android to unlock mobile-only tasks tied to the same giveaway account — stack entries from both devices.</p>
-    <img id="qr-img" width="170" height="170" alt="QR code">
+    <p>Scan this with your iPhone or Android to unlock mobile-only tasks on the same giveaway account. Entries from both devices stack into one balance.</p>
+    <img id="qrImg" width="176" height="176" alt="QR code to open this bonus wall on your phone">
   </section>
 
   <div class="ticker" id="ticker">Checking recent verified entry credits…</div>
-</main>
+  <div class="diag hide" id="diag"></div>
+</div></main>
 
 <footer>
-  Tasks are optional and never required to enter the giveaway. Free entry routes always available.<br>
-  No purchase necessary. Void where prohibited. Completing tasks means you accept each network's terms.
+  Tasks are optional and never required to enter the giveaway. Free entry routes are always available.<br>
+  No purchase necessary. Void where prohibited. Completing a task means you accept that network's terms.<br>
+  <a href="https://getstackdeals.xyz/contest-rules.html">Official Rules</a> ·
+  <a href="https://getstackdeals.xyz/privacy.html">Privacy</a> ·
+  <a href="https://getstackdeals.xyz/contact.html">Support</a>
 </footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
 
-  // ========================================================================
-  // CONFIG — set this to your offerwall WORKER URL (no trailing slash).
-  // Either your workers.dev URL or the custom domain you attach to the worker.
-  // ========================================================================
+  /* ======================================================================
+     CONFIG — the offerwall WORKER origin (not the main API).
+     If /api/offers returns {"ok":false,"error":"Not found."} this is pointing
+     at the wrong worker; the page now says so instead of failing silently.
+     ====================================================================== */
   var API_BASE = 'https://api.getstackdeals.xyz';
+  var MAIN_SITE = 'https://getstackdeals.xyz';
 
+  var DEVICES = ['ios', 'android', 'desktop'];
   var params = new URLSearchParams(location.search);
-  var uid = params.get('uid') || '', t = params.get('t') || '', sig = params.get('sig') || '';
-  var qs = 'uid=' + encodeURIComponent(uid) + '&t=' + encodeURIComponent(t) + '&sig=' + encodeURIComponent(sig);
-  var device = 'desktop', tickerItems = [], tickerIdx = 0;
+  var uid = params.get('uid') || '';
+  var cid = params.get('cid') || '';
+  var t = params.get('t') || '';
+  var sig = params.get('sig') || '';
+  var DEBUG = params.get('debug') === '1';
+
+  var REDUCED = false;
+  try { REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -113,114 +237,358 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 18px;text-a
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function api(path) {
-    return fetch(API_BASE + path + (path.indexOf('?') >= 0 ? '&' : '?') + qs, { mode: 'cors' })
-      .then(function (r) { return r.json(); });
+  function isHttp(u) { return /^https?:\/\//i.test(String(u || '')); }
+  function num(n) { var v = Number(n); return isFinite(v) ? v : 0; }
+  function fmt(n) { return num(n).toLocaleString(); }
+
+  var toastHost = $('toasts');
+  function toast(msg, kind, ms) {
+    var el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.textContent = String(msg);
+    toastHost.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('in'); });
+    setTimeout(function () { el.classList.remove('in'); setTimeout(function () { el.remove(); }, 260); }, Math.max(1800, num(ms) || 3400));
+    while (toastHost.children.length > 3) toastHost.removeChild(toastHost.firstChild);
   }
-  function alertBox(html, kind) {
+
+  /* ---------------- device detection (client side) ----------------
+     The server only sees the UA string. In-app webviews (Facebook), iPadOS
+     desktop-mode and reduced UAs all break substring matching. userAgentData
+     and maxTouchPoints are observable here and not there, so this hint wins. */
+  function autoDevice() {
+    var ua = navigator.userAgent || '';
+    var ual = ua.toLowerCase();
+    var touch = Number(navigator.maxTouchPoints || 0);
+    var ud = navigator.userAgentData;
+    if (ud && ud.mobile === true) {
+      var p = String(ud.platform || '').toLowerCase();
+      if (/ios|ipados/.test(p)) return 'ios';
+      if (/android/.test(p)) return 'android';
+    }
+    if (/iphone|ipad|ipod/.test(ual)) return 'ios';
+    if (/android/.test(ual)) return 'android';
+    if (/macintosh/.test(ual) && touch > 1) return 'ios';   // iPad requesting desktop site
+    if (ud && ud.mobile === true) return 'android';
+    if (touch > 0 && /mobile/.test(ual)) return /iphone|ipad|ipod|macintosh/.test(ual) ? 'ios' : 'android';
+    return 'desktop';
+  }
+  function deviceState() {
+    var ov = store.get('sd_ow_dev');
+    if (ov && DEVICES.indexOf(ov) >= 0) return { device: ov, source: 'manual' };
+    return { device: autoDevice(), source: 'auto' };
+  }
+  function deviceLabel(d) { return d === 'ios' ? 'iPhone / iPad' : d === 'android' ? 'Android' : 'Desktop'; }
+
+  /* dev / devsrc are a display + inventory preference, NOT an auth claim, so
+     they are deliberately outside the signature. Changing them cannot grant
+     access to another account. */
+  function qs() {
+    var d = deviceState();
+    return 'uid=' + encodeURIComponent(uid) +
+      (cid ? '&cid=' + encodeURIComponent(cid) : '') +
+      '&t=' + encodeURIComponent(t) +
+      '&sig=' + encodeURIComponent(sig) +
+      '&dev=' + encodeURIComponent(d.device) +
+      '&devsrc=' + encodeURIComponent(d.source) +
+      (DEBUG ? '&debug=1' : '');
+  }
+
+  function api(path) {
+    var sep = path.indexOf('?') >= 0 ? '&' : '?';
+    return fetch(API_BASE + path + sep + qs(), { mode: 'cors', credentials: 'omit' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Bad response (HTTP ' + r.status + ')' }; }); });
+  }
+
+  function alertBox(html, kind, icon) {
     var d = document.createElement('div');
-    d.className = 'alert' + (kind ? ' ' + kind : '');
-    d.innerHTML = html;
+    d.className = 'alert ' + (kind || 'err');
+    d.innerHTML = '<span class="ic">' + (icon || '⚠️') + '</span><div>' + html + '</div>';
     $('alerts').appendChild(d);
   }
+  function clearAlerts() { $('alerts').innerHTML = ''; }
 
+  /* ---------------- state ---------------- */
+  var S = {
+    campaign: null, device: 'desktop', cap: 10, doneToday: 0,
+    points: null, offers: [], loadingOffers: false, loadingStatus: false,
+    lastOffers: 0, lastStatus: 0, fastUntil: 0, ticker: [], tickerIdx: 0,
+    dead: false, misrouted: false
+  };
+
+  function backUrl() {
+    var id = (S.campaign && S.campaign.id) || cid;
+    return id ? MAIN_SITE + '/giveaway.html?id=' + encodeURIComponent(id) : MAIN_SITE;
+  }
+  function syncBack() {
+    var a = $('backLink');
+    a.href = backUrl();
+    a.textContent = S.campaign ? '← ' + String(S.campaign.title).slice(0, 22) : '← Contest';
+  }
+
+  function applyCover() {
+    var url = S.campaign && isHttp(S.campaign.image_url) ? S.campaign.image_url : '';
+    var b = $('band');
+    if (url) {
+      b.style.backgroundImage = 'var(--cover-scrim), url("' + url.replace(/"/g, '%22') + '")';
+      b.style.backgroundSize = 'cover, cover';
+      b.style.backgroundPosition = 'center, center';
+    } else { b.style.backgroundImage = ''; b.style.backgroundSize = ''; b.style.backgroundPosition = ''; }
+  }
+
+  function animatePts(el, from, to) {
+    if (!el) return;
+    if (REDUCED || from === to) { el.textContent = fmt(to); return; }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var t0 = performance.now();
+    var step = function (ts) {
+      var k = Math.min(1, (ts - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (k < 1) el._raf = requestAnimationFrame(step); else el._raf = null;
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+
+  function setPoints(v) {
+    var next = num(v), prev = S.points;
+    S.points = next;
+    animatePts($('navPts'), prev == null ? next : prev, next);
+    animatePts($('chipPts'), prev == null ? next : prev, next);
+    if (prev != null && next > prev) {
+      toast('+' + fmt(next - prev) + ' entries confirmed 🎉', 'gold');
+      var nb = $('navBal');
+      if (!REDUCED) { nb.classList.add('bump'); setTimeout(function () { nb.classList.remove('bump'); }, 640); }
+    }
+  }
+  function setLeft() {
+    var left = Math.max(0, num(S.cap) - num(S.doneToday));
+    $('chipLeft').textContent = left + ' of ' + num(S.cap);
+  }
+
+  /* ---------------- offers ---------------- */
   function renderOffers(offers) {
     $('grid').innerHTML = offers.map(function (o) {
-      var icon = o.icon
-        ? '<img class="icon" src="' + esc(o.icon) + '" alt="">'
+      var icon = isHttp(o.icon)
+        ? '<img class="icon" src="' + esc(o.icon) + '" alt="" referrerpolicy="no-referrer">'
         : '<div class="icon ph">🎁</div>';
       return '<div class="card"><div class="card-top">' + icon +
-        '<div><span class="net">' + esc(o.network) + ' · ' + esc(o.est_time) + '</span><h3>' + esc(o.title) + '</h3></div></div>' +
+        '<div style="min-width:0"><span class="net">' + esc(o.network) + ' · ' + esc(o.est_time) + '</span>' +
+        '<h3>' + esc(o.title) + '</h3></div></div>' +
         '<div class="desc">' + esc(o.description) + '</div>' +
-        '<div class="card-foot"><span class="pts">+' + o.points + ' entries</span>' +
-        '<button class="go" data-url="' + esc(o.click_url) + '" data-net="' + esc(o.network) + '" data-oid="' + esc(o.id) + '">Start →</button></div></div>';
+        '<div class="card-foot"><span class="pts">+' + num(o.points) + ' entries</span>' +
+        '<button class="btn warm sm go" data-url="' + esc(o.click_url) + '" data-net="' + esc(o.network) + '" data-oid="' + esc(o.id) + '">Start →</button></div></div>';
     }).join('');
 
-    // Replace broken offer icons with the gift placeholder
     Array.prototype.forEach.call(document.querySelectorAll('.icon:not(.ph)'), function (img) {
       img.addEventListener('error', function () {
         var ph = document.createElement('div');
-        ph.className = 'icon ph';
-        ph.textContent = '🎁';
-        img.parentNode.replaceChild(ph, img);
+        ph.className = 'icon ph'; ph.textContent = '🎁';
+        if (img.parentNode) img.parentNode.replaceChild(ph, img);
       });
     });
 
     Array.prototype.forEach.call(document.querySelectorAll('.go'), function (btn) {
       btn.addEventListener('click', function () {
+        var url = btn.dataset.url;
+        if (!isHttp(url)) { toast('That task link is invalid. Refresh and try another.', 'err'); return; }
         btn.disabled = true;
-        btn.textContent = 'Opening…';
-        // Fire click-tracking beacon (non-blocking), then open the offer
-        fetch(API_BASE + '/api/click?' + qs +
+        btn.innerHTML = '<span class="spin"></span>';
+        fetch(API_BASE + '/api/click?' + qs() +
           '&network=' + encodeURIComponent(btn.dataset.net) +
-          '&offer_id=' + encodeURIComponent(btn.dataset.oid), { mode: 'cors' }).catch(function () {});
+          '&offer_id=' + encodeURIComponent(btn.dataset.oid), { mode: 'cors', credentials: 'omit' }).catch(function () {});
         setTimeout(function () {
-          window.open(btn.dataset.url, '_blank', 'noopener');
+          var w = window.open(url, '_blank', 'noopener');
+          S.fastUntil = Date.now() + 180000;
+          S.lastStatus = 0; S.lastOffers = 0;
+          toast(w ? 'Complete the task — your entries land here automatically.' : 'Allow pop-ups, then tap Start again.', w ? 'ok' : 'err', 4200);
           btn.disabled = false;
           btn.textContent = 'Start →';
-        }, 150);
+        }, 140);
       });
     });
   }
 
+  function showQr() {
+    if (S.device !== 'desktop') { $('qrBox').classList.add('hide'); return; }
+    var u = new URL(location.href);
+    u.searchParams.delete('dev');
+    u.searchParams.delete('devsrc');
+    u.searchParams.delete('debug');
+    $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=' + encodeURIComponent(u.toString());
+    $('qrBox').classList.remove('hide');
+  }
+
   function loadOffers() {
-    $('alerts').innerHTML = '';
+    if (S.loadingOffers || S.dead) return;
+    S.loadingOffers = true;
+    clearAlerts();
+    if (!S.offers.length) $('grid').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+
     api('/api/offers').then(function (d) {
-      if (d.handoff_invalid) {
+      S.loadingOffers = false;
+      S.lastOffers = Date.now();
+
+      if (d && d.ok === false && /not found/i.test(String(d.error || ''))) {
+        S.misrouted = true; S.dead = true;
         $('grid').innerHTML = '';
-        alertBox('Your session link expired or is invalid. Please reopen the bonus wall from your <a href="https://getstackdeals.xyz">giveaway dashboard</a>.', '');
+        alertBox('<b>This URL is not the bonus-wall API.</b><br><span class="mono">' + esc(API_BASE) + '</span> answered “Not found.” for <span class="mono">/api/offers</span>. Point <span class="mono">API_BASE</span> at the offerwall worker, or attach that worker to this hostname.', 'err', '🧭');
         return;
       }
-      if (d.paused) { $('grid').innerHTML = ''; alertBox('Bonus tasks are temporarily paused. Check back soon!', 'warn'); return; }
-      if (d.blocked) { $('grid').innerHTML = ''; alertBox(esc(d.reason || 'Access restricted.'), ''); return; }
+      if (d.device) {
+        S.device = d.device;
+        $('chipDevice').textContent = deviceLabel(d.device) + (d.device_source === 'manual-override' ? ' (set)' : '');
+      }
+      if (d.campaign) {
+        S.campaign = d.campaign;
+        $('chipContestName').textContent = d.campaign.title;
+        $('chipContest').classList.remove('hide');
+        $('kickTxt').textContent = 'Bonus tasks · ' + d.campaign.title;
+        applyCover(); syncBack();
+      }
+      if (d.daily_cap != null) S.cap = num(d.daily_cap);
+      if (d.offers_today != null) S.doneToday = num(d.offers_today);
+      setLeft();
 
-      device = d.device || 'desktop';
-      $('chip-device').textContent = device === 'ios' ? 'iPhone/iPad' : device === 'android' ? 'Android' : 'Desktop';
+      if (DEBUG && d.device_debug) {
+        $('diag').classList.remove('hide');
+        $('diag').innerHTML = '<b>Device diagnostics — what the worker actually received</b>' + esc(JSON.stringify(d.device_debug, null, 2));
+      }
+      if (d.handoff_legacy) {
+        alertBox('This session link predates the upgrade, so tasks are being credited to <b>' + esc((d.campaign && d.campaign.title) || 'the open contest') + '</b>. Reopen the wall from your contest page to lock it to a specific giveaway.', 'info', 'ℹ️');
+      }
 
+      if (d.handoff_invalid) {
+        S.dead = true; $('grid').innerHTML = ''; $('qrBox').classList.add('hide');
+        alertBox('<b>Your session link expired or is invalid.</b><br>Reopen the bonus wall from your <a href="' + esc(backUrl()) + '">contest page</a> to get a fresh link.', 'err', '🔑');
+        return;
+      }
+      if (d.paused) {
+        $('grid').innerHTML = ''; $('qrBox').classList.add('hide');
+        alertBox('<b>Bonus tasks are temporarily paused.</b> Your entries are safe — check back soon.', 'warn', '⏸');
+        return;
+      }
+      if (d.blocked) {
+        $('grid').innerHTML = ''; $('qrBox').classList.add('hide');
+        alertBox(esc(d.reason || 'Access restricted.'), 'err', '🚫');
+        return;
+      }
       if (d.cap_reached) {
         $('grid').innerHTML = '';
-        alertBox('🎉 <b>Daily task limit reached!</b> ' + esc(d.message || ''), 'ok');
-      } else if (!d.offers || d.offers.length === 0) {
-        $('grid').innerHTML = '';
-        alertBox('New tasks are being loaded for your region and device. Refresh in a minute!', 'warn');
-      } else {
-        renderOffers(d.offers);
-        if (device === 'desktop') {
-          $('qr-box').classList.add('show');
-          $('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=' + encodeURIComponent(location.href);
-        }
+        alertBox('<b>Daily task limit reached!</b> ' + esc(d.message || 'Come back tomorrow — or refer a friend for entries right now.'), 'ok', '🎉');
+        showQr();
+        return;
       }
+      if (!d.offers || !d.offers.length) {
+        S.offers = []; $('grid').innerHTML = '';
+        alertBox('New tasks are being loaded for your region and device. Try <b>Refresh tasks</b> in a minute, or switch the device selector above if it looks wrong.', 'warn', '⏳');
+        showQr();
+        return;
+      }
+      S.offers = d.offers;
+      renderOffers(d.offers);
+      showQr();
     }).catch(function () {
+      S.loadingOffers = false;
       $('grid').innerHTML = '';
-      alertBox('Could not load tasks. Check your connection and refresh.', '');
+      alertBox('Could not load tasks. Check your connection, then tap <b>Refresh tasks</b>.', 'err', '📡');
     });
   }
 
+  /* ---------------- status ---------------- */
   function loadStatus() {
+    if (S.loadingStatus || S.dead) return;
+    S.loadingStatus = true;
     api('/api/status').then(function (d) {
-      if (d.handoff_invalid) return;
-      $('chip-points').textContent = d.user_points;
-      $('chip-users').textContent = d.participants;
+      S.loadingStatus = false;
+      S.lastStatus = Date.now();
+      if (!d || d.handoff_invalid) return;
+      if (d.campaign && !S.campaign) {
+        S.campaign = d.campaign;
+        $('chipContestName').textContent = d.campaign.title;
+        $('chipContest').classList.remove('hide');
+        applyCover(); syncBack();
+      }
+      var v = d.campaign_points != null ? d.campaign_points : d.user_points;
+      setPoints(v);
       if (d.recent_activity && d.recent_activity.length) {
-        tickerItems = d.recent_activity.map(function (r) {
-          return '🎉 <b>' + esc(r.name) + '</b> just earned <b>+' + r.points + ' entries</b> · ' + r.ago + 'm ago';
+        S.ticker = d.recent_activity.map(function (r) {
+          return '🎉 <b>' + esc(r.name) + '</b> just earned <b>+' + num(r.points) + ' entries</b> · ' + num(r.ago) + 'm ago';
         });
         rotateTicker();
+      } else {
+        $('ticker').textContent = 'Be the first to earn entries in this contest today.';
       }
-    }).catch(function () {});
+    }).catch(function () { S.loadingStatus = false; });
   }
 
   function rotateTicker() {
-    if (!tickerItems.length) return;
-    $('ticker').innerHTML = tickerItems[tickerIdx % tickerItems.length];
-    tickerIdx++;
+    if (!S.ticker.length) return;
+    $('ticker').innerHTML = S.ticker[S.tickerIdx % S.ticker.length];
+    S.tickerIdx++;
   }
 
-  $('refresh-btn').addEventListener('click', loadOffers);
-  loadOffers();
-  loadStatus();
-  setInterval(loadStatus, 45000);
+  /* ---------------- device selector ---------------- */
+  function paintSeg() {
+    var ov = store.get('sd_ow_dev');
+    var active = (ov && DEVICES.indexOf(ov) >= 0) ? ov : 'auto';
+    Array.prototype.forEach.call($('devSeg').querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.dataset.dev === active);
+    });
+  }
+  Array.prototype.forEach.call($('devSeg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.dev;
+      if (v === 'auto') store.del('sd_ow_dev'); else store.set('sd_ow_dev', v);
+      paintSeg();
+      var d = deviceState();
+      S.device = d.device;
+      $('chipDevice').textContent = deviceLabel(d.device) + (d.source === 'manual' ? ' (set)' : '');
+      S.offers = []; S.lastOffers = 0;
+      loadOffers();
+      toast(v === 'auto' ? 'Device detection back on auto.' : 'Showing ' + deviceLabel(v) + ' tasks.', 'ok');
+    });
+  });
+
+  $('refreshBtn').addEventListener('click', function () {
+    S.dead = false; S.misrouted = false; S.offers = [];
+    loadOffers(); loadStatus();
+  });
+
+  /* ---------------- loops ---------------- */
+  function tick() {
+    if (document.visibilityState === 'hidden' || S.dead) return;
+    var now = Date.now(), fast = now < S.fastUntil;
+    if (now - S.lastStatus >= (fast ? 8000 : 30000)) loadStatus();
+    if (now - S.lastOffers >= (fast ? 20000 : 90000)) loadOffers();
+  }
+  setInterval(tick, 4000);
   setInterval(rotateTicker, 5000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && !S.dead) { loadStatus(); loadOffers(); }
+  });
+  window.addEventListener('focus', function () { if (!S.dead) loadStatus(); });
+
+  /* ---------------- boot ---------------- */
+  (function boot() {
+    paintSeg();
+    var d = deviceState();
+    S.device = d.device;
+    $('chipDevice').textContent = deviceLabel(d.device) + (d.source === 'manual' ? ' (set)' : '');
+    syncBack();
+
+    if (!uid || !t || !sig) {
+      S.dead = true;
+      $('grid').innerHTML = '';
+      alertBox('<b>No session found.</b><br>Open the bonus wall from your contest page so we can link it to your account. <a href="' + esc(MAIN_SITE) + '">Go to StackDeals →</a>', 'err', '🔑');
+      $('navPts').textContent = '0';
+      $('chipPts').textContent = '0';
+      $('chipLeft').textContent = '0';
+      $('ticker').textContent = 'Sign in on the contest page to start earning.';
+      return;
+    }
+    loadOffers();
+    loadStatus();
+  })();
 })();
 </script>
 </body>
