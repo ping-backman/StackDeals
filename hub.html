@@ -108,7 +108,7 @@ body.rail .cn span:last-child{display:none}
 .rb:hover{color:var(--tx);border-color:var(--ln2)}
 body.rail .rb .lb{display:none}
 .mn{flex:1;min-width:0;display:flex;flex-direction:column}
-.tp{position:sticky;top:0;z-index:35;background:rgba(14,19,34,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:0 22px;min-height:var(--top);display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.tp{position:sticky;top:0;z-index:35;background:rgba(14,19,34,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:0 22px;min-height:var(--top);display:flex;align-items:center;gap:11px;flex-wrap:wrap}
 .tp h2{font-size:16px;font-weight:800;letter-spacing:-.3px}
 .tp .cr{font-size:11.5px;color:var(--dim)}
 .tp .sp{flex:1}
@@ -118,6 +118,10 @@ body.rail .rb .lb{display:none}
 .bu{display:none;width:34px;height:34px;border-radius:9px;background:var(--sf2);border:1px solid var(--ln);color:var(--mu);place-items:center}
 .ct2{padding:22px;flex:1;min-width:0}
 .sbs{display:none}
+.scope{display:flex;align-items:center;gap:7px;padding:4px 9px 4px 11px;border-radius:10px;background:var(--sf2);border:1px solid var(--ln)}
+.scope span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.scope select{background:transparent;border:none;outline:none;font-size:12.5px;font-weight:700;color:var(--am2);cursor:pointer;max-width:190px}
+.scope select option{background:var(--sf2);color:var(--tx)}
 
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
 .ch{padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -179,11 +183,29 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--am);cursor:pointe
 .note{display:flex;gap:11px;padding:13px 15px;border-radius:11px;background:var(--bl-a);border:1px solid rgba(59,130,246,.28);font-size:12.5px;color:#bfdbfe;margin-bottom:16px}
 .note .i{font-size:15px;flex-shrink:0}
 .note.warn{background:var(--am-a);border-color:rgba(245,165,36,.3);color:var(--am2)}
+.note.bad{background:var(--rd-a);border-color:rgba(244,63,94,.3);color:#ffa8b8}
 .lowconf{opacity:.5}
+
+.ccg{grid-template-columns:repeat(auto-fit,minmax(292px,1fr))}
+.cc2{background:linear-gradient(158deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.cc2 .cov{height:78px;background:linear-gradient(135deg,#4f46e5,#7c3aed 52%,#2563eb);background-size:cover;background-position:center;position:relative}
+.cc2 .cov .st{position:absolute;top:8px;right:8px}
+.cc2 .bd2{padding:13px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cc2 h4{font-size:13.5px;font-weight:800;line-height:1.3}
+.cc2 .id{font-size:10.5px;color:var(--dim);font-family:ui-monospace,monospace}
+.cc2 .st4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.cc2 .st4 div{background:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:7px 5px;text-align:center}
+.cc2 .st4 b{display:block;font-size:14px;font-weight:800;font-family:ui-monospace,monospace}
+.cc2 .st4 small{font-size:8.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.cc2 .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.ovr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ovr .fld{margin:0}
+.ovr .fld label{display:flex;justify-content:space-between;gap:6px}
+.ovr .fld label em{font-style:normal;color:var(--am2);font-weight:700;letter-spacing:0;text-transform:none}
 
 .sc{position:fixed;inset:0;background:rgba(4,6,12,.74);backdrop-filter:blur(3px);z-index:80;opacity:0;transition:opacity .2s}
 .sc.on{opacity:1}
-.dw{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);z-index:90;background:var(--sf);border-left:1px solid var(--ln);box-shadow:var(--sh);transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.dw{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:90;background:var(--sf);border-left:1px solid var(--ln);box-shadow:var(--sh);transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
 .dw.on{transform:none}
 .dh{padding:15px 18px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px}
 .dh h3{font-size:15px;font-weight:800;flex:1}
@@ -246,11 +268,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--am);cursor:pointe
   body.mob .sbs{opacity:1;pointer-events:auto}
   .bu{display:grid}
   .ct2{padding:15px 13px 50px}
-  .tp{padding:0 13px}
-  .f2,.f3{grid-template-columns:1fr}
+  .tp{padding:8px 13px}
+  .f2,.f3,.ovr{grid-template-columns:1fr}
   .tw{max-height:none}
   .kb{display:none}
   .arow{grid-template-columns:1fr}
+  .scope select{max-width:140px}
 }
 </style>
 </head>
@@ -295,9 +318,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--am);cursor:pointe
       <button class="bu" id="burg">☰</button>
       <div><h2 id="vt">Overview</h2><div class="cr" id="vc">Whole-platform snapshot</div></div>
       <div class="sp"></div>
+      <div class="scope"><span>Contest</span><select id="scopeSel"><option value="">All contests</option></select></div>
       <button class="kb" id="pab">Search<b>⌘K</b></button>
       <button id="refb" class="btn bg bs">↻ Refresh</button>
-      <a href="https://deals.getstackdeals.xyz" target="_blank" rel="noopener" class="btn bb bs">Deals site ↗</a>
+      <a href="https://deals.getstackdeals.xyz" target="_blank" rel="noopener" class="btn bb bs">Deals ↗</a>
     </header>
     <div class="ct2" id="content"></div>
   </div>
@@ -326,7 +350,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--am);cursor:pointe
 /* ===================== CONFIG ===================== */
 const NAV=[
   {g:'Dashboard',items:[{id:'overview',lb:'Overview',ic:'◈',cr:'Whole-platform snapshot'}]},
-  {g:'Giveaways',items:[{id:'contests',lb:'Contests',ic:'🎟',cr:'Create, schedule and activate contests'},{id:'draw',lb:'Winner draw',ic:'🏆',cr:'Weighted draw with eligibility rules'}]},
+  {g:'Giveaways',items:[{id:'contests',lb:'Contests',ic:'🎟',cr:'Create, schedule and activate contests'},{id:'draw',lb:'Winner draw',ic:'🏆',cr:'Per-contest weighted draw with eligibility rules'}]},
   {g:'Monetisation',items:[{id:'offerwall',lb:'Offerwall',ic:'💠',cr:'Network health, sync and conversions'}]},
   {g:'Deals engine',items:[{id:'deals',lb:'Deals',ic:'▤',cr:'Edit, expire, restore or remove records'},{id:'sourcing',lb:'Sourcing',ic:'◉',cr:'Which sources and deal types actually convert'},{id:'dupes',lb:'Duplicates',ic:'⧉',cr:'Same ASIN under more than one ID'},{id:'reports',lb:'Reports',ic:'⚑',cr:'Confirm or dismiss shopper flags'}]},
   {g:'Data',items:[{id:'downloads',lb:'Downloads',ic:'⭳',cr:'CSV and LLM-ready exports'}]},
@@ -336,15 +360,27 @@ const SET_FIELDS=[
  {g:"Point economy",f:[["points_per_dollar","Entries per $ payout","number"],["min_payout_usd","Min offer payout (USD)","number"],["signup_points","Signup points","number"],["referral_verify_points","Referral: friend verifies","number"],["referral_offer_points","Referral: friend completes 1st task","number"],["checkin_points","Daily check-in","number"]]},
  {g:"Offerwall caps & multipliers",f:[["offer_daily_cap","Max offers per user / day","number"],["offer_ip_daily_cap","Max completions per IP / day","number"],["diminishing_returns_enabled","Diminishing returns on","bool"],["diminishing_t2_start","Tier-2 starts at offer #","number"],["diminishing_t2_mult","Tier-2 multiplier","number"],["diminishing_t3_start","Tier-3 starts at offer #","number"],["diminishing_t3_mult","Tier-3 multiplier","number"],["streak_bonus_enabled","Streak bonus on","bool"],["streak_bonus_days","Streak days required","number"],["streak_bonus_points","Streak bonus points","number"],["double_points_enabled","DOUBLE POINTS event (surge lever)","bool"],["offer_cache_ttl_seconds","Offer feed cache TTL (sec)","number"]]},
  {g:"Networks",f:[["offerwall_enabled","Offerwall public on/off","bool"],["offerwall_kill_switch","KILL SWITCH (halt all crediting)","bool"],["network_ogads_enabled","OGAds adapter on","bool"],["network_bitlabs_enabled","BitLabs adapter on","bool"],["network_cpalead_enabled","CPAlead adapter on","bool"]]},
- {g:"Draw rules",f:[["draw_cap_enabled","Cap entries per person","bool"],["draw_cap_max_entries","Max entries counted per person","number"],["draw_eligibility_min_offers","Min offers to qualify","number"],["draw_eligibility_min_qrefs","Min qualified referrals","number"],["draw_eligibility_alt_checkins","…OR min check-ins instead","number"]]},
- {g:"Rewards & notifications",f:[["referral_reward_tier_1_threshold","Qualified referrals for Playbook","number"],["referral_reward_tier_1_url","Playbook URL","text"],["instant_credit_notification_enabled","In-app credit notifications on","bool"],["countdown_hours","Countdown email hours before end","number"]]}
+ {g:"Draw rules (global defaults)",f:[["draw_cap_enabled","Cap entries per person","bool"],["draw_cap_max_entries","Max entries counted per person","number"],["draw_eligibility_min_offers","Min offers to qualify","number"],["draw_eligibility_min_qrefs","Min qualified referrals","number"],["draw_eligibility_alt_checkins","…OR min check-ins instead","number"]]},
+ {g:"Rewards & notifications",f:[["referral_reward_tier_1_threshold","Qualified referrals for Playbook","number"],["referral_reward_tier_1_url","Playbook URL","text"],["instant_credit_notification_enabled","In-app credit notifications on","bool"],["countdown_hours","Countdown email hours before end","number"],["winner_claim_days","Days a winner has to claim","number"]]},
+ {g:"Authentication",f:[["google_auth_enabled","Google sign-in enabled","bool"]]}
+];
+const OVERRIDES=[
+  ["signup_points","Base entry on join"],
+  ["checkin_points","Daily check-in"],
+  ["referral_verify_points","Referral: friend joins"],
+  ["referral_offer_points","Referral: friend's 1st task"],
+  ["offer_daily_cap","Max tasks / user / day"],
+  ["draw_cap_max_entries","Draw: max entries counted"],
+  ["draw_eligibility_min_offers","Draw: min offers"],
+  ["draw_eligibility_min_qrefs","Draw: min qualified refs"],
+  ["draw_eligibility_alt_checkins","Draw: …or check-ins"]
 ];
 const NUMFIELDS=['sale_price','regular_price','saved_amount','discount_pct','deal_price','bought','rating','ratings_count'];
 const INTFIELDS=['bought','ratings_count','discount_pct'];
 const TYPES=['Code','Coupon','S&S','Price drop'];
 
-const S={base:'',key:'',view:'overview',loaded:false,
-  stats:null,contests:[],settings:{},ow:null,deals:[],reports:[],winners:null,
+const S={base:'',key:'',view:'overview',loaded:false,scope:'',
+  stats:null,contests:[],settings:{},ow:null,cstats:null,deals:[],reports:[],winners:null,
   sel:new Set(),q:'',fstat:'all',fcat:'all',fsrc:'all',ftype:'all',sort:'verified_desc',
   editing:null,closed:new Set(),palIdx:0,palRows:[]};
 
@@ -357,7 +393,7 @@ const dt=s=>{if(!s)return'—';const d=new Date(String(s).length>10&&!isNaN(+s)?
 const dtt=s=>{if(!s)return'—';const d=new Date(String(s).length>10&&!isNaN(+s)?+s*1000:s);return isNaN(d)?'—':d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});};
 const toLocal=ts=>{if(!ts)return'';const d=new Date(ts*1000),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;};
 const fromLocal=s=>s?Math.floor(new Date(s).getTime()/1000):0;
-// Same type logic as the public frontend and the worker.
+const isHttp=u=>/^https?:\/\//i.test(String(u||''));
 const dealTypeOf=d=>{
   if(d.promo_code)return 'Code';
   const c=String(d.clip_coupon_text||'');
@@ -368,13 +404,16 @@ const dealTypeOf=d=>{
 const srcOf=d=>String(d.source_site||'unknown').trim().toLowerCase()||'unknown';
 const badgesToText=b=>{try{const v=JSON.parse(b||'[]');return Array.isArray(v)?v.join(', '):String(b||'');}catch{return String(b||'');}};
 const textToBadges=t=>{const a=String(t||'').split(',').map(s=>s.trim()).filter(Boolean);return a.length?JSON.stringify(a):null;};
+const cmap=()=>{const m={};((S.stats&&S.stats.by_contest)||[]).forEach(c=>{m[c.id]=c;});return m;};
+const cById=id=>S.contests.find(c=>c.id===id)||null;
+const scopeName=()=>S.scope?(cById(S.scope)?.title||S.scope):'All contests';
 
 function toast(msg,kind='',action){
   const el=document.createElement('div');el.className='to '+kind;
   el.innerHTML=`<span class="br"></span><span class="ms">${esc(msg)}</span>`;
   if(action){const b=document.createElement('button');b.className='btn bg bs';b.textContent=action.label;b.onclick=()=>{action.fn();el.remove();};el.appendChild(b);}
   $('toasts').appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
-  setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),260);},action?7500:3800);
+  setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.remove(),260);},action?8000:3800);
 }
 async function api(p,o={}){
   const h={'Content-Type':'application/json',...(o.headers||{})};
@@ -382,7 +421,7 @@ async function api(p,o={}){
   const r=await fetch(S.base+p,{...o,headers:h,credentials:S.base?'omit':'same-origin'});
   if(r.status===401){toLogin();throw new Error('Session expired — sign in again');}
   const t=await r.text();let d;try{d=JSON.parse(t);}catch{d={raw:t};}
-  if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+  if(!r.ok){const e=new Error(d.error||('HTTP '+r.status));e.status=r.status;throw e;}
   return d;
 }
 async function dl(path,btn){
@@ -392,7 +431,7 @@ async function dl(path,btn){
     const r=await fetch(S.base+path,{headers:h,credentials:S.base?'omit':'same-origin'});
     if(!r.ok)throw new Error('Export failed · HTTP '+r.status);
     const b=await r.blob(),a=document.createElement('a');
-    a.href=URL.createObjectURL(b);a.download=path.split('/').pop();
+    a.href=URL.createObjectURL(b);a.download=path.split('/').pop().split('?')[0]+(S.scope&&path.includes('campaign_id')?'-'+S.scope:'');
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
     toast(a.download+' downloaded','ok');
   }catch(e){toast(e.message,'err');}finally{btn.disabled=false;btn.textContent=lbl;}
@@ -442,6 +481,7 @@ function enter(){
   $('login').classList.add('hidden');$('app').classList.remove('hidden');
   if(localStorage.getItem('sd_rail')==='1')document.body.classList.add('rail');
   try{S.closed=new Set(JSON.parse(localStorage.getItem('sd_closed')||'[]'));}catch{S.closed=new Set();}
+  S.scope=localStorage.getItem('sd_scope')||'';
   buildNav();
   const h=location.hash.replace('#','');
   go(flat().find(v=>v.id===h)?h:(localStorage.getItem('sd_home')||'overview'));
@@ -480,13 +520,25 @@ $('railb').onclick=()=>{document.body.classList.toggle('rail');localStorage.setI
 $('burg').onclick=()=>document.body.classList.toggle('mob');
 $('sbs').onclick=()=>document.body.classList.remove('mob');
 $('refb').onclick=()=>{S.sel.clear();loadAll();};
+$('scopeSel').onchange=async e=>{
+  S.scope=e.target.value;localStorage.setItem('sd_scope',S.scope);
+  S.winners=null;S.cstats=null;
+  await loadScoped();render();
+  toast(S.scope?('Scoped to '+scopeName()):'Showing all contests','ok');
+};
+function paintScope(){
+  const sel=$('scopeSel');const cur=S.scope;
+  sel.innerHTML='<option value="">All contests</option>'+S.contests.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+  sel.value=S.contests.some(c=>c.id===cur)?cur:'';
+  if(sel.value!==cur){S.scope=sel.value;localStorage.setItem('sd_scope',S.scope);}
+}
 
 /* ===================== DATA ===================== */
 async function loadAll(){
   conn(true,'Loading…');
   const jobs=[
     ['stats','/api/admin/stats'],['contests','/api/admin/contests'],['settings','/api/admin/settings'],
-    ['ow','/api/admin/offerwall-health'],['deals','/api/admin/deals'],['reports','/api/admin/reports']
+    ['deals','/api/admin/deals'],['reports','/api/admin/reports']
   ];
   const res=await Promise.allSettled(jobs.map(([,p])=>api(p)));
   let fails=0;
@@ -499,12 +551,29 @@ async function loadAll(){
       else if(k==='deals')S.deals=d.deals||[];
       else if(k==='reports')S.reports=d.reports||[];
       else S[k]=d;
-    }else{fails++;if(k==='deals'||k==='reports'){S[k]=[];}}
+    }else{fails++;if(k==='deals'||k==='reports')S[k]=[];}
   });
+  paintScope();
+  const sf=await loadScoped();
+  fails+=sf;
   S.loaded=true;
   conn(fails===0,fails===0?'Connected · '+S.deals.length+' deals':(res.some(r=>r.status==='fulfilled')?'Partial · '+fails+' module error':'Disconnected'));
-  if(fails)toast(fails+' module'+(fails===1?'':'s')+' failed to load — check the DEALS_DB binding','err');
+  if(fails)toast(fails+' module'+(fails===1?'':'s')+' failed to load','err');
   counts();render();
+}
+async function loadScoped(){
+  const q=S.scope?('?campaign_id='+encodeURIComponent(S.scope)):'';
+  const jobs=[['ow','/api/admin/offerwall-health'+q]];
+  if(S.scope)jobs.push(['cstats','/api/admin/contest-stats'+q]);
+  const res=await Promise.allSettled(jobs.map(([,p])=>api(p)));
+  let fails=0;
+  res.forEach((r,i)=>{
+    const k=jobs[i][0];
+    if(r.status==='fulfilled')S[k]=r.value;
+    else{fails++;if(k==='ow')S.ow=null;if(k==='cstats')S.cstats=null;}
+  });
+  if(!S.scope)S.cstats=null;
+  return fails;
 }
 function conn(ok,t){$('cdot').classList.toggle('bad',!ok);$('ctxt').textContent=t;}
 function counts(){
@@ -554,6 +623,13 @@ function render(){
 }
 const kpi=(l,v,s,a)=>`<div class="kpi" style="--ac:${a}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 const mini=t=>`<div style="padding:22px;text-align:center;color:var(--dim);font-size:12.5px">${esc(t)}</div>`;
+function cstatus(x){
+  const now=Math.floor(Date.now()/1000),started=x.starts_at<=now,ended=x.ends_at<now;
+  if(x.is_active===1&&started&&!ended)return['ACTIVE','p-l',true];
+  if(ended)return['ENDED','p-h',false];
+  if(started)return['INACTIVE','p-w',false];
+  return['SCHEDULED','p-i',false];
+}
 
 function rOverview(c){
   const st=S.stats||{},live=S.deals.filter(d=>dstat(d)==='live'),exp=S.deals.filter(d=>dstat(d)==='expired'),hid=S.deals.filter(d=>dstat(d)==='hidden');
@@ -563,21 +639,43 @@ function rOverview(c){
   const noImg=S.deals.filter(d=>!d.image_url),noExp=S.deals.filter(d=>!d.expiry_date&&+d.is_dead!==1);
   const top=S.deals.slice().sort((a,b)=>(+b.clicks||0)-(+a.clicks||0)).slice(0,6);
   const now=Math.floor(Date.now()/1000);
-  const act=S.contests.filter(x=>x.is_active===1&&x.starts_at<=now&&x.ends_at>=now);
+  const bc=st.by_contest||[];
+  const act=bc.filter(x=>x.is_active===1&&x.starts_at<=now&&x.ends_at>=now);
   const ow=S.ow||{};
   const optedIn=S.reports.filter(r=>+r.consent===1&&r.email).length;
+  const undrawn=bc.filter(x=>x.ends_at<now&&!x.draw_run_at&&(x.participants||0)>0);
+  const noCover=S.contests.filter(x=>!x.cover_image_url);
   const at=(i,t,s,j,n)=>`<div class="lr"><span style="font-size:16px;color:${n?'var(--am)':'var(--dim)'}">${i}</span><div class="g"><div class="t">${esc(t)}</div><div class="m">${esc(s)}</div></div>${n?`<button class="btn bg bs" data-j="${j}">Open</button>`:'<span class="pl p-l">Clear</span>'}</div>`;
   c.innerHTML=`
   <div class="grid kpis" style="margin-bottom:14px">
     ${kpi('Verified entrants',num(st.verified),num(st.pending)+' pending','var(--em)')}
-    ${kpi('Signups 24h',num(st.today),num(st.points)+' total entries','var(--bl)')}
+    ${kpi('Signups 24h',num(st.today),num(st.points)+' lifetime entries','var(--bl)')}
     ${kpi('Revenue 24h',money(st.revenue_24h),money(st.revenue_total)+' all-time','var(--am)')}
     ${kpi('Conversions 24h',num(st.conversions_24h),(ow.conversion_rate||'0')+'% click→conv','var(--vi)')}
-    ${kpi('Live deals',live.length,exp.length+' expired · '+hid.length+' hidden','var(--cy)')}
-    ${kpi('Deal CTR',ctr(cl,im),num(cl)+' clicks · '+num(im)+' impr.','var(--am)')}
+    ${kpi('Live contests',act.length,bc.length+' total · '+undrawn.length+' awaiting draw','var(--cy)')}
+    ${kpi('Live deals',live.length,exp.length+' expired · '+hid.length+' hidden','var(--am)')}
   </div>
+  ${bc.length?`<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Contest health</h3><span class="hi">entries and revenue are isolated per contest</span><span style="flex:1"></span><button class="btn bg bs" data-j="contests">Manage →</button></div><div class="cb">
+    <div class="grid ccg">${bc.map(x=>{
+      const live=x.is_active===1&&x.starts_at<=now&&x.ends_at>=now;
+      const ended=x.ends_at<now;
+      const st2=live?['ACTIVE','p-l']:ended?['ENDED','p-h']:['SCHEDULED','p-i'];
+      const cov=isHttp(x.cover_image_url)?`background-image:linear-gradient(135deg,rgba(67,56,202,.82),rgba(109,40,217,.78)),url('${esc(x.cover_image_url)}')`:'';
+      return `<div class="cc2"><div class="cov" style="${cov}"><span class="pl ${st2[1]} st">${st2[0]}</span></div>
+        <div class="bd2"><div><h4>${esc(x.title)}</h4><div class="id">${esc(x.id)}</div></div>
+        <div class="st4">
+          <div><b>${num(x.participants)}</b><small>People</small></div>
+          <div><b>${num(x.entries)}</b><small>Entries</small></div>
+          <div><b>${money(x.revenue)}</b><small>Revenue</small></div>
+          <div><b>${num(x.winners)}</b><small>Winners</small></div>
+        </div>
+        <div class="ti">${dt(x.starts_at)} → ${dt(x.ends_at)}${x.draw_run_at?' · drawn '+dt(x.draw_run_at):(ended?' · ⚠ never drawn':'')}</div>
+        <div class="ac"><button class="btn bg bs" data-cs="${esc(x.id)}">Inspect</button>${ended&&!x.draw_run_at?`<button class="btn bp bs" data-cd2="${esc(x.id)}">Draw</button>`:''}</div>
+        </div></div>`;}).join('')}</div></div></div>`:''}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))">
     <div class="card"><div class="ch"><h3>Needs attention</h3><span class="hi">across the whole platform</span></div><div class="cb">
+      ${at('🏆',undrawn.length+' contest'+(undrawn.length===1?'':'s')+' ended without a draw','Participants are waiting on results','draw',undrawn.length)}
+      ${at('🖼',noCover.length+' contest'+(noCover.length===1?'':'s')+' without a cover image','The entry stub falls back to a gradient','contests',noCover.length)}
       ${at('⧉',dp.length+' duplicate ASIN group'+(dp.length===1?'':'s'),'Same product under multiple IDs','dupes',dp.length)}
       ${at('⚑',open.length+' open deal report'+(open.length===1?'':'s'),'Shoppers flagged these deals','reports',open.length)}
       ${at('◷',soon.length+' deal'+(soon.length===1?'':'s')+' expiring in 48h','Verify or let them auto-expire','deals',soon.length)}
@@ -585,10 +683,10 @@ function rOverview(c){
       ${at('◔',noExp.length+' live deal'+(noExp.length===1?'':'s')+' with no expiry','These never auto-expire','deals',noExp.length)}
       ${at('⚠',num(ow.pending_sync)+' unsynced conversion'+(num(ow.pending_sync)==='1'?'':'s'),'Revenue not yet credited as entries','offerwall',+ow.pending_sync||0)}
       ${at('✉',optedIn+' opted-in email'+(optedIn===1?'':'s'),'Ready to import into Kit','reports',optedIn)}
-      ${at('🎟',act.length?'No action needed':'No active contest','Giveaway entries have nothing to enter','contests',act.length?0:1)}
+      ${at('🎟',act.length?act.length+' contest(s) accepting entries':'No active contest','Giveaway entries have nothing to enter','contests',act.length?0:1)}
     </div></div>
     <div class="card"><div class="ch"><h3>Recent entrants</h3><span class="hi">newest first</span></div>
-      ${(st.recent||[]).length?`<div class="tw" style="max-height:330px"><table><thead><tr><th>Email</th><th>Entries</th><th>Status</th></tr></thead><tbody>
+      ${(st.recent||[]).length?`<div class="tw" style="max-height:330px"><table><thead><tr><th>Email</th><th>Lifetime</th><th>Status</th></tr></thead><tbody>
       ${st.recent.map(r=>`<tr><td>${esc(r.email)}</td><td class="tn">${num(r.total_points)}</td><td>${r.verified?'<span class="pl p-l">verified</span>':'<span class="pl p-w">pending</span>'}</td></tr>`).join('')}
       </tbody></table></div>`:mini('No entrants yet')}
     </div>
@@ -597,62 +695,80 @@ function rOverview(c){
     </div></div>
   </div>`;
   c.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(b.dataset.j));
+  c.querySelectorAll('[data-cs]').forEach(b=>b.onclick=async()=>{S.scope=b.dataset.cs;localStorage.setItem('sd_scope',S.scope);paintScope();await loadScoped();go('draw');});
+  c.querySelectorAll('[data-cd2]').forEach(b=>b.onclick=async()=>{S.scope=b.dataset.cd2;localStorage.setItem('sd_scope',S.scope);paintScope();await loadScoped();go('draw');});
 }
 
 /* ---------- CONTESTS ---------- */
-function cstatus(x){
-  const now=Math.floor(Date.now()/1000),started=x.starts_at<=now,ended=x.ends_at<now;
-  if(x.is_active===1&&started&&!ended)return['ACTIVE','p-l',true];
-  if(ended)return['ENDED','p-h',false];
-  if(started)return['INACTIVE','p-w',false];
-  return['SCHEDULED','p-i',false];
-}
 function rContests(c){
-  c.innerHTML=`<div class="card"><div class="ch"><h3>${S.contests.length} contest${S.contests.length===1?'':'s'}</h3>
-    <span class="hi">multiple can be active at once</span><span style="flex:1"></span>
+  const m=cmap();
+  c.innerHTML=`<div class="note"><span class="i">🎟</span><div><b>Multiple contests can run at once.</b> Each has its own entry balance, ledger attribution, notifications and draw. Blank rule fields inherit <b>Settings</b>; fill one in to override for that contest only.</div></div>
+  <div class="card"><div class="ch"><h3>${S.contests.length} contest${S.contests.length===1?'':'s'}</h3>
+    <span class="hi">isolated projects</span><span style="flex:1"></span>
     <button class="btn bp bs" id="cnew">+ New contest</button></div>
-    ${S.contests.length?`<div class="tw"><table><thead><tr><th>Contest</th><th>Status</th><th>Window</th><th>Winners</th><th>Bonus wall</th><th></th></tr></thead><tbody>
-    ${S.contests.map((x,i)=>{const[lb,cl,on]=cstatus(x);return `<tr>
-      <td><span class="tt">${esc(x.title)}</span><div class="ti mono">${esc(x.id)}</div></td>
+    ${S.contests.length?`<div class="tw"><table><thead><tr><th>Contest</th><th>Status</th><th>Window</th><th>People</th><th>Entries</th><th>Revenue</th><th>Winners</th><th>Wall</th><th></th></tr></thead><tbody>
+    ${S.contests.map((x,i)=>{const[lb,cl,on]=cstatus(x);const s=m[x.id]||{};return `<tr>
+      <td><span class="tt">${esc(x.title)}</span><div class="ti mono">${esc(x.id)}${x.cover_image_url?' · 🖼':''}${OVERRIDES.some(k=>x[k[0]]!=null&&x[k[0]]!=='')?' · ⚙ overrides':''}</div></td>
       <td><span class="pl ${cl}">● ${lb}</span></td>
       <td style="color:var(--mu);white-space:nowrap">${dt(x.starts_at)} → ${dt(x.ends_at)}</td>
-      <td class="tn">${num(x.winners_count)}</td>
+      <td class="tn">${num(s.participants)}</td>
+      <td class="tn">${num(s.entries)}</td>
+      <td class="tn">${money(s.revenue)}</td>
+      <td class="tn">${num(s.winners)}/${num(x.winners_count)}${x.draw_run_at?'<div class="ti">drawn '+dt(x.draw_run_at)+'</div>':''}</td>
       <td>${x.show_offerwall!==0?'<span class="pl p-i">Shown</span>':'<span class="pl p-h">Hidden</span>'}</td>
       <td><div class="ra">
         <button class="ib" data-ce="${i}" title="Edit">✎</button>
         <button class="ib ${on?'d':'g'}" data-ct="${i}" title="${on?'Deactivate':'Activate'}">${on?'⏸':'▶'}</button>
-        <button class="ib d" data-cd="${i}" title="Delete">🗑</button>
+        <button class="ib" data-cv="${i}" title="Open on site">↗</button>
+        <button class="ib d" data-cdel="${i}" title="Delete">🗑</button>
       </div></td></tr>`;}).join('')}</tbody></table></div>`
     :`<div class="ey"><div class="big">🎟</div><h4>No contests yet</h4><p>Create your first giveaway — it appears on the public site the moment you activate it.</p><button class="btn bp" id="cnew2">+ Create contest</button></div>`}
   </div>`;
   const nb=$('cnew')||$('cnew2');if(nb)nb.onclick=()=>openContest(null);
   if($('cnew2'))$('cnew2').onclick=()=>openContest(null);
   c.querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>openContest(+b.dataset.ce));
+  c.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{const x=S.contests[+b.dataset.cv];window.open('https://getstackdeals.xyz/giveaway.html?id='+encodeURIComponent(x.id),'_blank','noopener');});
   c.querySelectorAll('[data-ct]').forEach(b=>b.onclick=async()=>{
     const x=S.contests[+b.dataset.ct],on=cstatus(x)[2];b.disabled=true;
     try{await api('/api/admin/contests/toggle',{method:'POST',body:JSON.stringify({id:x.id,is_active:on?0:1})});
-      x.is_active=on?0:1;counts();render();toast(x.title+(on?' deactivated':' activated'),'ok');}
+      x.is_active=on?0:1;counts();await loadAll();toast(x.title+(on?' deactivated':' activated'),'ok');}
     catch(e){toast(e.message,'err');b.disabled=false;}
   });
-  c.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{
-    const x=S.contests[+b.dataset.cd];
-    confirmM('Delete “'+x.title+'”?','The contest record is removed permanently. Entrants and points are untouched.',async()=>{
-      try{await api('/api/admin/contests/delete',{method:'POST',body:JSON.stringify({id:x.id})});
-        S.contests=S.contests.filter(y=>y.id!==x.id);counts();render();toast('Contest deleted','ok');}
-      catch(e){toast(e.message,'err');}
-    });
+  c.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{
+    const x=S.contests[+b.dataset.cdel];const s=cmap()[x.id]||{};
+    const doDel=async force=>{
+      try{
+        await api('/api/admin/contests/delete',{method:'POST',body:JSON.stringify(force?{id:x.id,force:true}:{id:x.id})});
+        S.contests=S.contests.filter(y=>y.id!==x.id);
+        if(S.scope===x.id){S.scope='';localStorage.setItem('sd_scope','');}
+        paintScope();await loadAll();toast('Contest deleted','ok');
+      }catch(e){
+        if(e.status===409){
+          confirmM('Force delete “'+x.title+'”?','It has '+num(s.participants)+' participant(s). The contest record is removed but their ledger rows and balances remain orphaned. Deactivating is safer.',()=>doDel(true));
+        }else toast(e.message,'err');
+      }
+    };
+    confirmM('Delete “'+x.title+'”?','The contest record is removed permanently. Entrants and points are untouched.',()=>doDel(false));
   });
 }
 function openContest(i){
-  const x=i===null?{id:'',title:'',prize_description:'',starts_at:0,ends_at:0,winners_count:1,show_offerwall:1,custom_instructions:'',custom_actions:'[]'}:S.contests[i];
+  const blank={id:'',title:'',prize_description:'',starts_at:0,ends_at:0,winners_count:1,show_offerwall:1,custom_instructions:'',custom_actions:'[]',cover_image_url:''};
+  OVERRIDES.forEach(([k])=>blank[k]=null);
+  const x=i===null?blank:S.contests[i];
   S.editing='contest:'+(i===null?'new':i);
   $('drt').textContent=i===null?'New contest':'Edit contest';
   let actions=[];try{actions=JSON.parse(x.custom_actions||'[]');}catch{}
+  const cov=x.cover_image_url||'';
   $('drb').innerHTML=`
   <div class="sect">Identity</div>
   <div class="fld"><label>Contest ID (lowercase, no spaces)</label><input class="inp mono" data-c="id" value="${esc(x.id)}" ${i!==null?'disabled':''} placeholder="summer-tech-drop" /></div>
   <div class="fld"><label>Title</label><input class="inp" data-c="title" value="${esc(x.title)}" /></div>
   <div class="fld"><label>Prize description</label><input class="inp" data-c="prize" value="${esc(x.prize_description)}" placeholder="$250 Amazon Gift Card" /></div>
+  <div class="fld"><label>Cover image URL (optional, https)</label>
+    <div class="urlrow"><input class="inp" data-c="cover" id="cimg" value="${esc(cov)}" placeholder="https://…/cover.jpg" /><button class="btn bg bs" id="copen">Open ↗</button></div>
+    <div class="ip" id="cprev">${isHttp(cov)?`<img src="${esc(cov)}" alt="" onerror="this.parentNode.innerHTML='<span class=no>Image failed to load</span>'" />`:'<span class="no">No cover — gradient used</span>'}</div>
+    <div style="font-size:11px;color:var(--dim);margin-top:7px">Shown behind a colour scrim on the contest hero and the entry stub. 1200×630 or 1600×900 works best.</div>
+  </div>
   <div class="sect">Schedule</div>
   <div class="f2">
     <div class="fld"><label>Starts</label><input class="inp" type="datetime-local" data-c="start" value="${toLocal(x.starts_at)}" /></div>
@@ -662,6 +778,11 @@ function openContest(i){
     <div class="fld"><label>Winners</label><input class="inp" type="number" min="1" data-c="winners" value="${x.winners_count||1}" /></div>
     <div class="fld"><label>&nbsp;</label><div class="tg" style="margin:0"><div class="g"><div class="t">Bonus wall</div><div class="d">Show offerwall tasks</div></div><div class="s2 ${x.show_offerwall!==0?'on':''}" data-c="ow"></div></div></div>
   </div>
+  <div class="sect">Rule overrides</div>
+  <p style="font-size:11.5px;color:var(--dim);margin-bottom:10px">Leave blank to inherit the global value shown in amber. Only filled fields override this contest.</p>
+  <div class="ovr">
+    ${OVERRIDES.map(([k,label])=>`<div class="fld"><label>${esc(label)}<em>${esc(S.settings[k]??'—')}</em></label><input class="inp" type="number" min="0" step="1" data-o="${k}" value="${x[k]==null?'':esc(x[k])}" placeholder="inherit" /></div>`).join('')}
+  </div>
   <div class="sect">How to enter</div>
   <div class="fld"><label>Custom instructions (HTML allowed, blank = default)</label><textarea class="inp" data-c="inst" rows="4">${esc(x.custom_instructions)}</textarea></div>
   <div class="sect">Custom bonus actions</div>
@@ -669,6 +790,9 @@ function openContest(i){
   <div id="acts">${actions.map(a=>actRow(a.title,a.link)).join('')}</div>
   <button class="btn bg bs" id="addact" style="margin-top:6px">+ Add action</button>`;
   $('drb').querySelector('[data-c="ow"]').onclick=e=>e.currentTarget.classList.toggle('on');
+  $('copen').onclick=()=>{const v=$('cimg').value.trim();if(!isHttp(v)){toast('Enter an https image URL first','err');return;}window.open(v,'_blank','noopener');};
+  $('cimg').oninput=e=>{const v=e.target.value.trim();
+    $('cprev').innerHTML=isHttp(v)?`<img src="${esc(v)}" alt="" onerror="this.parentNode.innerHTML='<span class=no>Image failed to load</span>'" />`:'<span class="no">No cover — gradient used</span>';};
   $('addact').onclick=()=>{$('acts').insertAdjacentHTML('beforeend',actRow('',''));bindAct();};
   bindAct();
   $('drs').textContent=i===null?'Create contest':'Save contest';
@@ -684,42 +808,74 @@ async function saveContest(){
   if(!g('id')||!g('title')){toast('ID and title are required','err');return;}
   if(!start||!end){toast('Start and end dates are required','err');return;}
   if(end<=start){toast('End must be after start','err');return;}
+  const cover=g('cover');
+  if(cover&&!isHttp(cover)){toast('Cover image must be an http(s) URL','err');return;}
   const body={id:g('id'),title:g('title'),prize_description:g('prize'),starts_at:start,ends_at:end,
     winners_count:Number(g('winners'))||1,custom_instructions:g('inst'),custom_actions:JSON.stringify(actions),
-    show_offerwall:$('drb').querySelector('[data-c="ow"]').classList.contains('on')?1:0};
+    show_offerwall:$('drb').querySelector('[data-c="ow"]').classList.contains('on')?1:0,
+    cover_image_url:cover||null};
+  $('drb').querySelectorAll('[data-o]').forEach(el=>{const v=el.value.trim();body[el.dataset.o]=v===''?null:Math.max(0,Math.round(Number(v)));});
   $('drs').disabled=true;
   try{
     await api('/api/admin/contests',{method:'POST',body:JSON.stringify(body)});
-    const r=await api('/api/admin/contests');S.contests=r.contests||[];
-    closeDW();counts();render();toast('Contest saved','ok');
+    closeDW();await loadAll();toast('Contest saved','ok');
   }catch(e){toast(e.message,'err');}finally{$('drs').disabled=false;}
 }
 
 /* ---------- DRAW ---------- */
 function rDraw(c){
-  const s=S.settings;
-  c.innerHTML=`<div class="note"><span class="i">🏆</span><div>Eligibility and the entry cap come from <b>Settings → Draw rules</b>. Currently: min <b>${s.draw_eligibility_min_offers??1}</b> offer(s), plus <b>${s.draw_eligibility_min_qrefs??1}</b> qualified referral(s) <i>or</i> <b>${s.draw_eligibility_alt_checkins??3}</b> check-ins. Cap ${s.draw_cap_enabled?'<b>'+num(s.draw_cap_max_entries)+'</b> entries per person':'disabled'}.</div></div>
-  <div class="card" style="margin-bottom:14px"><div class="ch"><h3>Run the draw</h3><span class="hi">weighted by entries, reversals swept first</span></div><div class="cb">
-    <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn bp" id="drun">Draw winners</button><button class="btn bg" id="dlist">Show drawn winners</button></div>
+  const now=Math.floor(Date.now()/1000);
+  if(!S.scope){
+    const list=S.contests.slice().sort((a,b)=>(b.is_active-a.is_active)||(a.ends_at-b.ends_at));
+    c.innerHTML=`<div class="note warn"><span class="i">🏆</span><div><b>Pick a contest to draw.</b> Draws are per-contest — each uses only that contest's entry balance and its own eligibility rules. Choose below or use the Contest selector in the top bar.</div></div>
+    <div class="card"><div class="ch"><h3>Choose a contest</h3><span class="hi">${list.length} available</span></div><div class="cb">
+      ${list.length?list.map(x=>{const[lb,cl]=cstatus(x);const s=cmap()[x.id]||{};
+        return `<div class="lr"><div class="g"><div class="t">${esc(x.title)}</div><div class="m mono">${esc(x.id)} · ${num(s.participants)} people · ${num(s.entries)} entries · ${x.draw_run_at?'drawn '+dt(x.draw_run_at):'not drawn'}</div></div>
+        <span class="pl ${cl}">${lb}</span><button class="btn bp bs" data-pick="${esc(x.id)}">Select</button></div>`;}).join(''):mini('No contests yet — create one first')}
+    </div></div>`;
+    c.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{S.scope=b.dataset.pick;localStorage.setItem('sd_scope',S.scope);paintScope();await loadScoped();render();});
+    return;
+  }
+  const x=cById(S.scope),cs=S.cstats;
+  if(!x){c.innerHTML=mini('Contest not found. Pick another in the top bar.');return;}
+  const R=(cs&&cs.rates)||S.settings;
+  const[lb,cl]=cstatus(x);
+  const ended=x.ends_at<now;
+  c.innerHTML=`
+  <div class="note"><span class="i">🏆</span><div>Drawing <b>${esc(x.title)}</b> only. Eligibility: min <b>${R.draw_eligibility_min_offers??1}</b> offer(s), plus <b>${R.draw_eligibility_min_qrefs??1}</b> qualified referral(s) <i>or</i> <b>${R.draw_eligibility_alt_checkins??3}</b> check-ins — all counted <b>within this contest</b>. Cap ${S.settings.draw_cap_enabled?'<b>'+num(R.draw_cap_max_entries)+'</b> entries per person':'disabled'}. ${OVERRIDES.some(([k])=>k.startsWith('draw_')&&x[k]!=null)?'<b style="color:var(--am2)">This contest overrides global draw rules.</b>':''}</div></div>
+  <div class="grid kpis" style="margin-bottom:14px">
+    ${kpi('Participants',num(cs?.participants),'joined this contest','var(--bl)')}
+    ${kpi('Entries',num(cs?.entries),'contest balance sum','var(--am)')}
+    ${kpi('Eligible now',num(cs?.eligible),'meet the rules above','var(--em)')}
+    ${kpi('Winners drawn',num(cs?.winners)+'/'+num(x.winners_count),x.draw_run_at?'last '+dt(x.draw_run_at):'not yet drawn','var(--vi)')}
+    ${kpi('Revenue',money(cs?.revenue),num(cs?.conversions)+' credited leads','var(--cy)')}
+  </div>
+  ${ended&&!x.draw_run_at?'<div class="note warn"><span class="i">⏰</span><div>This contest has ended and no draw has been run. Participants are waiting on results.</div></div>':''}
+  ${cs&&cs.eligible===0?'<div class="note bad"><span class="i">⚠</span><div><b>No eligible entrants under the current rules.</b> Lower the thresholds in this contest\'s Rule overrides, or wait for more activity.</div></div>':''}
+  <div class="card" style="margin-bottom:14px"><div class="ch"><h3>Run the draw</h3><span class="pl ${cl}">${lb}</span><span class="hi">weighted by contest entries</span><span style="flex:1"></span><button class="btn bg bs" id="dref">↻ Recount</button></div><div class="cb">
+    <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn bp" id="drun" ${cs&&cs.eligible===0?'disabled':''}>Draw ${num(x.winners_count)} winner(s)</button><button class="btn bg" id="dlist">Show drawn winners</button><button class="btn bg" id="dedit">Edit rules</button></div>
     <div id="dout" style="margin-top:14px"></div>
   </div></div>
-  <div class="card"><div class="ch"><h3>Winner history</h3><span class="hi">latest 100</span></div><div id="dhist">${S.winners?histHTML():mini('Load the drawn winners to see history')}</div></div>`;
-  $('drun').onclick=()=>confirmM('Run the weighted draw now?','Winners are selected from eligible entrants and recorded permanently for the active contest.',async()=>{
+  <div class="card"><div class="ch"><h3>Winner history</h3><span class="hi">${esc(x.title)}</span></div><div id="dhist">${S.winners?histHTML():mini('Load the drawn winners to see history')}</div></div>`;
+  $('dref').onclick=async()=>{await loadScoped();render();toast('Recounted','ok');};
+  $('dedit').onclick=()=>openContest(S.contests.findIndex(y=>y.id===x.id));
+  $('drun').onclick=()=>confirmM('Draw '+num(x.winners_count)+' winner(s) for “'+x.title+'”?','Winners are selected from eligible entrants of THIS contest only and recorded permanently. They are notified in-app and by email.',async()=>{
     $('dout').innerHTML='<div class="sk" style="height:60px"></div>';
     try{
-      const r=await api('/api/admin/draw',{method:'POST',body:'{}'});
+      const r=await api('/api/admin/draw',{method:'POST',body:JSON.stringify({campaign_id:x.id})});
       $('dout').innerHTML=`<div class="pl p-l" style="margin-bottom:9px">Drew ${r.winners.length} winner(s) for ${esc(r.campaign)}</div><div class="out">${r.winners.map(w=>esc(w.email)+' — '+num(w.points)+' entries').join('\n')}</div>`;
-      toast('Draw complete','ok');S.winners=null;
+      toast('Draw complete','ok');S.winners=null;await loadAll();
     }catch(e){$('dout').innerHTML=`<div class="lerr">${esc(e.message)}</div>`;}
   });
   $('dlist').onclick=async()=>{
-    try{const r=await api('/api/admin/winners');S.winners=r.winners||[];$('dhist').innerHTML=S.winners.length?histHTML():mini('No winners drawn yet');
-      $('dout').innerHTML=S.winners.length?`<div class="out">${S.winners.slice(0,20).map(w=>esc(w.email)+' — '+num(w.points)+' entries — '+esc(w.campaign_id)).join('\n')}</div>`:mini('No winners drawn yet');}
+    try{const r=await api('/api/admin/winners?campaign_id='+encodeURIComponent(x.id));S.winners=r.winners||[];
+      $('dhist').innerHTML=S.winners.length?histHTML():mini('No winners drawn yet for this contest');
+      $('dout').innerHTML=S.winners.length?`<div class="out">${S.winners.slice(0,20).map(w=>esc(w.email)+' — '+num(w.points)+' entries').join('\n')}</div>`:mini('No winners drawn yet');}
     catch(e){toast(e.message,'err');}
   };
 }
-const histHTML=()=>`<div class="tw" style="max-height:340px"><table><thead><tr><th>Email</th><th>Contest</th><th>Entries at draw</th><th>Drawn</th></tr></thead><tbody>
-${S.winners.map(w=>`<tr><td>${esc(w.email)}</td><td class="mono" style="font-size:11.5px">${esc(w.campaign_id)}</td><td class="tn">${num(w.points)}</td><td style="color:var(--mu)">${dtt(w.drawn_at)}</td></tr>`).join('')}</tbody></table></div>`;
+const histHTML=()=>(S.winners&&S.winners.length)?`<div class="tw" style="max-height:340px"><table><thead><tr><th>Email</th><th>Contest</th><th>Entries at draw</th><th>Drawn</th></tr></thead><tbody>
+${S.winners.map(w=>`<tr><td>${esc(w.email)}</td><td class="mono" style="font-size:11.5px">${esc(w.campaign_id)}</td><td class="tn">${num(w.points)}</td><td style="color:var(--mu)">${dtt(w.drawn_at)}</td></tr>`).join('')}</tbody></table></div>`:mini('No winners yet');
 
 /* ---------- OFFERWALL ---------- */
 function rOfferwall(c){
@@ -727,6 +883,7 @@ function rOfferwall(c){
   const rate=+(o.conversion_rate||0);
   c.innerHTML=`
   ${s.offerwall_kill_switch?'<div class="note warn"><span class="i">⏸</span><div><b>KILL SWITCH IS ON.</b> All offerwall crediting is halted. Turn it off in Settings → Networks to resume.</div></div>':''}
+  ${S.scope?`<div class="note"><span class="i">🎯</span><div>Scoped to <b>${esc(scopeName())}</b>. Clicks, conversions and revenue below belong to this contest only. Switch to “All contests” in the top bar for the platform view.</div></div>`:''}
   <div class="grid kpis" style="margin-bottom:14px">
     ${kpi('Clicks 24h',num(o.clicks_24h),'outbound to networks','var(--bl)')}
     ${kpi('Conversions 24h',num(o.conversions_24h),'credited leads','var(--em)')}
@@ -735,12 +892,14 @@ function rOfferwall(c){
     ${kpi('Click → conv',rate+'%',rate<1?'below 1% — check postbacks':'healthy','var(--vi)')}
   </div>
   ${rate<1&&(o.clicks_24h||0)>20?'<div class="note warn"><span class="i">⚠</span><div>Conversion rate under 1% with real click volume usually means a <b>broken postback URL</b> on one of the networks. Verify the callback configuration before spending more traffic.</div></div>':''}
-  <div class="card" style="margin-bottom:14px"><div class="ch"><h3>Reconciliation</h3><span class="hi">${num(o.pending_sync)} conversion(s) awaiting sync</span></div><div class="cb">
-    <button class="btn bp" id="orec">Replay unsynced conversions</button><div id="orecm" style="margin-top:11px;font-size:12.5px;color:var(--mu)"></div>
+  <div class="card" style="margin-bottom:14px"><div class="ch"><h3>Reconciliation &amp; integrity</h3><span class="hi">${num(o.pending_sync)} conversion(s) awaiting sync</span></div><div class="cb">
+    <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn bp" id="orec">Replay unsynced conversions</button><button class="btn bg" id="oreb">Rebuild contest balances</button></div>
+    <div style="font-size:11.5px;color:var(--dim);margin-top:9px">Rebuild recomputes every contest balance from the point ledger and re-syncs lifetime totals. Safe to run any time — the ledger is the source of truth.</div>
+    <div id="orecm" style="margin-top:11px;font-size:12.5px;color:var(--mu)"></div>
   </div></div>
   <div class="card"><div class="ch"><h3>Recent conversions</h3><span class="hi">newest first</span></div>
-    ${(o.recent||[]).length?`<div class="tw" style="max-height:400px"><table><thead><tr><th>Network</th><th>Offer</th><th>Payout</th><th>Entries</th><th>Status</th><th>Synced</th></tr></thead><tbody>
-    ${o.recent.map(r=>`<tr><td>${esc(r.network)}</td><td class="mono" style="font-size:11.5px">${esc(r.offer_id||'—')}</td><td class="tn">${money(r.payout_usd)}</td><td class="tn">${num(r.points_awarded)}</td>
+    ${(o.recent||[]).length?`<div class="tw" style="max-height:400px"><table><thead><tr><th>Contest</th><th>Network</th><th>Offer</th><th>Payout</th><th>Entries</th><th>Status</th><th>Synced</th></tr></thead><tbody>
+    ${o.recent.map(r=>`<tr><td class="mono" style="font-size:11px;color:var(--mu)">${esc(r.campaign_id||'legacy')}</td><td>${esc(r.network)}</td><td class="mono" style="font-size:11.5px">${esc(r.offer_id||'—')}</td><td class="tn">${money(r.payout_usd)}</td><td class="tn">${num(r.points_awarded)}</td>
       <td><span class="pl ${r.status==='credited'?'p-l':'p-w'}">${esc(r.status)}</span></td><td>${r.synced?'<span class="pl p-l">yes</span>':'<span class="pl p-e">NO</span>'}</td></tr>`).join('')}
     </tbody></table></div>`:mini('No conversions recorded yet')}
   </div>`;
@@ -748,9 +907,17 @@ function rOfferwall(c){
     $('orec').disabled=true;$('orecm').textContent='Replaying…';
     try{const r=await api('/api/admin/reconcile',{method:'POST',body:'{}'});
       $('orecm').innerHTML=`<span style="color:#6ee7b7">Credited ${r.credited}, skipped ${r.skipped}.</span>`;
-      toast('Reconciliation complete','ok');const h=await api('/api/admin/offerwall-health');S.ow=h;render();}
+      toast('Reconciliation complete','ok');await loadScoped();render();}
     catch(e){$('orecm').innerHTML=`<span style="color:#ffa8b8">${esc(e.message)}</span>`;$('orec').disabled=false;}
   };
+  $('oreb').onclick=()=>confirmM('Rebuild all contest balances?','Every campaign_entries row is recomputed from the point ledger, then lifetime totals are re-synced. No ledger rows are changed.',async()=>{
+    $('oreb').disabled=true;$('orecm').textContent='Rebuilding…';
+    try{const r=await api('/api/admin/rebuild-balances',{method:'POST',body:JSON.stringify(S.scope?{campaign_id:S.scope}:{})});
+      $('orecm').innerHTML=`<span style="color:#6ee7b7">Rebuilt ${r.balances_rebuilt} contest balance(s), synced ${r.entrant_totals_synced} lifetime total(s).</span>`;
+      toast('Balances rebuilt','ok');await loadAll();}
+    catch(e){$('orecm').innerHTML=`<span style="color:#ffa8b8">${esc(e.message)}</span>`;}
+    finally{$('oreb').disabled=false;}
+  });
 }
 
 /* ---------- DEALS ---------- */
@@ -1069,21 +1236,24 @@ function rDownloads(c){
   const open=S.reports.filter(r=>(r.status||'open')==='open').length;
   const optedIn=S.reports.filter(r=>+r.consent===1&&r.email).length;
   const srcCount=new Set(S.deals.map(srcOf)).size;
+  const q=S.scope?('?campaign_id='+encodeURIComponent(S.scope)):'';
   const ec=(i,col,t,d,p)=>`<div class="ec"><div class="ei" style="background:color-mix(in srgb,${col} 16%,transparent);color:${col}">${i}</div><h4>${t}</h4><p>${d}</p><button class="btn bg bw bs" data-dl="${p}">⭳ Download</button></div>`;
   c.innerHTML=`
+  ${S.scope?`<div class="note"><span class="i">🎯</span><div>Giveaway exports below are scoped to <b>${esc(scopeName())}</b>. Deals exports are unaffected — deals are not contest-specific.</div></div>`:''}
   <div class="card" style="margin-bottom:16px"><div class="ch"><h3>Deals engine</h3><span class="hi">performance, moderation and archives</span></div><div class="cb">
     <div class="grid eg">
       ${ec('▤','var(--am)','Deals performance','Every record with deal type, source domain, impressions, clicks, computed CTR, likes, flags, provenance and lock state. '+S.deals.length+' rows.','/api/admin/export/deals.csv')}
       ${ec('⚑','var(--vi)','Community reports','Reason, notes, email, marketing consent and resolution status joined to the deal and its source. '+S.reports.length+' rows.','/api/admin/export/reports.csv')}
       ${ec('◷','var(--rd)','Expired archive','Dead or hidden records only — historical trends without cluttering the live export. '+exp+' rows.','/api/admin/export/expired.csv')}
-      ${ec('{}','var(--bl)','Full JSON snapshot','Deals + reports + aggregates by category, source and deal type in one document. Best single artifact for an LLM.','/api/admin/export/snapshot.json')}
+      ${ec('{}','var(--bl)','Full JSON snapshot','Deals + reports + per-contest aggregates in one document. Best single artifact for an LLM.','/api/admin/export/snapshot.json')}
     </div></div></div>
-  <div class="card" style="margin-bottom:16px"><div class="ch"><h3>Giveaways &amp; revenue</h3><span class="hi">accounting, tax and archival records</span></div><div class="cb">
+  <div class="card" style="margin-bottom:16px"><div class="ch"><h3>Giveaways &amp; revenue</h3><span class="hi">${S.scope?'scoped to '+esc(scopeName()):'all contests'}</span></div><div class="cb">
     <div class="grid eg">
-      ${ec('👥','var(--em)','All entrants','Email, entries, referral code, referrer and verification timestamps.','/api/admin/export/entrants.csv')}
-      ${ec('🏆','var(--am)','Winners','Contest, winner email, entries at draw and draw timestamp.','/api/admin/export/winners.csv')}
-      ${ec('💰','var(--cy)','Conversions','Network, offer, payout USD, entries awarded and status — your revenue ledger.','/api/admin/export/conversions.csv')}
-      ${ec('📊','var(--vi)','Full point ledger','Every entry movement: signups, referrals, offers, streaks, reversals.','/api/admin/export/ledger.csv')}
+      ${ec('🎟','var(--em)','Contest entries','Per-contest balance for every participant: contest, email, entries, referrer and join time. The multi-contest ledger view.','/api/admin/export/contest-entries.csv'+q)}
+      ${ec('👥','var(--bl)','All entrants','Global identity: email, lifetime entries, referral code, referrer, verification and auth provider.','/api/admin/export/entrants.csv')}
+      ${ec('🏆','var(--am)','Winners','Contest, winner email, entries at draw and draw timestamp.','/api/admin/export/winners.csv'+q)}
+      ${ec('💰','var(--cy)','Conversions','Contest, network, offer, payout USD, entries awarded and status — your revenue ledger.','/api/admin/export/conversions.csv'+q)}
+      ${ec('📊','var(--vi)','Full point ledger','Every entry movement tagged with its contest: signups, check-ins, referrals, offers, streaks, reversals.','/api/admin/export/ledger.csv'+q)}
     </div></div></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))">
     <div class="card"><div class="ch"><h3>Copy as Markdown</h3><span class="hi">paste-ready for an LLM</span></div><div class="cb">
@@ -1130,7 +1300,9 @@ function rSettings(c){
     });
     html+='</div></div></div>';
   });
-  c.innerHTML=`<div class="note"><span class="i">⚙</span><div>Changes apply <b>immediately</b> to the live giveaway engine and offerwall. The kill switch halts all crediting instantly.</div></div>
+  const overridden=S.contests.filter(x=>OVERRIDES.some(([k])=>x[k]!=null&&x[k]!==''));
+  c.innerHTML=`<div class="note"><span class="i">⚙</span><div>These are <b>global defaults</b> and apply immediately. Any contest can override the point rates and draw rules on its own edit screen — overrides win over the values here.</div></div>
+  ${overridden.length?`<div class="note warn"><span class="i">🎯</span><div><b>${overridden.length} contest(s) currently override global values:</b> ${overridden.map(x=>esc(x.title)).join(', ')}. Editing a global value here will not change those contests.</div></div>`:''}
   ${html}<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button class="btn bp" id="ssave">Save all settings</button><span id="smsg" style="font-size:12.5px;color:var(--mu)"></span></div>`;
   c.querySelectorAll('[data-ty="bool"]').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
   $('ssave').onclick=async()=>{
@@ -1139,7 +1311,7 @@ function rSettings(c){
     $('ssave').disabled=true;$('smsg').textContent='Saving…';
     try{await api('/api/admin/settings',{method:'POST',body:JSON.stringify(upd)});
       const r=await api('/api/admin/settings');S.settings=r.data||{};
-      $('smsg').innerHTML='<span style="color:#6ee7b7">Saved — live immediately.</span>';toast('Settings saved','ok');render();}
+      $('smsg').innerHTML='<span style="color:#6ee7b7">Saved — live immediately.</span>';toast('Settings saved','ok');await loadScoped();render();}
     catch(e){$('smsg').innerHTML=`<span style="color:#ffa8b8">${esc(e.message)}</span>`;}
     finally{$('ssave').disabled=false;}
   };
