@@ -14,8 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   STACKDEALS FINDS — self-contained. No CDN. No webfont. No external CSS.
-   Palette and card geometry preserved exactly from the original Deals hub.
+   STACKDEALS FINDS — self-contained. No CDN. No webfont. No external CSS/JS.
+   Card geometry and palette preserved exactly from the original Deals hub.
    Class selectors only — no bare element rule can override a component.
    ========================================================================== */
 :root{
@@ -27,7 +27,7 @@
   --amber-50:#fffbeb;--amber-100:#fef3c7;--amber-200:#fde68a;--amber-300:#fcd34d;
   --amber-400:#fbbf24;--amber-500:#f59e0b;--amber-700:#b45309;--amber-800:#92400e;
   --emerald-50:#ecfdf5;--emerald-100:#d1fae5;--emerald-200:#a7f3d0;
-  --emerald-600:#059669;--emerald-700:#047857;
+  --emerald-600:#059669;--emerald-700:#047857;--emerald-800:#065f46;
   --green-50:#f0fdf4;--green-200:#bbf7d0;--green-600:#16a34a;--green-800:#166534;
   --red-50:#fef2f2;--red-100:#fee2e2;--red-200:#fecaca;--red-600:#dc2626;--red-800:#991b1b;
   --rose-50:#fff1f2;--rose-300:#fda4af;--rose-600:#e11d48;--rose-700:#be123c;
@@ -94,8 +94,6 @@ button{cursor:pointer;background:none;border:none}
 .nav-links a:hover{color:var(--blue-600)}
 .nav-links a.on{color:var(--blue-600)}
 .nav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:var(--blue-600);border-radius:2px}
-.nav-soon{font-size:9px;font-weight:800;text-transform:uppercase;background:var(--slate-100);
-  border:1px solid var(--slate-200);color:var(--slate-400);padding:1px 6px;border-radius:999px;margin-left:5px}
 .nav-right{display:flex;align-items:center;gap:10px;justify-self:end;flex:0 0 auto}
 
 .beacon{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
@@ -340,6 +338,8 @@ button{cursor:pointer;background:none;border:none}
 .state h4{font-size:15px;font-weight:700;color:var(--slate-700);margin-bottom:6px}
 .state p{font-size:13px;margin-bottom:16px}
 .state.err h4{color:var(--red-800)}
+.state code{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;
+  background:var(--slate-100);border:1px solid var(--slate-200);padding:2px 6px;border-radius:4px;color:var(--slate-600)}
 .spin{width:32px;height:32px;border-radius:999px;border:4px solid var(--slate-200);
   border-top-color:var(--blue-600);animation:spin 1s linear infinite;margin:0 auto 16px}
 .spin.sm{width:16px;height:16px;border-width:2px;margin:0}
@@ -431,8 +431,6 @@ button{cursor:pointer;background:none;border:none}
 .toast.ok{background:var(--emerald-700)}
 .toast.err{background:#b91c1c}
 .toast.gold{background:var(--amber-700)}
-.offline{background:var(--amber-50);border-bottom:1px solid var(--amber-200);color:var(--amber-800);
-  font-size:12px;font-weight:700;text-align:center;padding:7px 14px}
 
 /* ---------------- responsive ---------------- */
 @media(max-width:1279px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -443,7 +441,6 @@ button{cursor:pointer;background:none;border:none}
   body{padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
   .beacon-txt{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nav-in{grid-template-columns:auto 1fr auto}
   .filters{flex-direction:column;align-items:stretch}
   .tools{flex-wrap:nowrap}
 }
@@ -599,9 +596,9 @@ button{cursor:pointer;background:none;border:none}
      CONFIG
      ====================================================================== */
   var DEALS_API = 'https://api2.getstackdeals.xyz';
-  var MAIN_API  = '/api';                 // main worker, same origin on apex
-  var HOME      = 'https://getstackdeals.xyz';
+  var MAIN_API  = '/api';
   var PAGE_SIZE = 24;
+  var FETCH_MS  = 12000;
 
   var TYPE_CHIP  = { code:'Code', coupon:'Coupon', sns:'S&S', drop:'Price drop' };
   var TYPE_LABEL = { code:'Promo code', coupon:'Coupon', sns:'Subscribe & Save', drop:'Price drop' };
@@ -638,12 +635,25 @@ button{cursor:pointer;background:none;border:none}
   function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-num(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
   function leftText(ts){var l=num(ts)-Math.floor(Date.now()/1000);if(l<=0)return'closed';var d=Math.floor(l/86400);if(d>=1)return d+'d left';var h=Math.floor(l/3600);return h>=1?h+'h left':Math.max(1,Math.floor(l/60))+'m left';}
   function debounce(fn,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){fn.apply(c,a);},ms);};}
+  function each(list,fn){Array.prototype.forEach.call(list||[],fn);}
   var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
 
   async function jfetch(url,opts){
+    var o={},k;
+    for(k in (opts||{})){ if(Object.prototype.hasOwnProperty.call(opts,k))o[k]=opts[k]; }
+    var ctrl=null,timer=null;
+    if(typeof AbortController!=='undefined'){
+      ctrl=new AbortController();o.signal=ctrl.signal;
+      timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},FETCH_MS);
+    }
     var r;
-    try{ r=await fetch(url,opts||{}); }
-    catch(e){ return {ok:false,error:'Cannot reach the server. Check your connection.',_net:true}; }
+    try{ r=await fetch(url,o); }
+    catch(e){
+      if(timer)clearTimeout(timer);
+      var aborted=ctrl&&ctrl.signal&&ctrl.signal.aborted;
+      return {ok:false,error:aborted?'The server took too long to respond.':'Cannot reach the server. Check your connection.',_net:true};
+    }
+    if(timer)clearTimeout(timer);
     var t=''; try{ t=await r.text(); }catch(e){}
     try{ var d=JSON.parse(t); if(d&&typeof d==='object')return d; return {ok:false,error:'Unexpected response ('+r.status+')'}; }
     catch(e){ return {ok:false,error:'Server error ('+r.status+')'}; }
@@ -670,7 +680,7 @@ button{cursor:pointer;background:none;border:none}
      TOASTS
      ====================================================================== */
   function toast(msg,kind,ms){
-    var host=$('toasts');
+    var host=$('toasts'); if(!host)return;
     var el=document.createElement('div');
     el.className='toast'+(kind?' '+kind:'');
     el.textContent=String(msg);
@@ -678,6 +688,24 @@ button{cursor:pointer;background:none;border:none}
     requestAnimationFrame(function(){el.classList.add('in');});
     setTimeout(function(){el.classList.remove('in');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},260);},Math.max(1700,num(ms)||3200));
     while(host.children.length>3)host.removeChild(host.firstChild);
+  }
+
+  /* ======================================================================
+     FATAL STATE — a failure can never present as a frozen spinner
+     ====================================================================== */
+  function fatal(where,err){
+    try{ console.error('[finds:'+where+']',err); }catch(e){}
+    var g=$('grid'); if(!g)return;
+    g.innerHTML='<div class="state err"><h4>Something went wrong loading deals</h4>'+
+      '<p>'+esc((err&&err.message)||String(err||'Unknown error'))+'</p>'+
+      '<button class="btn" id="fatalRetry">Try again</button></div>';
+    var u=$('updated'); if(u)u.textContent='Error';
+    var mw=$('moreWrap'); if(mw)mw.classList.add('hide');
+    var b=$('fatalRetry');
+    if(b)b.addEventListener('click',function(){
+      g.innerHTML='<div class="state"><div class="spin"></div><h4>Curating today\'s best deals…</h4></div>';
+      safeFetch();
+    });
   }
 
   /* ======================================================================
@@ -690,7 +718,7 @@ button{cursor:pointer;background:none;border:none}
     $('shB').innerHTML=html;
     S.sheetClose=typeof onClose==='function'?onClose:null;
     $('shScrim').classList.add('on');$('sheet').classList.add('on');S.sheet=true;lock();
-    if(typeof onMount==='function'){try{onMount($('shB'));}catch(e){}}
+    if(typeof onMount==='function'){try{onMount($('shB'));}catch(e){fatal('sheet-mount',e);}}
     setTimeout(function(){
       var f=$('sheet').querySelector('input,select,textarea,button:not(.sh-x),a[href]');
       if(f)f.focus();else $('shX').focus();
@@ -734,7 +762,7 @@ button{cursor:pointer;background:none;border:none}
     }catch(e){}
   }
   function paintIdentity(){
-    var slot=$('identity');
+    var slot=$('identity'); if(!slot)return;
     if(S.session&&S.me){
       slot.innerHTML='<a class="pill" id="pill" href="/giveaway.html" title="Your entries">🎟️ <b>'+fmt(S.points)+'</b></a>'+
         '<button class="bell" id="bell" aria-label="Notifications">'+ICON.bell+(S.unread>0?'<span class="bell-n">'+num(S.unread)+'</span>':'')+'</button>';
@@ -753,7 +781,8 @@ button{cursor:pointer;background:none;border:none}
     S.loadingMe=false;S.lastMe=Date.now();
     if(res&&res._net)return;
     if(!res||!res.ok||!res.me){
-      store.del('sd_session');S.session=null;S.me=null;S.unread=0;S.points=0;badge(0);closePanel();paintIdentity();return;
+      store.del('sd_session');S.session=null;S.me=null;S.unread=0;S.points=0;
+      badge(0);closePanel();paintIdentity();paintDrawer();paintBar();return;
     }
     var prev=S.points;
     S.me=res.me;S.unread=num(res.unread_notifications);
@@ -776,41 +805,43 @@ button{cursor:pointer;background:none;border:none}
     paintBeacon();paintAnn();paintBar();paintDrawer();
   }
   function paintBeacon(){
-    var el=$('beacon'),t=$('beaconTxt');
-    if(!S.campLoaded){el.className='beacon loading';t.textContent='…';return;}
+    var el=$('beacon'),t=$('beaconTxt'); if(!el||!t)return;
+    if(!S.campLoaded){el.className='beacon loading';t.textContent='…';el.title='Checking giveaways';return;}
     if(!S.campaigns.length){el.className='beacon off';t.textContent='Soon';el.title='No giveaway open right now';return;}
     el.className='beacon';
     t.textContent=S.campaigns.length>1?S.campaigns.length+' live':'Live';
     el.title=S.campaigns.length+' giveaway'+(S.campaigns.length===1?'':'s')+' accepting entries';
   }
   function paintAnn(){
-    var slot=$('annSlot');
+    var slot=$('annSlot'); if(!slot)return;
     if(store.get('sd_ann_hidden')==='1'){slot.innerHTML='';return;}
     var c=S.primary;
-    /* Admin-editable later: replace this text with a settings value. */
     var txt = c
       ? '🎁 <strong>'+esc(c.title)+'</strong> — '+esc(c.prize_description||'free to enter')
-      : '🎁 <strong>$250 Amazon Gift Card Giveaway</strong> — free to enter, no purchase necessary';
+      : '🎁 <strong>Free Amazon Gift Card Giveaway</strong> — no purchase necessary';
     var href = c ? '/giveaway.html?id='+encodeURIComponent(c.id) : '/giveaway.html';
     slot.innerHTML='<div class="ann"><span class="ann-txt">'+txt+'</span>'+
       '<a class="ann-cta" href="'+esc(href)+'">Enter free →</a>'+
       '<button class="ann-x" id="annX" aria-label="Dismiss">✕</button></div>';
-    $('annX').addEventListener('click',function(){store.set('sd_ann_hidden','1');slot.innerHTML='';});
+    var x=$('annX');
+    if(x)x.addEventListener('click',function(){store.set('sd_ann_hidden','1');slot.innerHTML='';});
   }
   function paintBar(){
-    var c=S.primary;
-    if(!c){$('bar').classList.add('away');return;}
+    var c=S.primary,bar=$('bar'); if(!bar)return;
+    if(!c){bar.classList.add('away');return;}
     $('barT').textContent=c.title;
     $('barS').textContent=leftText(c.ends_at)+' · free entry';
-    $('barB').textContent=S.session?'My entries':'Enter free';
-    $('barB').onclick=function(){location.href='/giveaway.html?id='+encodeURIComponent(c.id);};
-    $('bar').classList.toggle('away',S.barAway);
+    var b=$('barB');
+    b.textContent=S.session?'My entries':'Enter free';
+    b.onclick=function(){location.href='/giveaway.html?id='+encodeURIComponent(c.id);};
+    bar.classList.toggle('away',S.barAway);
   }
 
   /* ======================================================================
      DRAWER
      ====================================================================== */
   function paintDrawer(){
+    var box=$('drawerIn'); if(!box)return;
     var h='';
     h+='<a class="drow" href="/"><span class="drow-ic">🏠</span><span class="drow-g">Home<small>StackDeals reception</small></span><span class="drow-ar">›</span></a>';
     h+='<a class="drow" href="/giveaway.html"><span class="drow-ic">🎁</span><span class="drow-g">Giveaways<small>Free to enter</small></span><span class="drow-ar">›</span></a>';
@@ -828,13 +859,13 @@ button{cursor:pointer;background:none;border:none}
       '<a class="drow" href="/privacy.html"><span class="drow-ic">🔒</span><span class="drow-g">Privacy<small>Your data</small></span></a>'+
       '<a class="drow" href="/contact.html"><span class="drow-ic">✉️</span><span class="drow-g">Contact support<small>Reply in 24–48h</small></span></a>';
     if(S.session)h+='<button class="share-alt" id="dOut" style="margin-top:12px">Sign out</button>';
-    $('drawerIn').innerHTML=h;
+    box.innerHTML=h;
     var ib=$('dInbox'); if(ib)ib.addEventListener('click',function(){setDrawer(false);setTimeout(openPanel,200);});
     var ob=$('dOut'); if(ob)ob.addEventListener('click',function(){
       setDrawer(false);store.del('sd_session');S.session=null;S.me=null;S.unread=0;S.points=0;
       badge(0);closePanel();paintIdentity();paintDrawer();paintBar();toast('Signed out.','ok');
     });
-    Array.prototype.forEach.call($('drawerIn').querySelectorAll('a'),function(a){a.addEventListener('click',function(){setDrawer(false);});});
+    each(box.querySelectorAll('a'),function(a){a.addEventListener('click',function(){setDrawer(false);});});
   }
   function setDrawer(open){
     S.drawer=!!open;
@@ -852,7 +883,7 @@ button{cursor:pointer;background:none;border:none}
      NOTIFICATION PANEL
      ====================================================================== */
   function placePanel(){
-    var p=$('panel');
+    var p=$('panel'); if(!p)return;
     if(window.innerWidth<=1023){p.classList.add('sheet');p.style.top='';p.style.right='';return;}
     p.classList.remove('sheet');
     var b=$('bell');
@@ -889,12 +920,13 @@ button{cursor:pointer;background:none;border:none}
     if(S.unread>0)markAll(true);
   }
   function renderNotifs(){
+    var body=$('panelB'); if(!body)return;
     var list=S.notifs||[];
     if(!list.length){
-      $('panelB').innerHTML='<div class="panel-empty"><span class="big">🔔</span><h4>All quiet for now</h4><p>Check in daily or finish a bonus task and your updates will land here.</p></div>';
+      body.innerHTML='<div class="panel-empty"><span class="big">🔔</span><h4>All quiet for now</h4><p>Check in daily or finish a bonus task and your updates will land here.</p></div>';
       return;
     }
-    $('panelB').innerHTML=list.map(function(n){
+    body.innerHTML=list.map(function(n){
       var m=NT[n.type]||{i:'🔔',c:'blue'},cn='';
       if(n.campaign_id){
         var hit=S.campaigns.filter(function(c){return c.id===n.campaign_id;})[0];
@@ -959,6 +991,7 @@ button{cursor:pointer;background:none;border:none}
     if(dateStr){
       var e=new Date(dateStr),now=new Date();
       var days=Math.ceil((e-now)/86400000);
+      if(isNaN(days))return hint||'';
       if(days<0)return'Expired';
       if(days===0)return'Ends today';
       if(days===1)return'Ends tomorrow';
@@ -969,31 +1002,43 @@ button{cursor:pointer;background:none;border:none}
   }
   function cleanBlurb(b){return String(b||'').replace(/\s*•\s*[\d.,]+k?\+\s*bought last month/gi,'').replace(/\s*•\s*$/,'').trim();}
   function filtersActive(){return S.cat!=='All'||S.type!=='all'||!!S.badge||!!S.q||S.sort!=='featured';}
+  function dealUrl(d){var u=d.clean_amazon_url||d.source_url;return isHttp(u)?String(u):'';}
 
   /* ======================================================================
      FETCH + FILTER + RENDER
      ====================================================================== */
+  async function safeFetch(){
+    try{ await fetchDeals(); }
+    catch(err){ fatal('fetch',err); }
+  }
   async function fetchDeals(){
     var res=await dealsApi('/api/deals/public');
     if(!res||!res.ok||!Array.isArray(res.deals)){
       $('grid').innerHTML='<div class="state err"><h4>Could not load deals</h4><p>'+esc((res&&res.error)||'Check your connection and try again.')+'</p><button class="btn" id="retry">Try again</button></div>';
       $('updated').textContent='Connection error';
-      var r=$('retry'); if(r)r.addEventListener('click',function(){
+      $('moreWrap').classList.add('hide');
+      var r=$('retry');
+      if(r)r.addEventListener('click',function(){
         $('grid').innerHTML='<div class="state"><div class="spin"></div><h4>Curating today\'s best deals…</h4></div>';
-        fetchDeals();
+        $('updated').textContent='Loading deals…';
+        safeFetch();
       });
       return;
     }
     S.deals=res.deals; S.byId.clear();
     S.deals.forEach(function(d){S.byId.set(String(d.id),d);});
     var t=new Date(res.updated_at);
-    S.updated=isNaN(t)?'just now':t.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    renderCats(); applyFilters(true); highlightFromHash();
+    S.updated=isNaN(t.getTime())?'just now':t.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    renderCats();
+    applyFilters(true);
+    highlightFromHash();
   }
 
   function renderCats(){
     var box=$('cats');
-    var cats=Array.from(new Set(S.deals.map(function(d){return d.category;}).filter(Boolean))).sort();
+    var seen={},cats=[];
+    S.deals.forEach(function(d){ if(d.category&&!seen[d.category]){seen[d.category]=1;cats.push(d.category);} });
+    cats.sort();
     box.innerHTML='<button class="cat'+(S.cat==='All'?' on':'')+'" data-cat="All">All Deals</button>'+
       cats.map(function(c){return '<button class="cat'+(S.cat===c?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
   }
@@ -1003,10 +1048,10 @@ button{cursor:pointer;background:none;border:none}
     }).join('');
   }
   function syncControls(){
-    Array.prototype.forEach.call($('cats').querySelectorAll('.cat'),function(b){b.classList.toggle('on',b.dataset.cat===S.cat);});
-    Array.prototype.forEach.call($('badges').querySelectorAll('[data-badge]),'.length?[]:[]),function(){});
-    Array.prototype.forEach.call($('badges').querySelectorAll('[data-badge]'),function(b){b.classList.toggle('on',b.dataset.badge===S.badge);});
-    $('type').value=S.type; $('sort').value=S.sort;
+    each($('cats').querySelectorAll('.cat'),function(b){b.classList.toggle('on',b.dataset.cat===S.cat);});
+    each($('badges').querySelectorAll('[data-badge]'),function(b){b.classList.toggle('on',b.dataset.badge===S.badge);});
+    $('type').value=S.type;
+    $('sort').value=S.sort;
     $('clear').classList.toggle('hide',!filtersActive());
   }
 
@@ -1042,8 +1087,8 @@ button{cursor:pointer;background:none;border:none}
 
   function renderGrid(reset){
     var grid=$('grid');
-    if(S.impObs)S.impObs.disconnect();
     if(reset){
+      if(S.impObs)S.impObs.disconnect();
       grid.innerHTML='';
       if(!S.filtered.length){
         grid.innerHTML='<div class="state"><h4>No deals match these filters</h4><p>Try a different type, badge or category.</p><button class="clear" id="clear2" style="margin:0 auto">✕ Clear filters</button></div>';
@@ -1062,19 +1107,21 @@ button{cursor:pointer;background:none;border:none}
     var shown=Math.min(S.page*PAGE_SIZE,S.filtered.length);
     $('moreWrap').classList.toggle('hide',shown>=S.filtered.length);
     $('more').textContent='Load more deals ('+(S.filtered.length-shown)+' left)';
-    wireCards();
+    wireImages();
     observeImpressions();
   }
 
   function cardHTML(d){
     var id=String(d.id), eid=esc(id);
-    var url=esc(isHttp(d.clean_amazon_url||d.source_url)?(d.clean_amazon_url||d.source_url):'#');
-    var dead=num(d.is_dead)===1, reports=num(d.dead_reports);
+    var link=dealUrl(d);
+    var url=esc(link||'#');
+    var dead=num(d.is_dead)===1||!link, reports=num(d.dead_reports);
     var sale=money(d.sale_price), reg=money(d.regular_price);
     var sv=savedOf(d), saved=sv>0?money(sv):'';
     var pct=num(d.discount_pct)>0?Math.round(d.discount_pct)+'% OFF':'';
     var right='';
-    if(dead)right='<span class="tag-right dead">Expired</span>';
+    if(num(d.is_dead)===1)right='<span class="tag-right dead">Expired</span>';
+    else if(!link)right='<span class="tag-right dead">No link</span>';
     else if(reports>0)right='<span class="tag-right reports" title="'+reports+' community report(s)">⚠ '+reports+'</span>';
     else if(d.badge)right='<span class="tag-right badge">'+esc(d.badge)+'</span>';
     var img=safeImg(d.image_url), backup=safeImg(d.image_backup);
@@ -1093,14 +1140,15 @@ button{cursor:pointer;background:none;border:none}
       box='<div class="couponbox"><span>🎟️ '+esc(d.clip_coupon_text)+'</span></div>';
     }
     var cta = dead
-      ? '<div class="cta dead">Deal Expired</div>'
+      ? '<div class="cta dead">'+(link?'Deal Expired':'Link unavailable')+'</div>'
       : '<a href="'+url+'" target="_blank" rel="nofollow sponsored noopener noreferrer" data-act="cta" class="cta">Get Deal on Amazon</a>';
+    var titleEl = dead
+      ? '<div class="card-title"><h3>'+esc(shortTitle(d.title))+'</h3></div>'
+      : '<a href="'+url+'" target="_blank" rel="nofollow sponsored noopener noreferrer" data-act="cta" class="card-title"><h3>'+esc(shortTitle(d.title))+'</h3></a>';
     var liked=S.voted.has(id);
     return '<article class="card" data-id="'+eid+'" id="deal-'+eid+'">'+
       '<div class="card-media"><span class="tag-cat">'+esc(d.category||'Deal')+'</span>'+right+media+'</div>'+
-      '<div class="card-body">'+
-        '<a href="'+url+'" target="_blank" rel="nofollow sponsored noopener noreferrer" data-act="cta" class="card-title"><h3>'+esc(shortTitle(d.title))+'</h3></a>'+
-        meta+
+      '<div class="card-body">'+titleEl+meta+
         '<div class="card-price"><span class="price-now">'+(sale||'See price')+'</span>'+
           (reg?'<span class="price-was">'+reg+'</span>':'')+
           (saved?'<span class="price-save">Save '+saved+'</span>':'')+
@@ -1116,8 +1164,8 @@ button{cursor:pointer;background:none;border:none}
       '</div></article>';
   }
 
-  function wireCards(){
-    Array.prototype.forEach.call($('grid').querySelectorAll('.card-media img'),function(img){
+  function wireImages(){
+    each($('grid').querySelectorAll('.card-media img'),function(img){
       if(img.dataset.wired)return; img.dataset.wired='1';
       img.addEventListener('error',function(){
         var b=img.dataset.backup;
@@ -1136,19 +1184,17 @@ button{cursor:pointer;background:none;border:none}
           if(!e.isIntersecting)return;
           var id=e.target.dataset.id;
           if(id&&!S.seen.has(id)){S.seen.add(id);beacon({deal_id:id,type:'impression'});}
-          S.impObs.unobserve(e.target);
+          if(S.impObs)S.impObs.unobserve(e.target);
         });
       },{threshold:.5});
     }
-    Array.prototype.forEach.call($('grid').querySelectorAll('.card[data-id]'),function(el){
+    each($('grid').querySelectorAll('.card[data-id]'),function(el){
       if(!S.seen.has(el.dataset.id))S.impObs.observe(el);
     });
   }
   function beacon(payload){
     var data=JSON.stringify(payload),url=DEALS_API+'/api/analytics';
-    try{
-      if(navigator.sendBeacon){navigator.sendBeacon(url,data);return;}
-    }catch(e){}
+    try{ if(navigator.sendBeacon){navigator.sendBeacon(url,data);return;} }catch(e){}
     fetch(url,{method:'POST',body:data,keepalive:true}).catch(function(){});
   }
 
@@ -1206,8 +1252,8 @@ button{cursor:pointer;background:none;border:none}
     if(d.merchant)facts.push('Sold by: '+d.merchant);
     if(d.source_site)facts.push('Sourced from: '+d.source_site);
     if(facts.length)h+='<ul class="dt-facts">'+facts.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';
-    var url=isHttp(d.clean_amazon_url||d.source_url)?(d.clean_amazon_url||d.source_url):'';
-    if(url&&num(d.is_dead)!==1)h+='<a class="btn full" style="margin-top:16px" href="'+esc(url)+'" target="_blank" rel="nofollow sponsored noopener noreferrer">Get Deal on Amazon</a>';
+    var link=dealUrl(d);
+    if(link&&num(d.is_dead)!==1)h+='<a class="btn full" style="margin-top:16px" href="'+esc(link)+'" target="_blank" rel="nofollow sponsored noopener noreferrer">Get Deal on Amazon</a>';
     openSheet('Deal details',h);
   }
   function openShare(id){
@@ -1219,10 +1265,10 @@ button{cursor:pointer;background:none;border:none}
       '<button class="share-alt" id="shAnchor">Copy in-page link instead (jumps to this card)</button>',
       function(){
         var inp=$('shUrl'); inp.select();
-        copyText(url).then(function(ok){ if(ok){$('shCopy').textContent='Copied ✓';setTimeout(function(){var b=$('shCopy');if(b)b.textContent='Copy';},2000);} });
+        copyText(url).then(function(ok){ if(ok){var b=$('shCopy');if(b){b.textContent='Copied ✓';setTimeout(function(){var x=$('shCopy');if(x)x.textContent='Copy';},2000);}} });
         $('shCopy').addEventListener('click',async function(){
           var ok=await copyText(url);
-          if(ok){$('shCopy').textContent='Copied ✓';toast('Share link copied!');setTimeout(function(){var b=$('shCopy');if(b)b.textContent='Copy';},2000);}
+          if(ok){$('shCopy').textContent='Copied ✓';toast('Share link copied!');setTimeout(function(){var x=$('shCopy');if(x)x.textContent='Copy';},2000);}
           else toast('Failed to copy.','err');
         });
         $('shAnchor').addEventListener('click',async function(){
@@ -1275,7 +1321,7 @@ button{cursor:pointer;background:none;border:none}
           if(res&&res.ok){
             store.set('sd_report_'+id,String(Date.now()));
             var deal=S.byId.get(id);
-            if(deal){deal.dead_reports=num(deal.dead_reports)+1;}
+            if(deal)deal.dead_reports=num(deal.dead_reports)+1;
             $('shB').innerHTML='<div class="msg ok">✅ Thank you! Your report has been recorded.'+
               (consent?' We\'ll email you when it\'s fixed.':'')+'</div>'+
               '<p style="font-size:12.5px;color:var(--slate-500);line-height:1.6">Deals show a warning badge after the first report and are hidden once three shoppers flag them. You just protected everyone else.</p>'+
@@ -1296,10 +1342,15 @@ button{cursor:pointer;background:none;border:none}
   $('grid').addEventListener('click',function(e){
     var el=e.target.closest('[data-act]'); if(!el)return;
     var act=el.dataset.act;
+    if(act==='type'){
+      e.preventDefault();
+      S.type=S.type===el.dataset.type?'all':el.dataset.type;
+      applyFilters(true);
+      toast(S.type==='all'?'Type filter cleared':'Showing '+TYPE_LABEL[S.type]+' deals');
+      return;
+    }
     var card=e.target.closest('.card[data-id]');
     var id=card?card.dataset.id:'';
-    if(act==='type'){e.preventDefault();S.type=S.type===el.dataset.type?'all':el.dataset.type;applyFilters(true);
-      toast(S.type==='all'?'Type filter cleared':'Showing '+TYPE_LABEL[S.type]+' deals');return;}
     if(!id)return;
     if(act==='cta'){beacon({deal_id:id,type:'click'});return;}
     if(act==='copy'){e.preventDefault();doCopy(el);return;}
@@ -1323,15 +1374,23 @@ button{cursor:pointer;background:none;border:none}
   $('more').addEventListener('click',function(){renderGrid(false);});
 
   /* ======================================================================
-     HASH HIGHLIGHT
+     HASH HIGHLIGHT — bounded, cannot loop forever
      ====================================================================== */
   function highlightFromHash(){
     var m=/^#deal-(.+)$/.exec(location.hash);
     if(!m)return;
-    var id=decodeURIComponent(m[1]);
-    var idx=S.filtered.findIndex(function(d){return String(d.id)===id;});
+    var id;
+    try{ id=decodeURIComponent(m[1]); }catch(e){ id=m[1]; }
+    var idx=-1;
+    for(var i=0;i<S.filtered.length;i++){ if(String(S.filtered[i].id)===id){idx=i;break;} }
     if(idx<0)return;
-    while(S.page*PAGE_SIZE<=idx)renderGrid(false);
+    var need=Math.floor(idx/PAGE_SIZE)+1, guard=0;
+    while(S.page<need&&guard<400){
+      var before=S.page;
+      renderGrid(false);
+      guard++;
+      if(S.page===before)break;
+    }
     var el=document.getElementById('deal-'+id);
     if(!el)return;
     setTimeout(function(){
@@ -1340,7 +1399,7 @@ button{cursor:pointer;background:none;border:none}
       setTimeout(function(){el.classList.remove('hi');},2100);
     },260);
   }
-  window.addEventListener('hashchange',highlightFromHash);
+  window.addEventListener('hashchange',function(){try{highlightFromHash();}catch(e){fatal('hash',e);}});
 
   /* ======================================================================
      OBSERVERS · LOOPS · KEYS
@@ -1354,10 +1413,13 @@ button{cursor:pointer;background:none;border:none}
       });
     },{rootMargin:'320px'});
     S.sentObs.observe($('sentinel'));
-    S.footObs=new IntersectionObserver(function(en){
-      en.forEach(function(e){S.barAway=e.isIntersecting;$('bar').classList.toggle('away',S.barAway);});
-    },{threshold:.05});
-    S.footObs.observe(document.querySelector('.foot'));
+    var foot=document.querySelector('.foot');
+    if(foot){
+      S.footObs=new IntersectionObserver(function(en){
+        en.forEach(function(e){S.barAway=e.isIntersecting;$('bar').classList.toggle('away',S.barAway);});
+      },{threshold:.05});
+      S.footObs.observe(foot);
+    }
   }
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;
@@ -1380,21 +1442,22 @@ button{cursor:pointer;background:none;border:none}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.session)refreshMe(true);});
   window.addEventListener('focus',function(){if(S.session)refreshMe(false);});
   setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)refreshMe(false);},45000);
-  setInterval(function(){if(S.primary){paintBar();}},60000);
+  setInterval(function(){if(S.primary)paintBar();},60000);
 
   /* ======================================================================
-     BOOT
+     BOOT — every step guarded so nothing can freeze silently
      ====================================================================== */
-  readUrl();
-  renderBadges();
-  paintIdentity();
-  paintDrawer();
-  paintAnn();
-  setupObservers();
-  badge(0);
-  fetchDeals();
-  loadCampaigns();
-  if(S.session)refreshMe(true);
+  function step(name,fn){ try{ fn(); }catch(err){ fatal(name,err); } }
+  step('session',readUrl);
+  step('badges',renderBadges);
+  step('identity',paintIdentity);
+  step('drawer',paintDrawer);
+  step('announce',paintAnn);
+  step('observers',setupObservers);
+  step('badge',function(){badge(0);});
+  safeFetch();
+  loadCampaigns().catch(function(e){ try{console.error('[finds:campaigns]',e);}catch(x){} S.campLoaded=true; paintBeacon(); });
+  if(S.session)refreshMe(true).catch(function(){});
 })();
 </script>
 </body>
