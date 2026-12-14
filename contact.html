@@ -1,166 +1,1155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Support | StackDeals</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
-  <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --line: #e2e8f0; --text: #0f172a; --muted: #64748b; --primary: #2563eb; --radius: 12px; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-    a { color: var(--primary); text-decoration: none; }
-    .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; flex: 1; }
-    header { background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 0; }
-    .nav-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 22px; font-weight: 800; color: var(--text); text-decoration: none; }
-    .form-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-    .form-card h1 { font-size: 24px; margin-bottom: 8px; }
-    .form-card p { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    input, textarea, select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; font-family: inherit; margin-bottom: 16px; outline: none; transition: border 0.2s; }
-    input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-    textarea { min-height: 120px; resize: vertical; }
-    .btn { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
-    .btn:hover { background: #1d4ed8; }
-    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .msg { padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; text-align: center; display: none; }
-    .msg-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .msg-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Contact Support | StackDeals</title>
+<meta name="description" content="Get help with a giveaway entry, a referral, a dead Amazon code or a technical problem. Most issues have a one-minute fix — and we reply within 24–48 hours.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   STACKDEALS · CONTACT SUPPORT — ONE FILE.
+   No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
+   Turnstile is the only third-party script, loaded conditionally, and its
+   failure paths lead to a working email route instead of a dead button.
+   ========================================================================== */
+:root{
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
+  --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
+  --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
+  --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
+  --r50:#fef2f2;--r200:#fecaca;--r600:#dc2626;--r800:#991b1b;
+  --ro50:#fff1f2;--ro300:#fda4af;--ro600:#e11d48;--ro700:#be123c;
+  --v50:#f5f3ff;--v200:#ddd6fe;--v600:#7c3aed;--v700:#6d28d9;--fu600:#c026d3;--i600:#4f46e5;--c700:#0e7490;
+  --t-micro:10px;--t-meta:11px;--t-small:12px;--t-body:13.5px;--t-title:14px;--t-sub:16px;--t-head:20px;
+  --nav:64px;--max:1280px;
+  --shx:0 1px 2px rgba(15,23,42,.06);--shs:0 1px 2px 0 rgba(0,0,0,.05);
+  --shm:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --shc:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.09);
+  --shch:0 6px 28px rgba(15,23,42,.16);
+  --shp:0 12px 40px -8px rgba(15,23,42,.24),0 2px 8px rgba(15,23,42,.08);
+  --shmo:0 25px 50px -12px rgba(0,0,0,.25);--shu:0 -8px 28px -14px rgba(15,23,42,.28);
+  --ez:cubic-bezier(.2,.8,.3,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 16px);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+body{margin:0;background:var(--s50);color:var(--s800);font-size:var(--t-title);line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure,dl{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:var(--b600);text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none;border:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--b600);outline-offset:2px;border-radius:6px}
+.hide{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:var(--s300) var(--s100)}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--s100);border-radius:999px}
+::-webkit-scrollbar-thumb{background:var(--s300);border-radius:999px;border:2px solid var(--s100)}
+::-webkit-scrollbar-thumb:hover{background:var(--b600)}
+.noscroll::-webkit-scrollbar{display:none}
+.noscroll{-ms-overflow-style:none;scrollbar-width:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--s200);box-shadow:var(--shx)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:var(--nav);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--s900);flex:0 1 auto;min-width:0}
+.mark{width:32px;height:32px;background:var(--b600);border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:18px;line-height:1;flex:0 0 auto;box-shadow:var(--shm)}
+.word{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.025em;color:var(--s900);white-space:nowrap;line-height:1.1}
+.word i{font-style:normal;color:var(--b600)}
+.word em{font-style:normal;font-size:.7em;font-weight:500;color:var(--s400);letter-spacing:0}
+.links{display:flex;align-items:center;justify-content:center;gap:24px;flex:1 1 auto;font-size:var(--t-title);font-weight:600;min-width:0}
+.links a{color:var(--s600);transition:color .15s;position:relative;padding:4px 0;white-space:nowrap}
+.links a:hover{color:var(--b600)}
+.right{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);
+  font-size:var(--t-small);font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;flex:0 0 auto;transition:background .15s,border-color .15s}
+.pill:hover{background:var(--a100);border-color:var(--a300)}
+.pill b{font-variant-numeric:tabular-nums;font-size:var(--t-body);font-weight:900}
+.bell{position:relative;width:36px;height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  border-radius:999px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);transition:background .15s,border-color .15s,transform .15s}
+.bell:hover{background:var(--a100);border-color:var(--a300)}
+.bell:active{transform:scale(.94)}
+.bell.on{background:var(--a500);border-color:var(--a500);color:#fff}
+.bell svg{width:18px;height:18px}
+.bell-n{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;background:var(--ro600);color:#fff;
+  font-size:9px;font-weight:800;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
+.bell.ring svg{animation:ring .7s ease;transform-origin:50% 12%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.burger{width:36px;height:36px;flex:0 0 auto;display:none;align-items:center;justify-content:center;border-radius:8px;color:var(--s700);transition:background .15s,color .15s}
+.burger:hover{background:var(--s100);color:var(--b600)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:.2s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.on span{background:transparent}
+.burger.on span::before{top:0;transform:rotate(45deg)}
+.burger.on span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:75;background:#fff;border-bottom:1px solid var(--s200);
+  box-shadow:var(--shp);max-height:calc(100vh - var(--nav));overflow-y:auto;transform:translateY(-12px);opacity:0;
+  pointer-events:none;transition:.2s var(--ez)}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.drawer-in{padding:4px 0 10px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 18px;
+  color:var(--s900);font-size:var(--t-title);font-weight:600;border-bottom:1px solid var(--s100);transition:background .15s}
+.dl:hover{background:var(--s50)}
+.dl:last-child{border-bottom:none}
+.dl .ar{color:var(--s300);font-size:var(--t-title);flex:0 0 auto}
+.dl .n{font-size:var(--t-meta);font-weight:800;color:var(--a700);flex:0 0 auto}
+.dh{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);padding:14px 18px 6px}
+.dsoon{font-size:9px;font-weight:800;text-transform:uppercase;color:var(--s400);border:1px solid var(--s200);padding:1px 6px;border-radius:999px}
+.dfoot{padding:12px 18px 4px}
+.dout{font-size:var(--t-body);font-weight:700;color:var(--s500);text-decoration:underline}
+.dout:hover{color:var(--s900)}
+
+/* ---------- notification panel ---------- */
+.panel{position:fixed;z-index:102;width:400px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--s200);
+  border-radius:12px;box-shadow:var(--shp);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.98);
+  transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s var(--ez)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel.sheetmode{left:0;right:0;bottom:0;top:auto!important;width:100%;max-width:none;border-radius:20px 20px 0 0;border-bottom:none;
+  transform:translateY(102%);opacity:1;transform-origin:bottom center;padding-bottom:env(safe-area-inset-bottom,0px);
+  box-shadow:var(--shu);transition:transform .3s var(--ez)}
+.panel.sheetmode.on{transform:none}
+.grip{display:none;width:40px;height:4px;border-radius:999px;background:var(--s300);margin:9px auto 2px}
+.panel.sheetmode .grip{display:block}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--s200)}
+.pt{flex:1;font-size:var(--t-sub);font-weight:800;letter-spacing:-.01em;color:var(--s900)}
+.pmark{padding:4px 8px;border-radius:6px;font-size:var(--t-meta);font-weight:700;color:var(--b600)}
+.pmark:hover{background:var(--b50)}
+.px{display:none;width:28px;height:28px;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;align-items:center;justify-content:center}
+.panel.sheetmode .px{display:flex}
+.pb{max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain}
+.nrow{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--s100);position:relative;transition:background .15s}
+.nrow:last-child{border-bottom:none}
+.nrow:hover{background:var(--s50)}
+.nrow.unread{background:var(--b50)}
+.nrow.unread:hover{background:var(--b100)}
+.nrow.unread::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:999px;background:var(--b600)}
+.nic{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.nic.amber{background:var(--a50);border:1px solid var(--a200)}
+.nic.green{background:var(--e50);border:1px solid var(--e200)}
+.nic.blue{background:var(--b50);border:1px solid var(--b200)}
+.nic.rose{background:var(--ro50);border:1px solid var(--ro300)}
+.nic.violet{background:var(--v50);border:1px solid var(--v200)}
+.ng{flex:1;min-width:0}
+.ngt{font-size:var(--t-body);color:var(--s800);line-height:1.45;font-weight:500}
+.nmeta{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.nmeta time{font-size:var(--t-meta);color:var(--s400);font-weight:600}
+.cid{font-size:var(--t-micro);font-weight:800;color:var(--b800);background:var(--b50);border:1px solid var(--b200);padding:1px 7px;
+  border-radius:999px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pempty{padding:34px 24px;text-align:center}
+.pempty .big{font-size:30px;display:block;margin-bottom:9px;opacity:.8}
+.pempty h4{font-size:var(--t-title);font-weight:800;margin-bottom:5px;color:var(--s900)}
+.pempty p{font-size:var(--t-small);color:var(--s500);line-height:1.5}
+.pf{padding:10px 16px;border-top:1px solid var(--s200);background:var(--s50);text-align:center}
+.pf a{font-size:var(--t-small);font-weight:700}
+.pscrim{position:fixed;inset:0;z-index:101;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.pscrim.on{opacity:1;pointer-events:auto}
+
+/* ---------- sheets ---------- */
+.sscrim{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
+.sscrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:101;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:var(--shu);
+  transform:translateY(102%);pointer-events:none;transition:transform .3s var(--ez);
+  padding-bottom:env(safe-area-inset-bottom,0px);max-height:92vh;overflow-y:auto}
+.sheet.on{transform:none;pointer-events:auto}
+.sheet .grip{display:block;margin:8px auto 2px}
+.sh{display:flex;align-items:flex-start;gap:12px;padding:6px 18px 11px;border-bottom:1px solid var(--s200)}
+.sh h3{flex:1;font-size:var(--t-sub);font-weight:800;color:var(--s900);line-height:1.35}
+.sx{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;display:flex;align-items:center;justify-content:center}
+.sx:hover{background:var(--s100);color:var(--s900)}
+.sb{padding:14px 18px 18px}
+@media(min-width:640px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(94vw,470px);border-radius:12px;border:1px solid var(--s200);
+    box-shadow:var(--shmo);transform:translate(-50%,-46%) scale(.97);opacity:0;max-height:88vh;pointer-events:none;
+    transition:transform .2s var(--ez),opacity .2s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sheet .grip{display:none}
+  .sh{padding:16px 20px 11px}.sb{padding:15px 20px 20px}
+}
+
+/* ---------- primitives ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:8px;
+  font-size:var(--t-title);font-weight:700;color:#fff;background:var(--b600);transition:background .15s,transform .15s}
+.btn:hover{background:var(--b700)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--s300);color:#fff;cursor:not-allowed;transform:none}
+.btn.full{width:100%}.btn.sm{padding:8px 13px;font-size:var(--t-small)}
+.btn.warm{background:var(--a500);color:var(--s900)}.btn.warm:hover{background:var(--a400)}
+.btn.ghost{background:#fff;color:var(--s600);border:1px solid var(--s300)}
+.btn.ghost:hover{background:var(--s100);color:var(--s900)}
+.spin{width:26px;height:26px;border-radius:999px;border:3px solid var(--s200);border-top-color:var(--b600);animation:sp 1s linear infinite;margin:0 auto 12px}
+.spin.sm{width:15px;height:15px;border-width:2px;margin:0}
+.spin.light{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- page ---------- */
+.main{flex:1 0 auto;width:100%;max-width:var(--max);margin:0 auto;padding:20px 24px 40px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:24px;color:#fff;
+  background:linear-gradient(135deg,#0f172a 0%,#1e40af 46%,#0e7490 100%);box-shadow:var(--shc);margin-bottom:14px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(92% 80% at 88% -18%,rgba(255,255,255,.24),transparent 58%),radial-gradient(72% 70% at 2% 118%,rgba(245,158,11,.3),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;
+  background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:16px 16px}
+.hero-k{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:9px}
+.hero-k i{width:7px;height:7px;border-radius:999px;background:#6ee7b7;box-shadow:0 0 8px #6ee7b7;flex:0 0 auto;
+  animation:beat 2s infinite}
+@keyframes beat{70%{box-shadow:0 0 0 7px rgba(110,231,183,0)}100%{box-shadow:0 0 0 0 rgba(110,231,183,0)}}
+.hero h1{font-size:clamp(21px,4.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.hero p{font-size:var(--t-body);color:rgba(255,255,255,.92);margin-top:9px;max-width:64ch;line-height:1.65}
+.hero-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);font-size:var(--t-meta);font-weight:700;backdrop-filter:blur(4px)}
+
+.fixes{margin-bottom:14px}
+.fixes-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.fixes-h h2{font-size:var(--t-sub);font-weight:800;color:var(--s900);letter-spacing:-.015em}
+.fixes-h p{font-size:var(--t-meta);color:var(--s500);font-weight:600}
+.fixgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.fx{background:#fff;border:1px solid var(--s200);border-radius:12px;box-shadow:var(--shc);overflow:hidden}
+.fx summary{padding:13px 15px;font-size:var(--t-title);font-weight:700;color:var(--s900);cursor:pointer;
+  display:flex;align-items:center;gap:10px;list-style:none;transition:background .15s}
+.fx summary::-webkit-details-marker{display:none}
+.fx summary:hover{background:var(--s50)}
+.fx summary .ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex:0 0 auto;background:var(--s50);border:1px solid var(--s200)}
+.fx summary .tx{flex:1;min-width:0;line-height:1.3}
+.fx summary .cv{color:var(--s400);font-size:15px;flex:0 0 auto;transition:transform .2s}
+.fx[open] summary .cv{transform:rotate(45deg)}
+.fx[open] summary{border-bottom:1px solid var(--s100);background:var(--s50)}
+.fx-b{padding:13px 15px;font-size:var(--t-small);color:var(--s600);line-height:1.65}
+.fx-b ol{counter-reset:f;display:flex;flex-direction:column;gap:7px}
+.fx-b ol li{counter-increment:f;position:relative;padding-left:24px}
+.fx-b ol li::before{content:counter(f);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:5px;
+  background:var(--b50);border:1px solid var(--b200);color:var(--b800);font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fx-b a{font-weight:700}
+.fx-b .cta{margin-top:11px}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+.formcard{background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:22px;box-shadow:var(--shc);min-width:0}
+.fc-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.fc-h .ic{width:36px;height:36px;border-radius:10px;background:var(--b50);border:1px solid var(--b200);color:var(--b700);
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+.fc-h h2{font-size:var(--t-sub);font-weight:800;color:var(--s900);letter-spacing:-.015em}
+.fc-h p{font-size:var(--t-small);color:var(--s500);margin-top:3px;line-height:1.55}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fld{margin-bottom:13px;min-width:0}
+.lbl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:var(--t-small);font-weight:700;color:var(--s700);margin-bottom:6px}
+.lbl .req{color:var(--r600);font-weight:800}
+.lbl .hint{font-size:var(--t-meta);font-weight:600;color:var(--s400)}
+.inp,.sel,.ta{width:100%;padding:10px 12px;font-size:16px;background:#fff;border:1px solid var(--s300);border-radius:9px;
+  outline:none;color:var(--s800);transition:border-color .15s,box-shadow .15s,background .15s}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--b500);box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+.inp.bad,.sel.bad,.ta.bad{border-color:var(--r600);background:var(--r50)}
+.inp.good,.sel.good,.ta.good{border-color:var(--e200)}
+.sel{cursor:pointer}
+.ta{min-height:132px;resize:vertical;line-height:1.6}
+.err{font-size:var(--t-meta);color:var(--r800);font-weight:600;margin-top:5px;display:none}
+.err.on{display:block}
+.counter{font-size:var(--t-meta);font-weight:700;color:var(--s400);font-variant-numeric:tabular-nums}
+.counter.warn{color:var(--a700)}
+.counter.max{color:var(--r600)}
+
+.gate{border:1px solid var(--s200);border-radius:11px;padding:13px;background:var(--s50);margin-bottom:13px}
+.gate-h{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.gate-h b{font-size:var(--t-small);font-weight:800;color:var(--s700);flex:1 1 auto;min-width:0}
+.gate-st{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;flex:0 0 auto}
+.gate-st.wait{background:var(--s100);color:var(--s500);border:1px solid var(--s200)}
+.gate-st.ok{background:var(--e50);color:var(--e800);border:1px solid var(--e200)}
+.gate-st.bad{background:var(--r50);color:var(--r800);border:1px solid var(--r200)}
+#turnstile{min-height:66px;display:flex;align-items:center;justify-content:center}
+.gate-note{font-size:var(--t-meta);color:var(--s500);line-height:1.55;margin-top:9px}
+.gate-note a{font-weight:700}
+.gate-fb{margin-top:11px;padding-top:11px;border-top:1px dashed var(--s300)}
+.gate-fb p{font-size:var(--t-small);color:var(--s600);line-height:1.6;margin-bottom:10px}
+
+.formfoot{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:4px}
+.formfoot .btn{flex:1 1 200px;min-width:0}
+.draft{font-size:var(--t-meta);color:var(--s400);font-weight:600;flex:0 0 auto}
+.draft button{font:inherit;font-weight:800;color:var(--s500);text-decoration:underline}
+.draft button:hover{color:var(--r600)}
+
+.sent{background:linear-gradient(160deg,#ecfdf5,#fff 65%);border:1px solid var(--e200);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shc)}
+.sent-ic{width:52px;height:52px;border-radius:999px;background:var(--e600);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin:0 auto 13px;box-shadow:0 8px 20px -8px rgba(5,150,105,.7)}
+.sent h2{font-size:var(--t-head);font-weight:800;color:var(--e800);letter-spacing:-.02em}
+.sent p{font-size:var(--t-body);color:var(--s600);line-height:1.65;margin-top:9px;max-width:52ch;margin-left:auto;margin-right:auto}
+.sent-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.sent-meta span{font-size:var(--t-meta);font-weight:700;color:var(--e800);background:#fff;border:1px solid var(--e200);padding:5px 11px;border-radius:999px}
+.sent-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:17px}
+
+.side{display:flex;flex-direction:column;gap:13px;position:sticky;top:calc(var(--nav) + 16px)}
+.sc{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px;box-shadow:var(--shc)}
+.sc-h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.sc-h .ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto;
+  background:var(--s50);border:1px solid var(--s200)}
+.sc-h h3{font-size:var(--t-title);font-weight:800;color:var(--s900);letter-spacing:-.01em}
+.rt{display:flex;flex-direction:column;gap:9px}
+.rt a{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--s200);border-radius:10px;background:var(--s50);
+  transition:border-color .15s,background .15s}
+.rt a:hover{border-color:var(--b300);background:var(--b50);text-decoration:none}
+.rt .ic{font-size:15px;flex:0 0 auto;line-height:1.3}
+.rt .g{min-width:0;flex:1 1 auto}
+.rt b{display:block;font-size:var(--t-small);font-weight:800;color:var(--s900)}
+.rt span{display:block;font-size:var(--t-meta);color:var(--s500);line-height:1.5;margin-top:2px;word-break:break-word}
+.sc ul{display:flex;flex-direction:column;gap:8px}
+.sc ul li{position:relative;padding-left:16px;font-size:var(--t-small);color:var(--s600);line-height:1.6}
+.sc ul li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:999px;background:var(--b300)}
+.sc ul li strong{color:var(--s900)}
+.sc.warn{border-color:var(--a200);background:linear-gradient(160deg,#fffbeb,#fff 65%)}
+.sc.warn ul li::before{background:var(--a500)}
+
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.seen{opacity:1;transform:none;transition:opacity .45s var(--ez),transform .45s var(--ez)}
+
+/* ---------- toasts + top + footer ---------- */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
+  box-shadow:var(--shp);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.toast.in{opacity:1;transform:none}
+.toast.ok{background:var(--e700)}.toast.err{background:#b91c1c}.toast.gold{background:var(--a700)}
+.top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;background:var(--s900);color:#fff;border:1px solid var(--s700);box-shadow:var(--shp);opacity:0;
+  transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s var(--ez),transform .25s var(--ez),background .15s}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top:hover{background:var(--b600);border-color:var(--b500)}
+.top:active{transform:scale(.94)}
+.top svg{width:19px;height:19px}
+.foot{border-top:1px solid var(--s200);background:#fff;padding:30px 24px;margin-top:auto}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:var(--t-small);font-weight:600}
+.fnav a{color:var(--s500)}.fnav a:hover{color:var(--b600)}
+.fnote{color:var(--s400);font-size:var(--t-meta);text-align:center;max-width:672px;line-height:1.6}
+
+/* ---------- responsive ---------- */
+@media(max-width:1023px){
+  .links{display:none}.burger{display:flex}.nav-in{gap:10px}
+  .split{grid-template-columns:1fr;gap:16px}
+  .side{position:static}
+  .fixgrid{grid-template-columns:1fr}
+}
+@media(max-width:639px){
+  :root{--t-micro:10px;--t-meta:11px;--t-small:11.5px;--t-body:13px;--t-title:14px;--t-sub:15px;--t-head:17px}
+  .main{padding:16px 14px 28px}
+  .nav-in{padding:0 12px;gap:8px}
+  .brand{gap:6px}.mark{width:28px;height:28px;font-size:16px;border-radius:7px}
+  .right{gap:6px}.pill{padding:6px 11px;gap:4px}
+  .bell,.burger{width:33px;height:33px}.bell svg{width:17px;height:17px}
+  .hero{padding:18px 16px;border-radius:12px}
+  .hero h1{font-size:21px}
+  .formcard{padding:16px}
+  .f2{grid-template-columns:1fr;gap:0}
+  .sc{padding:14px}
+  .sent{padding:18px 16px}
+  .formfoot .btn{flex:1 1 100%}
+  .sent-row .btn{flex:1 1 100%}
+  .foot{padding:24px 14px}
+  .top{right:14px;bottom:14px;width:41px;height:41px}
+}
+@media(max-width:400px){
+  .nav-in{padding:0 10px;gap:6px}
+  .brand{gap:5px}.mark{width:25px;height:25px;font-size:14px;border-radius:6px}
+  .word{font-size:15px}
+  .right{gap:4px}.pill{padding:5px 9px;font-size:var(--t-meta);gap:0}.pill .gift{display:none}
+  .bell,.burger{width:31px;height:31px}.bell svg{width:16px;height:16px}
+  .burger span,.burger span::before,.burger span::after{width:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .spin{animation-duration:1s!important;animation-iteration-count:infinite!important}
+  .hero-k i{animation-duration:2s!important;animation-iteration-count:infinite!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a href="/" class="logo">🎟️ StackDeals</a>
-      <nav><a href="/">Back to Home</a></nav>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <span class="mark">S</span>
+      <span class="word">Stack<i>Deals</i> <em>Support</em></span>
+    </a>
+    <nav class="links">
+      <a href="/deals/">Hot Deals</a>
+      <a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a>
+      <a href="/deals/tips.html">Deal Tips</a>
+      <a href="/contest-rules.html">Rules</a>
+    </nav>
+    <div class="right">
+      <a class="pill" id="enter" href="/giveaway.html"><span class="gift">🎁</span> Enter Free</a>
+      <button class="bell" id="bell" aria-label="Notifications"></button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="container">
-    <div class="form-card">
-      <h1>Contact Support</h1>
-      <p>Have a question about a giveaway, your entries, or a technical issue? Fill out the form below and we'll get back to you within 24–48 hours.</p>
-      
-      <div id="msg" class="msg"></div>
-      
-      <form id="contact-form">
-        <label for="name">Your Name</label>
-        <input type="text" id="name" name="name" required placeholder="Jane Doe">
-        
-        <label for="email">Your Email Address</label>
-        <input type="email" id="email" name="email" required placeholder="jane@example.com">
-        
-        <label for="subject">Subject</label>
-        <select id="subject" name="subject" required>
-          <option value="">Select a topic...</option>
-          <option value="giveaway_question">Question about a Giveaway</option>
-          <option value="entry_issue">Issue with my entries/referral</option>
-          <option value="technical">Technical / Website Bug</option>
-          <option value="other">Other</option>
-        </select>
-        
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required placeholder="Please provide as much detail as possible..."></textarea>
-        
-        <div id="turnstile" style="margin-bottom: 16px; min-height: 65px;"></div>
-        
-        <button type="submit" id="submit-btn" class="btn" disabled>Loading security check…</button>
-      </form>
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"><div class="drawer-in" id="drawerIn"></div></div>
+
+<main class="main">
+
+  <section class="hero">
+    <span class="hero-k"><i></i> Real inbox, real replies</span>
+    <h1>Contact Support</h1>
+    <p>Missing a confirmation email, entries not showing, a code that died at checkout, or something broken on the site — tell us and we will look at it. Most of the common ones have a one-minute fix below.</p>
+    <div class="hero-meta">
+      <span class="hchip">⏱ Reply within 24–48 hours</span>
+      <span class="hchip">📎 No attachments — paste text or a link</span>
+      <span class="hchip">🔒 We never ask for a password</span>
     </div>
-  </main>
+  </section>
 
-  <script>
-    (function() {
-      const form = document.getElementById('contact-form');
-      const msg = document.getElementById('msg');
-      const btn = document.getElementById('submit-btn');
-      let turnstileId = null;
+  <section class="fixes reveal">
+    <div class="fixes-h">
+      <h2>Before you write</h2>
+      <p>Three fixes that resolve most messages instantly.</p>
+    </div>
+    <div class="fixgrid">
+      <details class="fx">
+        <summary><span class="ic">📬</span><span class="tx">Confirmation email never arrived</span><span class="cv">+</span></summary>
+        <div class="fx-b">
+          <ol>
+            <li>Check spam and promotions. The sender is a StackDeals address on our mail domain.</li>
+            <li>Wait two minutes, then request the link again from the entry stub — resends are limited to three per day.</li>
+            <li>Use a personal address: Gmail, Yahoo, Outlook, iCloud or Proton. Temporary and custom-domain addresses are refused.</li>
+            <li>Still nothing? Use <strong>Continue with Google</strong> instead — it skips the email step entirely.</li>
+          </ol>
+          <a class="btn ghost sm cta" href="/giveaway.html">Open the entry page →</a>
+        </div>
+      </details>
+      <details class="fx">
+        <summary><span class="ic">🏷️</span><span class="tx">Promo code says invalid</span><span class="cv">+</span></summary>
+        <div class="fx-b">
+          <ol>
+            <li>Finish checkout in a <strong>browser</strong>, not the Amazon app.</li>
+            <li>Clip the on-page coupon <strong>before</strong> adding to cart.</li>
+            <li>Match the exact size, colour and style the deal listed.</li>
+            <li>Press Apply, then <strong>reload</strong> the checkout page.</li>
+            <li>Most codes cover one unit only. Confirm "Promotion Applied" in the summary.</li>
+          </ol>
+          <a class="btn ghost sm cta" href="/deals/tips.html">Full rescue checklist →</a>
+        </div>
+      </details>
+      <details class="fx">
+        <summary><span class="ic">🎟️</span><span class="tx">Entries or referral not credited</span><span class="cv">+</span></summary>
+        <div class="fx-b">
+          <ol>
+            <li>Each contest keeps its <strong>own balance</strong> — check you are on the right contest page.</li>
+            <li>A referral pays only after your friend <strong>confirms their email</strong>. Unverified referrals earn nothing.</li>
+            <li>Bonus-task credit arrives when the advertiser confirms. That can lag, and some offers never confirm.</li>
+            <li>Check-in is once per contest per UTC day, not per local day.</li>
+          </ol>
+          <a class="btn ghost sm cta" href="/contest-rules.html">How crediting works →</a>
+        </div>
+      </details>
+    </div>
+  </section>
 
-      const enableButton = () => {
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
-      };
+  <div class="split">
 
-      const loadTurnstile = () => {
-        try {
-          turnstileId = window.turnstile.render('#turnstile', {
-            sitekey: '0x4AAAAAAGFNBZrXJTf5C2J5', // ⚠️ REPLACE WITH YOUR ACTUAL TURNSTILE SITEKEY
-            callback: enableButton,
-            'error-callback': () => {
-              msg.className = 'msg msg-err';
-              msg.textContent = 'Security check failed to load. The button will enable in 3 seconds as a fallback.';
-              msg.style.display = 'block';
-              setTimeout(enableButton, 3000);
-            }
-          });
-        } catch (e) {
-          setTimeout(enableButton, 3000);
-        }
-      };
+    <div>
+      <section class="formcard reveal" id="formCard">
+        <div class="fc-h">
+          <span class="ic">✉️</span>
+          <div>
+            <h2>Send us a message</h2>
+            <p>The more specific you are, the faster we can fix it. Include the contest name, the deal link, or what you expected to happen.</p>
+          </div>
+        </div>
 
-      if (window.turnstile && window.turnstile.render) {
-        loadTurnstile();
-      } else {
-        const s = document.createElement('script');
-        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        s.onload = loadTurnstile;
-        s.onerror = () => {
-          setTimeout(enableButton, 3000);
-        };
-        document.head.appendChild(s);
-      }
+        <div id="formMsg"></div>
 
-      // Fallback: if button is still disabled after 5 seconds, enable it anyway
-      setTimeout(() => {
-        if (btn.disabled) {
-          enableButton();
-        }
-      }, 5000);
+        <form id="cform" novalidate>
+          <div class="f2">
+            <div class="fld">
+              <label class="lbl" for="fName">Your name <span class="req">*</span></label>
+              <input class="inp" type="text" id="fName" name="name" maxlength="80" autocomplete="name" placeholder="Jane Doe">
+              <p class="err" id="eName">Please tell us what to call you.</p>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="fEmail">Your email <span class="req">*</span></label>
+              <input class="inp" type="email" id="fEmail" name="email" maxlength="160" autocomplete="email" inputmode="email" placeholder="you@example.com">
+              <p class="err" id="eEmail">Enter a valid address so we can reply.</p>
+            </div>
+          </div>
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        btn.disabled = true; btn.textContent = 'Sending...';
-        msg.style.display = 'none';
+          <div class="fld">
+            <label class="lbl" for="fSubject">What is it about? <span class="req">*</span></label>
+            <select class="sel" id="fSubject" name="subject">
+              <option value="">Choose a topic…</option>
+              <option value="Giveaway question">A question about a giveaway</option>
+              <option value="Entries or referral issue">My entries or a referral are not credited</option>
+              <option value="Sign-in or confirmation email">Sign-in or confirmation email problem</option>
+              <option value="Dead deal or wrong price">A dead deal, wrong price or broken code</option>
+              <option value="Bonus task not credited">A bonus task did not credit</option>
+              <option value="Technical bug">Something on the site is broken</option>
+              <option value="Privacy or data request">Privacy or data request</option>
+              <option value="Partnership or press">Partnership or press</option>
+              <option value="Other">Something else</option>
+            </select>
+            <p class="err" id="eSubject">Pick the closest topic so it reaches the right place.</p>
+            <div id="routeNote"></div>
+          </div>
 
-        let token = '';
-        try { token = window.turnstile ? (window.turnstile.getResponse(turnstileId) || '') : ''; } catch (err) { token = ''; }
+          <div class="fld">
+            <label class="lbl" for="fMsg">
+              <span>Message <span class="req">*</span></span>
+              <span class="counter" id="count">0 / 2000</span>
+            </label>
+            <textarea class="ta" id="fMsg" name="message" maxlength="2000" placeholder="What happened, what you expected, and any contest name or deal link involved. Please do not include passwords or payment details."></textarea>
+            <p class="err" id="eMsg">Add at least 20 characters so we have something to work with.</p>
+          </div>
 
-        const payload = {
-          name: document.getElementById('name').value,
-          email: document.getElementById('email').value,
-          subject: document.getElementById('subject').value,
-          message: document.getElementById('message').value,
-          'cf-turnstile-response': token
-        };
+          <div class="gate" id="gate">
+            <div class="gate-h">
+              <b>Quick security check</b>
+              <span class="gate-st wait" id="gateSt">Loading</span>
+            </div>
+            <div id="turnstile"><div class="spin"></div></div>
+            <p class="gate-note" id="gateNote">This stops automated spam reaching our inbox. It runs once and needs no interaction in most cases.</p>
+            <div class="gate-fb hide" id="gateFb">
+              <p><strong>The check could not load on this connection.</strong> That happens with some blockers, private windows and corporate networks. You can still reach us — send the same message straight from your own email app instead.</p>
+              <div class="formfoot">
+                <a class="btn" id="fbMail" href="#">Open in my email app →</a>
+                <button type="button" class="btn ghost" id="fbCopy">Copy message</button>
+                <button type="button" class="btn ghost sm" id="gateRetry">Retry the check</button>
+              </div>
+            </div>
+          </div>
 
-        try {
-          const res = await fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          
-          if (data.ok) {
-            msg.className = 'msg msg-ok';
-            msg.textContent = 'Message sent successfully! We will reply to ' + payload.email + ' shortly.';
-            msg.style.display = 'block';
-            form.reset();
-            if (window.turnstile) window.turnstile.reset(turnstileId);
-            btn.disabled = true; btn.textContent = 'Send Message';
-          } else {
-            throw new Error(data.error || 'Failed to send.');
-          }
-        } catch (err) {
-          msg.className = 'msg msg-err';
-          msg.textContent = err.message || 'Network error. Please try again.';
-          msg.style.display = 'block';
-          btn.disabled = false; btn.textContent = 'Send Message';
-          if (window.turnstile) window.turnstile.reset(turnstileId);
-        }
+          <div class="formfoot">
+            <button type="submit" class="btn" id="submit" disabled>Send message</button>
+            <span class="draft" id="draft"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="sent hide" id="sent">
+        <div class="sent-ic">✓</div>
+        <h2>Message sent</h2>
+        <p id="sentBody">We have it. A reply will come to the address you gave us, usually within 24–48 hours. Nothing else is needed from you right now.</p>
+        <div class="sent-meta">
+          <span>⏱ 24–48 hour reply</span>
+          <span id="sentTo">📬 —</span>
+          <span>🔒 No password ever requested</span>
+        </div>
+        <div class="sent-row">
+          <a class="btn" href="/deals/">Browse today's deals</a>
+          <button class="btn ghost" id="again">Send another message</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="sc reveal">
+        <div class="sc-h"><span class="ic">📮</span><h3>Direct routes</h3></div>
+        <div class="rt">
+          <a href="mailto:support@getstackdeals.xyz">
+            <span class="ic">🛠️</span>
+            <span class="g"><b>General support</b><span>support@getstackdeals.xyz</span></span>
+          </a>
+          <a href="mailto:privacy@getstackdeals.xyz">
+            <span class="ic">🔒</span>
+            <span class="g"><b>Privacy &amp; data requests</b><span>privacy@getstackdeals.xyz</span></span>
+          </a>
+          <a href="/privacy.html">
+            <span class="ic">📄</span>
+            <span class="g"><b>Pre-written privacy requests</b><span>Access, deletion, export, unsubscribe</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sc reveal">
+        <div class="sc-h"><span class="ic">⚡</span><h3>Faster than email</h3></div>
+        <div class="rt">
+          <a href="/deals/">
+            <span class="ic">⚠️</span>
+            <span class="g"><b>Flag a dead deal</b><span>Report icon on the card — hidden after 3 reports</span></span>
+          </a>
+          <a href="/giveaway.html">
+            <span class="ic">🔁</span>
+            <span class="g"><b>Resend my confirmation</b><span>From the entry stub, up to 3 times a day</span></span>
+          </a>
+          <a href="/deals/tips.html">
+            <span class="ic">💡</span>
+            <span class="g"><b>Fix a code myself</b><span>Six-step rescue checklist</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sc warn reveal">
+        <div class="sc-h"><span class="ic">🛡️</span><h3>What we never ask for</h3></div>
+        <ul>
+          <li>Your <strong>password</strong>, or a Google sign-in code.</li>
+          <li>Card, bank or payment details of any kind.</li>
+          <li>A fee to enter, claim or release a prize.</li>
+          <li>Remote access to your device or account.</li>
+        </ul>
+      </div>
+
+      <div class="sc reveal">
+        <div class="sc-h"><span class="ic">📋</span><h3>What happens next</h3></div>
+        <ul>
+          <li>Your message lands in a real inbox, not a ticket queue.</li>
+          <li>We reply to the address you gave, within <strong>24–48 hours</strong>.</li>
+          <li>Entry and crediting questions may need us to check the ledger — include the contest name.</li>
+          <li>Privacy requests follow the statutory window: <strong>30 days</strong> UK/EU, <strong>45 days</strong> California.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <nav class="fnav">
+      <a href="/">Home</a><a href="/deals/">Hot Deals</a><a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a><a href="/deals/tips.html">Deal Tips</a>
+      <a href="/contest-rules.html">Official Rules</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+    </nav>
+    <p class="fnote">© 2026 StackDeals. No purchase necessary. Void where prohibited. 18+, US / UK / CA. As an Amazon Associate we earn from qualifying purchases.</p>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="pscrim" id="pScrim"></div>
+<div class="panel" id="panel" role="dialog" aria-label="Notifications">
+  <div class="grip"></div>
+  <div class="ph">
+    <span class="pt">Notifications</span>
+    <button class="pmark" id="pMark">Mark all read</button>
+    <button class="px" id="pX" aria-label="Close">✕</button>
+  </div>
+  <div class="pb" id="pB"></div>
+  <div class="pf"><a href="/giveaway.html">View my entries →</a></div>
+</div>
+
+<div class="sscrim" id="sScrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <div class="sh"><h3 id="shT">Details</h3><button class="sx" id="sX" aria-label="Close">✕</button></div>
+  <div class="sb" id="sB"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var MAIN='/api',TIMEOUT=15000,SUPPORT='support@getstackdeals.xyz',PRIVACY='privacy@getstackdeals.xyz';
+var SITEKEY='0x4AAAAAAGFNBZrXJTf5C2J5',DRAFT='sd_contact_draft';
+var NT={offer_credit:{i:'⚡',c:'amber'},referral_offer:{i:'🎉',c:'green'},referral_verify:{i:'🤝',c:'green'},
+ winner:{i:'🏆',c:'amber'},welcome:{i:'🎟️',c:'blue'},countdown:{i:'⏳',c:'rose'},
+ streak_reminder:{i:'🔥',c:'amber'},reward_unlocked:{i:'🎁',c:'violet'},signin:{i:'👋',c:'blue'}};
+var BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+var ROUTES={
+  'Privacy or data request':{to:PRIVACY,html:'Privacy requests are handled from a dedicated inbox. The <a href="/privacy.html">privacy page</a> has pre-written access, deletion, export and unsubscribe requests you can send in one tap.'},
+  'Dead deal or wrong price':{to:SUPPORT,html:'The fastest fix is the <strong>report icon on the deal card</strong> — a deal is hidden automatically after three shoppers flag it. Use this form if the card is gone or something else is wrong.'},
+  'Bonus task not credited':{to:SUPPORT,html:'Include the task name and roughly when you finished it. Credit depends on the advertiser confirming, and some offers never confirm — we can check our side.'},
+  'Sign-in or confirmation email':{to:SUPPORT,html:'Try <strong>Continue with Google</strong> on the entry page first — it skips the confirmation email entirely. If you already have an account, request a fresh sign-in link from the stub.'}
+};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function n(v){var x=Number(v);return isFinite(x)?x:0;}
+function fmt(v){return n(v).toLocaleString();}
+function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function each(l,f){Array.prototype.forEach.call(l||[],f);}
+function debounce(f,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){f.apply(c,a);},ms);};}
+var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
+var SS={g:function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{sessionStorage.setItem(k,v);}catch(e){}},d:function(k){try{sessionStorage.removeItem(k);}catch(e){}}};
+
+async function jf(url,o){
+  var opts={},k;for(k in(o||{})){if(Object.prototype.hasOwnProperty.call(o,k))opts[k]=o[k];}
+  var ctl=null,tm=null;
+  if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort();}catch(e){}},TIMEOUT);}
+  var r;
+  try{r=await fetch(url,opts);}
+  catch(e){if(tm)clearTimeout(tm);var ab=ctl&&ctl.signal&&ctl.signal.aborted;
+    return{ok:false,error:ab?'The server took too long to respond. Please try again.':'Cannot reach the server. Check your connection.',_net:true};}
+  if(tm)clearTimeout(tm);
+  var tx='';try{tx=await r.text();}catch(e){}
+  try{var d=JSON.parse(tx);if(d&&typeof d==='object'){d._status=r.status;return d;}return{ok:false,error:'Unexpected response ('+r.status+')',_status:r.status};}
+  catch(e){return{ok:false,error:'Server error ('+r.status+')',_status:r.status};}
+}
+function api(p,o){return jf(MAIN+p,o);}
+
+var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,notifs:null,
+ loadN:false,loadMe:false,lastMe:0,drawer:false,panel:false,sheet:false,focus:null,
+ title:document.title,tsId:null,ts:'loading',sending:false,touched:{},draftTimer:null};
+
+function toast(m,k,ms){
+  var h=$('toasts');if(!h)return;
+  var e=document.createElement('div');e.className='toast'+(k?' '+k:'');e.textContent=String(m);
+  h.appendChild(e);requestAnimationFrame(function(){e.classList.add('in');});
+  setTimeout(function(){e.classList.remove('in');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},260);},Math.max(1700,n(ms)||3400));
+  while(h.children.length>3)h.removeChild(h.firstChild);
+}
+function lock(){document.body.style.overflow=(S.drawer||S.sheet||(S.panel&&window.innerWidth<=1023))?'hidden':'';}
+function openSheet(ti,html,mount){
+  S.focus=document.activeElement;
+  $('shT').textContent=ti;$('sB').innerHTML=html;
+  $('sScrim').classList.add('on');$('sheet').classList.add('on');S.sheet=true;lock();
+  if(typeof mount==='function'){try{mount($('sB'));}catch(e){}}
+  setTimeout(function(){var f=$('sheet').querySelector('input,select,textarea,button:not(.sx),a[href]');
+    if(f)f.focus();else $('sX').focus();},60);
+}
+function closeSheet(){
+  if(!S.sheet)return;
+  $('sheet').classList.remove('on');$('sScrim').classList.remove('on');S.sheet=false;lock();
+  if(S.focus&&S.focus.focus){try{S.focus.focus();}catch(e){}}
+}
+$('sX').onclick=closeSheet;$('sScrim').onclick=closeSheet;
+$('sheet').addEventListener('keydown',function(e){
+  if(e.key!=='Tab')return;
+  var f=$('sheet').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea');
+  if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+});
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+  try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}
+}
+
+/* ---------------- chrome ---------------- */
+function readSession(){
+  try{
+    var p=new URLSearchParams(location.search),s=p.get('session');
+    if(s){LS.s('sd_session',s);p.delete('session');var q=p.toString();
+      history.replaceState({},document.title,location.pathname+(q?'?'+q:'')+location.hash);}
+    var r=p.get('ref');if(r&&/^[a-zA-Z0-9_-]{3,20}$/.test(r))LS.s('sd_ref',r);
+  }catch(e){}
+  S.session=LS.g('sd_session')||null;
+}
+function badge(v){
+  var x=Math.max(0,n(v));
+  document.title=x>0?'('+x+') '+S.title:S.title;
+  try{if(x>0&&navigator.setAppBadge)navigator.setAppBadge(x).catch(function(){});
+    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});}catch(e){}
+}
+function paintBell(){var b=$('bell');if(b)b.innerHTML=BELL+(S.unread>0?'<span class="bell-n">'+n(S.unread)+'</span>':'');}
+function enterHref(){return S.primary?'/giveaway.html?id='+encodeURIComponent(S.primary.id):'/giveaway.html';}
+function paintEnter(){
+  var p=$('enter');if(!p)return;
+  var val=S.pts!=null?S.pts:(S.me?n(S.me.points):null);
+  p.innerHTML=val!=null?'<span class="gift">🎟️</span> <b>'+fmt(val)+'</b>':'<span class="gift">🎁</span> Enter Free';
+  p.href=enterHref();
+}
+async function me(force){
+  if(!S.session||S.loadMe)return;
+  if(!force&&Date.now()-S.lastMe<4000)return;
+  S.loadMe=true;
+  var r=await api('/me?session='+encodeURIComponent(S.session));
+  S.loadMe=false;S.lastMe=Date.now();
+  if(r&&r._net)return;
+  if(!r||!r.ok||!r.me){LS.d('sd_session');S.session=null;S.me=null;S.unread=0;badge(0);closePanel();paintBell();paintEnter();paintDrawer();return;}
+  var prev=S.pts;
+  S.me=r.me;S.unread=n(r.unread_notifications);
+  S.pts=r.campaign_points!=null?n(r.campaign_points):n(r.me.points);
+  badge(S.unread);paintBell();paintEnter();paintDrawer();
+  if(!$('fEmail').value&&S.me.email){$('fEmail').value=S.me.email;validate('email');saveDraft();}
+  if(prev!=null&&S.pts>prev){
+    toast('+'+fmt(S.pts-prev)+' entries confirmed 🎉','gold');
+    var b=$('bell');if(b){b.classList.add('ring');setTimeout(function(){b.classList.remove('ring');},760);}
+  }
+}
+async function camps(){
+  var r=await api('/campaigns');
+  if(r&&r.ok&&Array.isArray(r.campaigns)){S.camps=r.campaigns;S.primary=r.campaigns[0]||null;}
+  paintEnter();paintDrawer();
+}
+function paintDrawer(){
+  var b=$('drawerIn');if(!b)return;
+  var h='';
+  h+='<a class="dl" href="/deals/">Hot Deals<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/giveaway.html">Giveaways<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/offerwall/">Bonus Tasks<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/deals/tips.html">Deal Tips<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/contest-rules.html">Rules<span class="ar">›</span></a>';
+  h+='<div class="dh">Get help</div>';
+  h+='<a class="dl" href="mailto:'+SUPPORT+'">Email support<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/privacy.html">Privacy requests<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/deals/tips.html">Fix a promo code<span class="ar">›</span></a>';
+  h+='<div class="dh">More from StackDeals</div>';
+  h+='<span class="dl">Facebook Group<span class="dsoon">Soon</span></span>';
+  h+='<a class="dl" href="/terms.html">Terms of Service<span class="ar">›</span></a>';
+  if(S.session){
+    h+='<div class="dh">Your account</div>';
+    h+='<button class="dl" id="dIn">Notifications<span class="n">'+(S.unread>0?S.unread+' new':'All read')+'</span></button>';
+    h+='<a class="dl" href="/giveaway.html">My entries<span class="n">'+fmt(S.pts!=null?S.pts:0)+'</span></a>';
+    h+='<div class="dfoot"><button class="dout" id="dOut">Sign out</button></div>';
+  }
+  b.innerHTML=h;
+  var i=$('dIn');if(i)i.onclick=function(){setDrawer(false);setTimeout(openPanel,200);};
+  var o=$('dOut');if(o)o.onclick=function(){setDrawer(false);LS.d('sd_session');S.session=null;S.me=null;S.unread=0;S.pts=null;badge(0);closePanel();paintBell();paintEnter();paintDrawer();toast('Signed out.','ok');};
+  each(b.querySelectorAll('a'),function(a){a.onclick=function(){setDrawer(false);};});
+}
+function setDrawer(o){
+  S.drawer=!!o;
+  $('drawer').classList.toggle('on',S.drawer);
+  $('scrim').classList.toggle('on',S.drawer);
+  $('burger').classList.toggle('on',S.drawer);
+  $('burger').setAttribute('aria-expanded',String(S.drawer));
+  lock();if(S.drawer){closePanel();paintDrawer();}
+}
+$('burger').onclick=function(){setDrawer(!S.drawer);};
+$('scrim').onclick=function(){setDrawer(false);};
+
+function placePanel(){
+  var p=$('panel');
+  if(window.innerWidth<=1023){p.classList.add('sheetmode');p.style.top='';p.style.right='';return;}
+  p.classList.remove('sheetmode');
+  var r=$('bell').getBoundingClientRect();
+  p.style.top=Math.round(r.bottom+10)+'px';
+  p.style.right=Math.max(12,Math.round(window.innerWidth-r.right))+'px';
+}
+async function openPanel(){
+  if(!S.session){
+    openSheet('Stay in the loop',
+      '<p style="font-size:var(--t-body);color:var(--s600);line-height:1.6;margin-bottom:14px">Enter a giveaway to track your entries, get credit alerts and hear the moment you win.</p>'+
+      '<a class="btn warm full" href="'+esc(enterHref())+'">🎁 Enter Free →</a>'+
+      '<p style="font-size:var(--t-meta);color:var(--s500);text-align:center;margin-top:10px">No purchase necessary. 18+, US / UK / CA.</p>');
+    return;
+  }
+  placePanel();S.panel=true;$('panel').classList.add('on');
+  if(window.innerWidth<=1023)$('pScrim').classList.add('on');
+  $('bell').classList.add('on');lock();
+  if(!S.notifs)$('pB').innerHTML='<div class="pempty"><div class="spin"></div></div>';
+  if(S.loadN)return;
+  S.loadN=true;
+  var r=await api('/notifications?session='+encodeURIComponent(S.session));
+  S.loadN=false;
+  if(!S.panel)return;
+  if(!r||!r.ok){$('pB').innerHTML='<div class="pempty"><span class="big">📡</span><h4>Could not load</h4><p>'+esc((r&&r.error)||'Check your connection.')+'</p></div>';return;}
+  S.notifs=r.notifications||[];paintNotifs();
+  if(S.unread>0)markAll(true);
+}
+function paintNotifs(){
+  var l=S.notifs||[];
+  if(!l.length){$('pB').innerHTML='<div class="pempty"><span class="big">🔔</span><h4>All quiet for now</h4><p>Check in daily or finish a bonus task and your updates will land here.</p></div>';return;}
+  $('pB').innerHTML=l.map(function(x){
+    var m=NT[x.type]||{i:'🔔',c:'blue'},c='';
+    if(x.campaign_id){var hit=S.camps.filter(function(y){return y.id===x.campaign_id;})[0];
+      c='<span class="cid">'+esc(hit?hit.title:x.campaign_id)+'</span>';}
+    return '<div class="nrow'+(n(x.read)===0?' unread':'')+'"><div class="nic '+m.c+'">'+m.i+'</div>'+
+      '<div class="ng"><p class="ngt">'+esc(x.message)+'</p><div class="nmeta"><time>'+ago(x.created_at)+'</time>'+c+'</div></div></div>';
+  }).join('');
+}
+async function markAll(quiet){
+  if(!S.session)return;
+  await api('/notifications/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:S.session})});
+  S.unread=0;badge(0);
+  if(S.notifs)S.notifs=S.notifs.map(function(x){x.read=1;return x;});
+  paintNotifs();paintBell();paintDrawer();
+  if(!quiet)toast('All caught up','ok');
+}
+function closePanel(){
+  if(!S.panel)return;
+  $('panel').classList.remove('on');$('pScrim').classList.remove('on');S.panel=false;
+  $('bell').classList.remove('on');lock();
+}
+$('bell').onclick=function(e){e.stopPropagation();if(S.panel)closePanel();else openPanel();};
+$('pX').onclick=closePanel;$('pScrim').onclick=closePanel;
+$('pMark').onclick=function(){markAll(false);};
+
+/* ---------------- form state ---------------- */
+function vals(){
+  return{name:$('fName').value.trim(),email:$('fEmail').value.trim(),
+    subject:$('fSubject').value,message:$('fMsg').value.trim()};
+}
+function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
+function fieldOk(k){
+  var v=vals();
+  if(k==='name')return v.name.length>=2;
+  if(k==='email')return emailOk(v.email);
+  if(k==='subject')return !!v.subject;
+  if(k==='message')return v.message.length>=20;
+  return false;
+}
+function formOk(){return fieldOk('name')&&fieldOk('email')&&fieldOk('subject')&&fieldOk('message');}
+function validate(k,force){
+  if(k)S.touched[k]=true;
+  var map={name:['fName','eName'],email:['fEmail','eEmail'],subject:['fSubject','eSubject'],message:['fMsg','eMsg']};
+  Object.keys(map).forEach(function(key){
+    if(k&&key!==k&&!force)return;
+    var el=$(map[key][0]),er=$(map[key][1]),ok=fieldOk(key),seen=S.touched[key];
+    el.classList.toggle('bad',!!seen&&!ok);
+    el.classList.toggle('good',!!seen&&ok);
+    er.classList.toggle('on',!!seen&&!ok);
+  });
+  paintSubmit();
+}
+function paintSubmit(){
+  var b=$('submit');
+  var ready=formOk()&&S.ts==='ready'&&!S.sending;
+  b.disabled=!ready;
+  if(S.sending){b.innerHTML='<span class="spin sm light"></span> Sending…';return;}
+  if(!formOk())b.textContent='Complete the fields above';
+  else if(S.ts==='loading')b.textContent='Waiting for security check…';
+  else if(S.ts==='expired')b.textContent='Complete the check again';
+  else if(S.ts==='unavailable')b.textContent='Use the email option below';
+  else b.textContent='Send message';
+}
+function paintCount(){
+  var len=$('fMsg').value.length,c=$('count');
+  c.textContent=len+' / 2000';
+  c.classList.toggle('warn',len>1800&&len<2000);
+  c.classList.toggle('max',len>=2000);
+}
+function paintRoute(){
+  var v=$('fSubject').value,box=$('routeNote'),r=ROUTES[v];
+  if(!r){box.innerHTML='';return;}
+  box.innerHTML='<div class="gate-note" style="margin-top:9px;background:var(--b50);border:1px solid var(--b200);color:var(--b800);padding:10px 12px;border-radius:9px">'+r.html+'</div>';
+}
+function mailtoFor(){
+  var v=vals(),r=ROUTES[v.subject],to=(r&&r.to)||SUPPORT;
+  var subj='[StackDeals] '+(v.subject||'Support request');
+  var body='Name: '+(v.name||'(your name)')+'\nReply to: '+(v.email||'(your email)')+'\nTopic: '+(v.subject||'(choose a topic)')+'\n\n'+(v.message||'(your message)')+'\n';
+  if(S.me&&S.me.email)body+='\nAccount email on file: '+S.me.email+'\n';
+  return{to:to,href:'mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),
+    text:'To: '+to+'\nSubject: '+subj+'\n\n'+body};
+}
+function paintFallback(){
+  var m=mailtoFor();
+  $('fbMail').href=m.href;
+}
+function saveDraft(){
+  clearTimeout(S.draftTimer);
+  S.draftTimer=setTimeout(function(){
+    var v=vals();
+    if(!v.name&&!v.email&&!v.subject&&!v.message){SS.d(DRAFT);paintDraft();return;}
+    SS.s(DRAFT,JSON.stringify(v));paintDraft();
+  },400);
+}
+function paintDraft(){
+  var raw=SS.g(DRAFT),el=$('draft');
+  if(!raw){el.innerHTML='';return;}
+  el.innerHTML='Draft saved on this device · <button type="button" id="clearDraft">discard</button>';
+  var b=$('clearDraft');
+  if(b)b.onclick=function(){
+    SS.d(DRAFT);
+    $('fName').value='';$('fEmail').value='';$('fSubject').value='';$('fMsg').value='';
+    S.touched={};paintCount();paintRoute();validate(null,true);paintDraft();
+    toast('Draft discarded.','ok');
+  };
+}
+function restoreDraft(){
+  try{
+    var d=JSON.parse(SS.g(DRAFT)||'null');
+    if(!d)return;
+    if(d.name)$('fName').value=d.name;
+    if(d.email)$('fEmail').value=d.email;
+    if(d.subject)$('fSubject').value=d.subject;
+    if(d.message)$('fMsg').value=d.message;
+  }catch(e){}
+  paintCount();paintRoute();paintDraft();
+}
+
+/* ---------------- Turnstile: honest states, never a dead button ---------------- */
+function setGate(state,note){
+  S.ts=state;
+  var st=$('gateSt'),fb=$('gateFb'),nt=$('gateNote');
+  st.className='gate-st '+(state==='ready'?'ok':state==='unavailable'||state==='expired'?'bad':'wait');
+  st.textContent=state==='ready'?'Passed':state==='loading'?'Loading':state==='expired'?'Expired':'Unavailable';
+  fb.classList.toggle('hide',state!=='unavailable');
+  if(note)nt.innerHTML=note;
+  else if(state==='ready')nt.innerHTML='Check passed. Your message will send normally.';
+  else if(state==='expired')nt.innerHTML='The check timed out. Complete it again above, then send.';
+  else if(state==='loading')nt.innerHTML='This stops automated spam reaching our inbox. It runs once and needs no interaction in most cases.';
+  paintFallback();paintSubmit();
+}
+function gateFail(msg){
+  $('turnstile').innerHTML='<p style="font-size:var(--t-small);color:var(--s500);text-align:center;line-height:1.6;margin:0">'+esc(msg)+'</p>';
+  setGate('unavailable','The security check could not run here. Your message is still reachable by email — nothing you typed is lost.');
+}
+function mountGate(){
+  var box=$('turnstile');
+  box.innerHTML='<div class="spin"></div>';
+  setGate('loading');
+  if(S.tsId!=null&&window.turnstile&&window.turnstile.remove){try{window.turnstile.remove(S.tsId);}catch(e){}S.tsId=null;}
+  var mount=function(){
+    try{
+      S.tsId=window.turnstile.render('#turnstile',{
+        sitekey:SITEKEY,
+        callback:function(){setGate('ready');},
+        'expired-callback':function(){setGate('expired');},
+        'error-callback':function(){gateFail('The check reported an error on this connection.');},
+        'timeout-callback':function(){setGate('expired');}
       });
-    })();
-  </script>
+      if(S.tsId==null)gateFail('The check could not be placed on this page.');
+    }catch(e){gateFail('The check could not start in this browser.');}
+  };
+  if(window.turnstile&&window.turnstile.render){mount();return;}
+  if(window.__sdTsLoading){
+    var w=setInterval(function(){if(window.turnstile&&window.turnstile.render){clearInterval(w);mount();}},150);
+    setTimeout(function(){clearInterval(w);if(!window.turnstile)gateFail('The security check is blocked on this network or by an extension.');},9000);
+    return;
+  }
+  window.__sdTsLoading=true;
+  var s=document.createElement('script');
+  s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.async=true;s.defer=true;
+  s.onload=function(){window.__sdTsLoading=false;if(window.turnstile&&window.turnstile.render)mount();else gateFail('The security check loaded but did not initialise.');};
+  s.onerror=function(){window.__sdTsLoading=false;gateFail('The security check is blocked on this network or by an extension.');};
+  setTimeout(function(){if(!window.turnstile){window.__sdTsLoading=false;gateFail('The security check timed out before it loaded.');}},11000);
+  document.head.appendChild(s);
+}
+$('gateRetry').onclick=function(){mountGate();};
+$('fbCopy').onclick=async function(){
+  var ok=await copyText(mailtoFor().text);
+  toast(ok?'Message copied — paste it into any email.':'Could not copy.',ok?'ok':'err');
+};
+
+/* ---------------- submit ---------------- */
+function showMsg(html,kind){
+  $('formMsg').innerHTML='<div class="gate-note" style="margin:0 0 13px;padding:11px 13px;border-radius:9px;'+
+    (kind==='err'?'background:var(--r50);border:1px solid var(--r200);color:var(--r800)':'background:var(--e50);border:1px solid var(--e200);color:var(--e800)')+
+    '">'+html+'</div>';
+}
+function clearMsg(){$('formMsg').innerHTML='';}
+$('cform').addEventListener('submit',async function(e){
+  e.preventDefault();
+  if(S.sending)return;
+  validate(null,true);
+  if(!formOk()){showMsg('Some fields still need attention — they are marked in red above.','err');return;}
+  if(S.ts!=='ready'){
+    if(S.ts==='unavailable')showMsg('The security check cannot run here. Use <strong>Open in my email app</strong> below to send the same message.','err');
+    else showMsg('Complete the security check above first.','err');
+    return;
+  }
+  var token='';
+  try{token=window.turnstile?(window.turnstile.getResponse(S.tsId)||''):'';}catch(err){token='';}
+  if(!token){setGate('expired');showMsg('The check expired before sending. Complete it again.','err');return;}
+
+  var v=vals();
+  S.sending=true;clearMsg();paintSubmit();
+  var r=await api('/contact',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:v.name,email:v.email,subject:v.subject,message:v.message,'cf-turnstile-response':token})});
+  S.sending=false;
+
+  if(r&&r.ok){
+    SS.d(DRAFT);paintDraft();
+    $('sentTo').textContent='📬 '+v.email;
+    $('formCard').classList.add('hide');
+    $('sent').classList.remove('hide');
+    $('sent').scrollIntoView({behavior:'smooth',block:'center'});
+    toast('Message sent — thank you.','ok');
+    return;
+  }
+  paintSubmit();
+  var status=n(r&&r._status);
+  if(status===403){
+    setGate('expired');
+    showMsg('The security check was rejected. Complete it again above and resend. If it keeps failing, use the email option.','err');
+    try{if(window.turnstile)window.turnstile.reset(S.tsId);}catch(err){}
+    return;
+  }
+  if(status===429){
+    showMsg('Too many messages from this connection in a short time. Please wait a few minutes, or email us directly.','err');
+    return;
+  }
+  var m=mailtoFor();
+  showMsg(esc((r&&r.error)||'Could not send right now.')+' You can <a href="'+esc(m.href)+'">send the same message from your email app</a> instead — nothing you typed is lost.','err');
+  try{if(window.turnstile)window.turnstile.reset(S.tsId);}catch(err){}
+  setGate('expired');
+});
+$('again').onclick=function(){
+  $('sent').classList.add('hide');
+  $('formCard').classList.remove('hide');
+  $('fSubject').value='';$('fMsg').value='';
+  S.touched={};clearMsg();paintCount();paintRoute();validate(null,true);
+  mountGate();
+  $('formCard').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+['fName','fEmail','fSubject','fMsg'].forEach(function(id){
+  var el=$(id),key={fName:'name',fEmail:'email',fSubject:'subject',fMsg:'message'}[id];
+  el.addEventListener('input',function(){
+    if(id==='fMsg')paintCount();
+    if(S.touched[key])validate(key);else paintSubmit();
+    saveDraft();
+  });
+  el.addEventListener('change',function(){
+    if(id==='fSubject'){paintRoute();validate('subject');}
+    saveDraft();
+  });
+  el.addEventListener('blur',function(){validate(key);});
+});
+
+/* ---------------- reveals + top ---------------- */
+function reveals(){
+  var els=document.querySelectorAll('.reveal');
+  if(!window.IntersectionObserver){each(els,function(e){e.classList.add('seen');});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});
+  },{threshold:.05});
+  each(els,function(e,i){e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e);});
+}
+var tb=$('top');
+function topState(){tb.classList.toggle('on',window.scrollY>420);}
+tb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.addEventListener('scroll',topState,{passive:true});
+
+/* ---------------- global ---------------- */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(S.sheet){closeSheet();return;}
+  if(S.panel){closePanel();return;}
+  if(S.drawer)setDrawer(false);
+});
+document.addEventListener('click',function(e){
+  if(!S.panel)return;
+  if($('panel').contains(e.target)||$('bell').contains(e.target))return;
+  closePanel();
+});
+window.addEventListener('resize',function(){
+  if(S.panel)placePanel();
+  if(window.innerWidth>1023)$('pScrim').classList.remove('on');
+  lock();
+});
+window.addEventListener('scroll',function(){if(S.panel&&window.innerWidth>1023)placePanel();},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.session)me(true);});
+window.addEventListener('focus',function(){if(S.session)me(false);});
+setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)me(false);},45000);
+
+/* ---------------- boot ---------------- */
+function step(name,f){try{f();}catch(e){try{console.error('[contact:'+name+']',e);}catch(x){}}}
+step('session',readSession);
+step('bell',paintBell);
+step('enter',paintEnter);
+step('drawer',paintDrawer);
+step('draft',restoreDraft);
+step('validate',function(){paintSubmit();});
+step('reveals',reveals);
+step('top',topState);
+step('gate',mountGate);
+camps().catch(function(){});
+if(S.session)me(true).catch(function(){});
+})();
+</script>
 </body>
 </html>
