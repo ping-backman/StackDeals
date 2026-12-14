@@ -1,203 +1,1179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy | StackDeals</title>
-  <meta name="description" content="StackDeals Privacy Policy. How we collect, use, and protect your data.">
-  <meta name="robots" content="INDEX,FOLLOW">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
-  <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .legal-page { max-width: 800px; margin: 0 auto; padding: 48px 20px 80px; }
-    .legal-page h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
-    .legal-page .legal-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
-    .legal-page h2 { font-size: 20px; font-weight: 700; margin: 32px 0 12px; color: var(--text); }
-    .legal-page p, .legal-page li { font-size: 15px; color: #334155; line-height: 1.75; }
-    .legal-page ol { padding-left: 24px; }
-    .legal-page ol > li { margin-bottom: 28px; }
-    .legal-page ol > li::marker { font-weight: 800; color: var(--primary); }
-    .legal-page ul { padding-left: 20px; margin: 8px 0; }
-    .legal-page ul li { margin-bottom: 6px; }
-    .legal-page strong { color: var(--text); }
-    .legal-page a { color: var(--primary); }
-    .legal-page .section-anchor { scroll-margin-top: 80px; }
-    .legal-page .toc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 32px; }
-    .legal-page .toc h3 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 12px; }
-    .legal-page .toc ol { padding-left: 20px; }
-    .legal-page .toc li { margin-bottom: 4px; }
-    .legal-page .toc a { font-size: 14px; color: var(--primary); text-decoration: none; }
-    .legal-page .toc a:hover { text-decoration: underline; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Privacy Policy | StackDeals</title>
+<meta name="description" content="What StackDeals collects, why, who processes it, how long we keep it, and how to exercise your rights. Plain-language privacy policy for UK, EU, US and Canadian visitors.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   STACKDEALS · PRIVACY POLICY — ONE FILE.
+   No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
+   ========================================================================== */
+:root{
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
+  --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
+  --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
+  --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
+  --r50:#fef2f2;--r200:#fecaca;--r600:#dc2626;--r800:#991b1b;
+  --ro50:#fff1f2;--ro300:#fda4af;--ro600:#e11d48;--ro700:#be123c;
+  --v50:#f5f3ff;--v200:#ddd6fe;--v600:#7c3aed;--v700:#6d28d9;--fu600:#c026d3;--i600:#4f46e5;--c700:#0e7490;
+  --t-micro:10px;--t-meta:11px;--t-small:12px;--t-body:13.5px;--t-title:14px;--t-sub:16px;--t-head:20px;
+  --nav:64px;--max:1280px;
+  --shx:0 1px 2px rgba(15,23,42,.06);--shs:0 1px 2px 0 rgba(0,0,0,.05);
+  --shm:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --shc:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.09);
+  --shch:0 6px 28px rgba(15,23,42,.16);
+  --shp:0 12px 40px -8px rgba(15,23,42,.24),0 2px 8px rgba(15,23,42,.08);
+  --shmo:0 25px 50px -12px rgba(0,0,0,.25);--shu:0 -8px 28px -14px rgba(15,23,42,.28);
+  --ez:cubic-bezier(.2,.8,.3,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+body{margin:0;background:var(--s50);color:var(--s800);font-size:var(--t-title);line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure,dl{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:var(--b600);text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none;border:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--b600);outline-offset:2px;border-radius:6px}
+.hide{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:var(--s300) var(--s100)}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--s100);border-radius:999px}
+::-webkit-scrollbar-thumb{background:var(--s300);border-radius:999px;border:2px solid var(--s100)}
+::-webkit-scrollbar-thumb:hover{background:var(--b600)}
+.noscroll::-webkit-scrollbar{display:none}
+.noscroll{-ms-overflow-style:none;scrollbar-width:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--s200);box-shadow:var(--shx)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:var(--nav);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--s900);flex:0 1 auto;min-width:0}
+.mark{width:32px;height:32px;background:var(--b600);border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:18px;line-height:1;flex:0 0 auto;box-shadow:var(--shm)}
+.word{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.025em;color:var(--s900);white-space:nowrap;line-height:1.1}
+.word i{font-style:normal;color:var(--b600)}
+.word em{font-style:normal;font-size:.7em;font-weight:500;color:var(--s400);letter-spacing:0}
+.links{display:flex;align-items:center;justify-content:center;gap:24px;flex:1 1 auto;font-size:var(--t-title);font-weight:600;min-width:0}
+.links a{color:var(--s600);transition:color .15s;position:relative;padding:4px 0;white-space:nowrap}
+.links a:hover{color:var(--b600)}
+.links a.on{color:var(--b600)}
+.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:var(--b600);border-radius:2px}
+.right{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);
+  font-size:var(--t-small);font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;flex:0 0 auto;transition:background .15s,border-color .15s}
+.pill:hover{background:var(--a100);border-color:var(--a300)}
+.pill b{font-variant-numeric:tabular-nums;font-size:var(--t-body);font-weight:900}
+.bell{position:relative;width:36px;height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  border-radius:999px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);transition:background .15s,border-color .15s,transform .15s}
+.bell:hover{background:var(--a100);border-color:var(--a300)}
+.bell:active{transform:scale(.94)}
+.bell.on{background:var(--a500);border-color:var(--a500);color:#fff}
+.bell svg{width:18px;height:18px}
+.bell-n{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;background:var(--ro600);color:#fff;
+  font-size:9px;font-weight:800;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
+.bell.ring svg{animation:ring .7s ease;transform-origin:50% 12%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.burger{width:36px;height:36px;flex:0 0 auto;display:none;align-items:center;justify-content:center;border-radius:8px;color:var(--s700);transition:background .15s,color .15s}
+.burger:hover{background:var(--s100);color:var(--b600)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:.2s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.on span{background:transparent}
+.burger.on span::before{top:0;transform:rotate(45deg)}
+.burger.on span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:75;background:#fff;border-bottom:1px solid var(--s200);
+  box-shadow:var(--shp);max-height:calc(100vh - var(--nav));overflow-y:auto;transform:translateY(-12px);opacity:0;
+  pointer-events:none;transition:.2s var(--ez)}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.drawer-in{padding:4px 0 10px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 18px;
+  color:var(--s900);font-size:var(--t-title);font-weight:600;border-bottom:1px solid var(--s100);transition:background .15s}
+.dl:hover{background:var(--s50)}
+.dl:last-child{border-bottom:none}
+.dl .ar{color:var(--s300);font-size:var(--t-title);flex:0 0 auto}
+.dl .n{font-size:var(--t-meta);font-weight:800;color:var(--a700);flex:0 0 auto}
+.dh{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);padding:14px 18px 6px}
+.dsoon{font-size:9px;font-weight:800;text-transform:uppercase;color:var(--s400);border:1px solid var(--s200);padding:1px 6px;border-radius:999px}
+.dfoot{padding:12px 18px 4px}
+.dout{font-size:var(--t-body);font-weight:700;color:var(--s500);text-decoration:underline}
+.dout:hover{color:var(--s900)}
+
+/* ---------- notification panel ---------- */
+.panel{position:fixed;z-index:102;width:400px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--s200);
+  border-radius:12px;box-shadow:var(--shp);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.98);
+  transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s var(--ez)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel.sheetmode{left:0;right:0;bottom:0;top:auto!important;width:100%;max-width:none;border-radius:20px 20px 0 0;border-bottom:none;
+  transform:translateY(102%);opacity:1;transform-origin:bottom center;padding-bottom:env(safe-area-inset-bottom,0px);
+  box-shadow:var(--shu);transition:transform .3s var(--ez)}
+.panel.sheetmode.on{transform:none}
+.grip{display:none;width:40px;height:4px;border-radius:999px;background:var(--s300);margin:9px auto 2px}
+.panel.sheetmode .grip{display:block}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--s200)}
+.pt{flex:1;font-size:var(--t-sub);font-weight:800;letter-spacing:-.01em;color:var(--s900)}
+.pmark{padding:4px 8px;border-radius:6px;font-size:var(--t-meta);font-weight:700;color:var(--b600)}
+.pmark:hover{background:var(--b50)}
+.px{display:none;width:28px;height:28px;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;align-items:center;justify-content:center}
+.panel.sheetmode .px{display:flex}
+.pb{max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain}
+.nrow{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--s100);position:relative;transition:background .15s}
+.nrow:last-child{border-bottom:none}
+.nrow:hover{background:var(--s50)}
+.nrow.unread{background:var(--b50)}
+.nrow.unread:hover{background:var(--b100)}
+.nrow.unread::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:999px;background:var(--b600)}
+.nic{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.nic.amber{background:var(--a50);border:1px solid var(--a200)}
+.nic.green{background:var(--e50);border:1px solid var(--e200)}
+.nic.blue{background:var(--b50);border:1px solid var(--b200)}
+.nic.rose{background:var(--ro50);border:1px solid var(--ro300)}
+.nic.violet{background:var(--v50);border:1px solid var(--v200)}
+.ng{flex:1;min-width:0}
+.ngt{font-size:var(--t-body);color:var(--s800);line-height:1.45;font-weight:500}
+.nmeta{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.nmeta time{font-size:var(--t-meta);color:var(--s400);font-weight:600}
+.cid{font-size:var(--t-micro);font-weight:800;color:var(--b800);background:var(--b50);border:1px solid var(--b200);padding:1px 7px;
+  border-radius:999px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pempty{padding:34px 24px;text-align:center}
+.pempty .big{font-size:30px;display:block;margin-bottom:9px;opacity:.8}
+.pempty h4{font-size:var(--t-title);font-weight:800;margin-bottom:5px;color:var(--s900)}
+.pempty p{font-size:var(--t-small);color:var(--s500);line-height:1.5}
+.pf{padding:10px 16px;border-top:1px solid var(--s200);background:var(--s50);text-align:center}
+.pf a{font-size:var(--t-small);font-weight:700}
+.pscrim{position:fixed;inset:0;z-index:101;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.pscrim.on{opacity:1;pointer-events:auto}
+
+/* ---------- sheets ---------- */
+.sscrim{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
+.sscrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:101;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:var(--shu);
+  transform:translateY(102%);pointer-events:none;transition:transform .3s var(--ez);
+  padding-bottom:env(safe-area-inset-bottom,0px);max-height:92vh;overflow-y:auto}
+.sheet.on{transform:none;pointer-events:auto}
+.sheet .grip{display:block;margin:8px auto 2px}
+.sh{display:flex;align-items:flex-start;gap:12px;padding:6px 18px 11px;border-bottom:1px solid var(--s200)}
+.sh h3{flex:1;font-size:var(--t-sub);font-weight:800;color:var(--s900);line-height:1.35}
+.sx{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;display:flex;align-items:center;justify-content:center}
+.sx:hover{background:var(--s100);color:var(--s900)}
+.sb{padding:14px 18px 18px}
+@media(min-width:640px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(94vw,470px);border-radius:12px;border:1px solid var(--s200);
+    box-shadow:var(--shmo);transform:translate(-50%,-46%) scale(.97);opacity:0;max-height:88vh;pointer-events:none;
+    transition:transform .2s var(--ez),opacity .2s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sheet .grip{display:none}
+  .sh{padding:16px 20px 11px}.sb{padding:15px 20px 20px}
+}
+
+/* ---------- primitives ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;
+  font-size:var(--t-body);font-weight:700;color:#fff;background:var(--b600);transition:background .15s,transform .15s}
+.btn:hover{background:var(--b700)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--s300);cursor:not-allowed;transform:none}
+.btn.full{width:100%}.btn.sm{padding:8px 13px;font-size:var(--t-small)}
+.btn.warm{background:var(--a500);color:var(--s900)}.btn.warm:hover{background:var(--a400)}
+.btn.ghost{background:#fff;color:var(--s600);border:1px solid var(--s300)}
+.btn.ghost:hover{background:var(--s100);color:var(--s900)}
+.spin{width:26px;height:26px;border-radius:999px;border:3px solid var(--s200);border-top-color:var(--b600);animation:sp 1s linear infinite;margin:0 auto 12px}
+.spin.sm{width:15px;height:15px;border-width:2px;margin:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- page ---------- */
+.main{flex:1 0 auto;width:100%;max-width:var(--max);margin:0 auto;padding:20px 24px 40px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:24px;color:#fff;
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 38%,#0e7490 100%);box-shadow:var(--shc);margin-bottom:14px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(92% 80% at 88% -18%,rgba(255,255,255,.22),transparent 58%),radial-gradient(72% 70% at 2% 118%,rgba(59,130,246,.34),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;
+  background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:16px 16px}
+.hero-k{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:9px}
+.hero-k i{width:7px;height:7px;border-radius:999px;background:#6ee7b7;box-shadow:0 0 8px #6ee7b7;flex:0 0 auto}
+.hero h1{font-size:clamp(21px,4.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.hero p{font-size:var(--t-body);color:rgba(255,255,255,.92);margin-top:9px;max-width:66ch;line-height:1.65}
+.hero-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);font-size:var(--t-meta);font-weight:700;backdrop-filter:blur(4px)}
+
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sm{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px;box-shadow:var(--shc)}
+.sm.ok{border-color:var(--e200);background:linear-gradient(160deg,#ecfdf5,#fff 60%)}
+.sm.no{border-color:var(--r200);background:linear-gradient(160deg,#fef2f2,#fff 60%)}
+.sm.you{border-color:var(--b200);background:linear-gradient(160deg,#eff6ff,#fff 60%)}
+.sm-h{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.sm-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;background:#fff;border:1px solid var(--s200)}
+.sm-h h2{font-size:var(--t-title);font-weight:800;color:var(--s900);letter-spacing:-.01em}
+.sm ul{display:flex;flex-direction:column;gap:6px}
+.sm li{position:relative;padding-left:15px;font-size:var(--t-small);color:var(--s600);line-height:1.55}
+.sm li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:999px;background:var(--s300)}
+.sm.ok li::before{background:var(--e600)}
+.sm.no li::before{background:var(--r600)}
+.sm.you li::before{background:var(--b600)}
+
+.req{background:#fff;border:1px solid var(--b200);border-radius:12px;padding:18px;box-shadow:var(--shc);
+  background:linear-gradient(160deg,#eff6ff,#fff 65%);margin-bottom:14px}
+.req-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.req-h .ic{font-size:19px;flex:0 0 auto;line-height:1.2}
+.req-h h2{font-size:var(--t-sub);font-weight:800;color:var(--s900);letter-spacing:-.015em}
+.req-h p{font-size:var(--t-small);color:var(--s600);margin-top:4px;line-height:1.6}
+.req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.rq{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--s200);
+  border-radius:10px;padding:13px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.rq:hover{border-color:var(--b300);box-shadow:var(--shc);transform:translateY(-1px)}
+.rq b{font-size:var(--t-title);font-weight:800;color:var(--s900);display:flex;align-items:center;gap:7px}
+.rq span{font-size:var(--t-meta);color:var(--s500);line-height:1.5}
+.rq .go{font-size:var(--t-meta);font-weight:800;color:var(--b700);margin-top:2px}
+.req-f{margin-top:12px;padding-top:11px;border-top:1px dashed var(--b200);font-size:var(--t-meta);color:var(--s500);line-height:1.6}
+.req-f code{font-family:ui-monospace,Menlo,monospace;font-size:var(--t-micro);background:var(--s100);padding:1px 5px;border-radius:4px}
+
+.regionbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rb-lbl{font-size:var(--t-micro);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--s400);flex:0 0 auto}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--s200);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--shs);flex:0 0 auto;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);transition:all .15s;white-space:nowrap}
+.seg button:hover{background:var(--s100);color:var(--s900)}
+.seg button.on{background:var(--s900);color:#fff}
+
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.searchwrap{position:relative;flex:1 1 240px;min-width:180px}
+.searchwrap svg{width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--s400);pointer-events:none}
+.inp{width:100%;padding:9px 12px 9px 36px;font-size:16px;background:#fff;border:1px solid var(--s200);border-radius:8px;
+  outline:none;color:var(--s800);transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--b500);box-shadow:0 0 0 2px rgba(59,130,246,.35)}
+.count{font-size:var(--t-meta);font-weight:700;color:var(--s500);background:#fff;border:1px solid var(--s200);
+  padding:6px 11px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+
+.tocrail{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:14px}
+.tocchip{padding:6px 13px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);background:#fff;
+  border:1px solid var(--s200);white-space:nowrap;flex:0 0 auto;transition:all .18s}
+.tocchip:hover{background:var(--s100);border-color:var(--s300)}
+.tocchip.on{background:var(--b600);border-color:var(--b600);color:#fff}
+
+.split{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(var(--nav) + 16px);background:#fff;border:1px solid var(--s200);border-radius:12px;
+  padding:14px;box-shadow:var(--shc);max-height:calc(100vh - var(--nav) - 32px);overflow-y:auto}
+.toc-h{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);margin-bottom:9px}
+.toc a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;font-size:var(--t-small);font-weight:600;
+  color:var(--s600);transition:background .15s,color .15s}
+.toc a:hover{background:var(--s50);color:var(--s900)}
+.toc a.on{background:var(--b50);color:var(--b800)}
+.toc a i{width:20px;height:20px;border-radius:6px;background:var(--s100);color:var(--s500);display:flex;align-items:center;
+  justify-content:center;font-size:var(--t-micro);font-weight:800;font-style:normal;flex:0 0 auto;transition:background .15s,color .15s}
+.toc a.on i{background:var(--b600);color:#fff}
+.toc-f{margin-top:12px;padding-top:12px;border-top:1px dashed var(--s200);display:flex;flex-direction:column;gap:8px}
+
+.doc{min-width:0;display:flex;flex-direction:column;gap:14px}
+.sec{background:#fff;border:1px solid #dbe2ea;border-radius:12px;padding:20px;box-shadow:var(--shc);scroll-margin-top:calc(var(--nav) + 18px)}
+.sec-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:11px}
+.sec-n{width:30px;height:30px;border-radius:9px;background:var(--s900);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:var(--t-small);font-weight:800;flex:0 0 auto}
+.sec-h h2{flex:1;font-size:var(--t-sub);font-weight:800;letter-spacing:-.015em;color:var(--s900);line-height:1.3;min-width:0}
+.copy{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--s200);border-radius:7px;background:var(--s50);
+  color:var(--s500);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.copy:hover{background:var(--b50);border-color:var(--b200);color:var(--b700)}
+.copy svg{width:14px;height:14px}
+.sec p{font-size:var(--t-body);color:var(--s600);line-height:1.75}
+.sec p + p{margin-top:9px}
+.sec strong{color:var(--s900)}
+.sec ul{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.sec ul li{position:relative;padding-left:16px;font-size:var(--t-body);color:var(--s600);line-height:1.7}
+.sec ul li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:999px;background:var(--b300)}
+
+.tbl{margin-top:12px;border:1px solid var(--s200);border-radius:10px;overflow:hidden}
+.tbl-h{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;background:var(--s50);padding:9px 13px;
+  font-size:var(--t-micro);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--s400);border-bottom:1px solid var(--s200)}
+.tbl-r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:11px 13px;border-bottom:1px solid var(--s100);
+  font-size:var(--t-small);line-height:1.6}
+.tbl-r:last-child{border-bottom:none}
+.tbl-r:hover{background:var(--s50)}
+.tbl-r b{color:var(--s900);font-weight:700;font-size:var(--t-small)}
+.tbl-r span{color:var(--s600);min-width:0}
+.tbl-r code{font-family:ui-monospace,Menlo,monospace;font-size:var(--t-micro);background:var(--s100);
+  border:1px solid var(--s200);padding:1px 5px;border-radius:4px;color:var(--s700);word-break:break-all}
+
+.note{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:10px;font-size:var(--t-body);line-height:1.65;margin-top:11px}
+.note .ic{font-size:15px;flex:0 0 auto;line-height:1.35}
+.note.warn{background:var(--a50);border:1px solid var(--a200);color:var(--a800)}
+.note.info{background:var(--b50);border:1px solid var(--b200);color:var(--b800)}
+.note.ok{background:var(--e50);border:1px solid var(--e200);color:var(--e800)}
+.note.bad{background:var(--r50);border:1px solid var(--r200);color:var(--r800)}
+.note strong{color:inherit}
+
+.rights{display:flex;flex-direction:column;gap:11px;margin-top:12px}
+.rt{border:1px solid var(--s200);border-radius:10px;padding:14px;background:var(--s50)}
+.rt.hi{border-color:var(--b300);background:var(--b50)}
+.rt-h{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.rt-h h3{font-size:var(--t-title);font-weight:800;color:var(--s900);flex:1 1 auto;min-width:0}
+.rt-tag{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;
+  background:#fff;border:1px solid var(--s200);color:var(--s500);flex:0 0 auto}
+.rt.hi .rt-tag{background:var(--b600);border-color:var(--b600);color:#fff}
+.rt ul{margin-top:0}
+.rt p{font-size:var(--t-small);color:var(--s600);line-height:1.65;margin-top:8px}
+
+.nomatch{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:34px 20px;text-align:center;color:var(--s500);box-shadow:var(--shc)}
+.nomatch h4{font-size:var(--t-sub);font-weight:700;color:var(--s700);margin-bottom:6px}
+.nomatch p{font-size:var(--t-body);margin-bottom:14px}
+
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.seen{opacity:1;transform:none;transition:opacity .45s var(--ez),transform .45s var(--ez)}
+
+/* ---------- toasts + top + footer ---------- */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
+  box-shadow:var(--shp);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.toast.in{opacity:1;transform:none}
+.toast.ok{background:var(--e700)}.toast.err{background:#b91c1c}.toast.gold{background:var(--a700)}
+.top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;background:var(--s900);color:#fff;border:1px solid var(--s700);box-shadow:var(--shp);opacity:0;
+  transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s var(--ez),transform .25s var(--ez),background .15s}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top:hover{background:var(--b600);border-color:var(--b500)}
+.top:active{transform:scale(.94)}
+.top svg{width:19px;height:19px}
+.foot{border-top:1px solid var(--s200);background:#fff;padding:30px 24px;margin-top:auto}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:var(--t-small);font-weight:600}
+.fnav a{color:var(--s500)}.fnav a:hover{color:var(--b600)}
+.fnote{color:var(--s400);font-size:var(--t-meta);text-align:center;max-width:672px;line-height:1.6}
+
+/* ---------- responsive ---------- */
+@media(max-width:1023px){
+  .links{display:none}.burger{display:flex}.nav-in{gap:10px}
+  .split{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .summary{grid-template-columns:1fr}
+}
+@media(min-width:1024px){.tocrail{display:none}}
+@media(max-width:639px){
+  :root{--t-micro:10px;--t-meta:11px;--t-small:11.5px;--t-body:13px;--t-title:14px;--t-sub:15px;--t-head:17px}
+  .main{padding:16px 14px 28px}
+  .nav-in{padding:0 12px;gap:8px}
+  .brand{gap:6px}.mark{width:28px;height:28px;font-size:16px;border-radius:7px}
+  .right{gap:6px}.pill{padding:6px 11px;gap:4px}
+  .bell,.burger{width:33px;height:33px}.bell svg{width:17px;height:17px}
+  .hero{padding:18px 16px;border-radius:12px}
+  .hero h1{font-size:21px}
+  .sec{padding:16px}
+  .sec-n{width:27px;height:27px;border-radius:8px}
+  .sm{padding:14px}
+  .req{padding:15px}
+  .req-grid{grid-template-columns:1fr}
+  .tbl-h{display:none}
+  .tbl-r{grid-template-columns:1fr;gap:4px}
+  .tbl-r b{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--s400)}
+  .foot{padding:24px 14px}
+  .top{right:14px;bottom:14px;width:41px;height:41px}
+}
+@media(max-width:400px){
+  .nav-in{padding:0 10px;gap:6px}
+  .brand{gap:5px}.mark{width:25px;height:25px;font-size:14px;border-radius:6px}
+  .word{font-size:15px}
+  .right{gap:4px}.pill{padding:5px 9px;font-size:var(--t-meta);gap:0}.pill .gift{display:none}
+  .bell,.burger{width:31px;height:31px}.bell svg{width:16px;height:16px}
+  .burger span,.burger span::before,.burger span::after{width:16px}
+  .seg button{padding:5px 10px;font-size:var(--t-meta)}
+  .rb-lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .spin{animation-duration:1s!important;animation-iteration-count:infinite!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  .nav,.drawer,.scrim,.panel,.pscrim,.sheet,.sscrim,.toasts,.top,.tools,.tocrail,.toc,.foot,.burger,.copy,.regionbar,.req-grid{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .main{padding:0;max-width:none}
+  .split{display:block}
+  .hero,.sec,.sm,.req,.rt{box-shadow:none;border:1px solid #999;background:#fff!important;color:#000!important;break-inside:avoid}
+  .hero h1,.hero p,.hero-k,.hchip{color:#000!important;text-shadow:none}
+  .hero::before,.hero::after{display:none}
+  .sec p,.sec ul li,.tbl-r span,.sm li,.rt p{color:#000}
+  .reveal{opacity:1;transform:none}
+  .sec.hide,.rt.hide{display:block!important}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-      StackDeals
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <span class="mark">S</span>
+      <span class="word">Stack<i>Deals</i> <em>Privacy</em></span>
     </a>
-    <nav>
-      <a href="/">Giveaway</a>
-      <a href="/contest-rules.html">Official Rules</a>
-      <a href="/privacy.html" style="color:var(--primary)">Privacy</a>
-      <a href="/terms.html">Terms</a>
+    <nav class="links">
+      <a href="/deals/">Hot Deals</a>
+      <a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a>
+      <a href="/deals/tips.html">Deal Tips</a>
+      <a href="/contest-rules.html">Rules</a>
     </nav>
-  </header>
+    <div class="right">
+      <a class="pill" id="enter" href="/giveaway.html"><span class="gift">🎁</span> Enter Free</a>
+      <button class="bell" id="bell" aria-label="Notifications"></button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
 
-  <main class="legal-page">
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"><div class="drawer-in" id="drawerIn"></div></div>
+
+<main class="main">
+
+  <section class="hero">
+    <span class="hero-k"><i></i> Plain language, no small print</span>
     <h1>Privacy Policy</h1>
-    <p class="legal-sub">StackDeals (getstackdeals.xyz) &bull; Effective: November 2026 &bull; Last Updated: November 2026</p>
-
-    <div class="toc">
-      <h3>Table of Contents</h3>
-      <ol>
-        <li><a href="#p1">Information We Collect</a></li>
-        <li><a href="#p2">How We Use Your Information</a></li>
-        <li><a href="#p3">Cookies &amp; Local Storage</a></li>
-        <li><a href="#p4">Third-Party Service Providers</a></li>
-        <li><a href="#p5">Data Retention</a></li>
-        <li><a href="#p6">International Data Transfers</a></li>
-        <li><a href="#p7">Your Rights (GDPR / UK GDPR)</a></li>
-        <li><a href="#p8">Your Rights (CCPA / US Residents)</a></li>
-        <li><a href="#p9">Children's Privacy</a></li>
-        <li><a href="#p10">Unsubscribing &amp; Account Deletion</a></li>
-        <li><a href="#p11">Changes to This Policy</a></li>
-        <li><a href="#p12">Contact Us</a></li>
-      </ol>
+    <p>StackDeals runs verified Amazon deals and free giveaways. To do that we need an email address, a way to stop bots, and a record of the entries you earn. This page lists exactly what we hold, who touches it, and how to get it changed or deleted.</p>
+    <div class="hero-meta">
+      <span class="hchip">Effective: December 2026</span>
+      <span class="hchip">Last updated: December 2026</span>
+      <span class="hchip">UK · EU · US · CA</span>
     </div>
+  </section>
 
-    <ol>
-      <li class="section-anchor" id="p1">
-        <h2>1. Information We Collect</h2>
-        <p>When you enter a giveaway, subscribe to our deals newsletter, or participate in bonus entry tasks on StackDeals, we collect the following categories of information:</p>
-        <ul>
-          <li><strong>Contact Information:</strong> Your email address, verified via double opt-in confirmation.</li>
-          <li><strong>Referral &amp; Activity Data:</strong> Your unique referral code, daily check-in timestamps, completed bonus actions, video watch credits, and cumulative reward point totals.</li>
-          <li><strong>Technical &amp; Security Data:</strong> Hashed IP addresses (never stored in plain text), browser user-agent strings, country/region metadata from Cloudflare's edge network, and Cloudflare Turnstile security tokens. This data is used strictly to prevent automated bots, duplicate accounts, and referral fraud.</li>
-        </ul>
-        <p>We do <strong>not</strong> collect payment information, government-issued identifiers, or sensitive personal data.</p>
-      </li>
-
-      <li class="section-anchor" id="p2">
-        <h2>2. How We Use Your Information</h2>
-        <ul>
-          <li>To verify your giveaway entry and manage your account.</li>
-          <li>To track your entry points and maintain the points ledger.</li>
-          <li>To conduct weighted random winner drawings and deliver digital gift card prizes.</li>
-          <li>To send transactional emails: verification links, rank updates, and contest countdown reminders.</li>
-          <li>To send curated deal newsletters (only if you opted in at signup).</li>
-          <li>To detect and block fraudulent, automated, or VPN/proxy-masked entries.</li>
-          <li>To improve the security and integrity of our sweepstakes.</li>
-        </ul>
-        <p>We do <strong>not</strong> sell, rent, or trade your personal information to third parties for marketing purposes.</p>
-      </li>
-
-      <li class="section-anchor" id="p3">
-        <h2>3. Cookies &amp; Local Storage</h2>
-        <p>StackDeals does <strong>not</strong> set third-party tracking cookies. We use the following client-side storage mechanisms:</p>
-        <ul>
-          <li><strong>localStorage:</strong> We store your login session token and referral attribution code in your browser's localStorage. This allows you to remain logged in across page visits and ensures referral links are properly attributed. You can clear this data at any time via your browser settings.</li>
-          <li><strong>Cloudflare Turnstile:</strong> Our bot-protection service may set a session cookie necessary for the security check to function. This is not used for advertising or tracking.</li>
-        </ul>
-        <p>Our partner content site (WatchCinematix) may use session storage for ad frequency capping. No cross-site tracking identifiers are shared between StackDeals and its advertising partners.</p>
-      </li>
-
-      <li class="section-anchor" id="p4">
-        <h2>4. Third-Party Service Providers</h2>
-        <p>We share limited operational data only with trusted infrastructure providers required to run the service. All providers are bound by data processing agreements:</p>
-        <ul>
-          <li><strong>Cloudflare:</strong> Edge hosting, D1 database storage, KV caching, and Turnstile bot protection. Cloudflare processes IP addresses and user-agent strings as part of standard edge routing and security.</li>
-          <li><strong>Resend:</strong> Delivery of transactional verification codes and contest alert emails. Resend receives your email address and the content of the transactional message.</li>
-          <li><strong>Kit (ConvertKit):</strong> Management of verified newsletter subscribers and deal broadcasts. Kit receives your email address only if you opted in to marketing communications.</li>
-          <li><strong>CPAlead / Partner Networks:</strong> Pseudonymous user identifiers (subid) passed when you voluntarily choose to complete third-party promotional offers, so points can be credited to your account. No email address or personal identity is shared with offer networks.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="p5">
-        <h2>5. Data Retention</h2>
-        <ul>
-          <li><strong>Active entrant records:</strong> Retained for the duration of the campaign plus <strong>24 months</strong> for winner verification, tax compliance, and dispute resolution.</li>
-          <li><strong>Unverified / pending signups:</strong> Automatically purged after 72 hours if the verification link expires without confirmation.</li>
-          <li><strong>Winner records:</strong> Retained for <strong>36 months</strong> for legal and regulatory compliance.</li>
-          <li><strong>Newsletter subscribers:</strong> Retained until you unsubscribe.</li>
-          <li><strong>Security logs (hashed IPs, Turnstile tokens):</strong> Retained for <strong>90 days</strong>, then deleted.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="p6">
-        <h2>6. International Data Transfers</h2>
-        <p>StackDeals is operated from the United States. If you are accessing from the United Kingdom, Canada, or the European Economic Area, your data will be transferred to and processed in the United States.</p>
-        <p>We rely on Standard Contractual Clauses (SCCs) and applicable adequacy decisions to ensure that international transfers of personal data are conducted in compliance with the UK GDPR, EU GDPR, and Canada's PIPEDA. By using StackDeals, you consent to such transfers.</p>
-      </li>
-
-      <li class="section-anchor" id="p7">
-        <h2>7. Your Rights (GDPR / UK GDPR)</h2>
-        <p>If you are a resident of the United Kingdom or the European Economic Area, you have the following rights under the UK GDPR and EU GDPR:</p>
-        <ul>
-          <li><strong>Right to Access:</strong> Request a copy of the personal data we hold about you.</li>
-          <li><strong>Right to Rectification:</strong> Request correction of inaccurate or incomplete data.</li>
-          <li><strong>Right to Erasure:</strong> Request deletion of your personal data ("right to be forgotten"), subject to legal retention obligations.</li>
-          <li><strong>Right to Restrict Processing:</strong> Request that we limit how we use your data in certain circumstances.</li>
-          <li><strong>Right to Data Portability:</strong> Receive your data in a structured, machine-readable format.</li>
-          <li><strong>Right to Object:</strong> Object to processing based on legitimate interests, including direct marketing.</li>
-          <li><strong>Right to Withdraw Consent:</strong> Withdraw marketing consent at any time without affecting prior processing.</li>
-        </ul>
-        <p>To exercise any of these rights, email <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a>. We will respond within 30 days.</p>
-      </li>
-
-      <li class="section-anchor" id="p8">
-        <h2>8. Your Rights (CCPA / US Residents)</h2>
-        <p>If you are a California resident, you have the following rights under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA):</p>
-        <ul>
-          <li><strong>Right to Know:</strong> Request disclosure of the categories and specific pieces of personal information we have collected about you.</li>
-          <li><strong>Right to Delete:</strong> Request deletion of your personal information, subject to certain exceptions.</li>
-          <li><strong>Right to Opt-Out of Sale:</strong> StackDeals does <strong>not sell</strong> personal information. We do not share personal information with third parties for cross-context behavioral advertising.</li>
-          <li><strong>Right to Non-Discrimination:</strong> We will not discriminate against you for exercising your privacy rights.</li>
-        </ul>
-        <p>To submit a request, email <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a>. We will respond within 45 days.</p>
-      </li>
-
-      <li class="section-anchor" id="p9">
-        <h2>9. Children's Privacy</h2>
-        <p>StackDeals is not directed at children under the age of 18. We do not knowingly collect personal information from anyone under 18. If you believe a minor has provided us with personal information, contact us immediately at <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> and we will delete the information promptly.</p>
-      </li>
-
-      <li class="section-anchor" id="p10">
-        <h2>10. Unsubscribing &amp; Account Deletion</h2>
-        <ul>
-          <li><strong>Marketing emails:</strong> Click the "Unsubscribe" link in the footer of any marketing email. This takes effect immediately.</li>
-          <li><strong>Transactional emails:</strong> Verification and prize-notification emails are required for sweepstakes participation and cannot be opted out of while your entry is active.</li>
-          <li><strong>Account deletion:</strong> To request complete deletion of your giveaway account and all associated data, email <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> from the email address associated with your account. We will process deletion requests within 30 days, subject to legal retention obligations for winner records.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="p11">
-        <h2>11. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Material changes will be posted on this page with an updated "Last Updated" date. Your continued use of StackDeals after any changes constitutes acceptance of the revised policy. We encourage you to review this page periodically.</p>
-      </li>
-
-      <li class="section-anchor" id="p12">
-        <h2>12. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy or our data practices, contact us at:</p>
-        <ul>
-          <li><strong>Privacy inquiries:</strong> <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a></li>
-          <li><strong>General support:</strong> <a href="mailto:support@getstackdeals.xyz">support@getstackdeals.xyz</a></li>
-          <li><strong>Website:</strong> <a href="https://getstackdeals.xyz">https://getstackdeals.xyz</a></li>
-        </ul>
-      </li>
-    </ol>
-  </main>
-
-  <footer class="site-footer">
-    <div class="disc">
-      NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase or offer completion will not increase your chances of winning beyond the free daily/referral entry methods. Open only to legal residents of US/UK/CA, 18+. Void where prohibited.
+  <div class="summary">
+    <div class="sm ok">
+      <div class="sm-h"><span class="sm-ic">📋</span><h2>What we hold</h2></div>
+      <ul>
+        <li>Your email address and whether it is verified</li>
+        <li>Name and profile picture, only if you use Google</li>
+        <li>Your entries, per contest, and how they were earned</li>
+        <li>A hashed network address, country and browser type for fraud checks</li>
+      </ul>
     </div>
-    <div class="legal-links">
-      <a href="/contest-rules.html">Official Rules</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
+    <div class="sm no">
+      <div class="sm-h"><span class="sm-ic">🚫</span><h2>What we never do</h2></div>
+      <ul>
+        <li>Sell, rent or trade your personal data</li>
+        <li>Collect payment details or government identifiers</li>
+        <li>Send your email address to any advertiser</li>
+        <li>Subscribe you to marketing without a ticked box</li>
+      </ul>
     </div>
-    <p>&copy; 2026 StackDeals. All rights reserved.</p>
-  </footer>
+    <div class="sm you">
+      <div class="sm-h"><span class="sm-ic">🎛️</span><h2>What you control</h2></div>
+      <ul>
+        <li>Marketing emails — unticked by default, one-click unsubscribe</li>
+        <li>Google or email — your choice of sign-in route</li>
+        <li>Access, correction, deletion and portability on request</li>
+        <li>Browser storage — clear it any time in your settings</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="req">
+    <div class="req-h">
+      <span class="ic">✉️</span>
+      <div>
+        <h2>Make a privacy request</h2>
+        <p>Each button opens a pre-written email to our privacy inbox. Send it from the address on your account so we can verify it is you. We answer within 30 days for UK/EU rights and 45 days for California rights.</p>
+      </div>
+    </div>
+    <div class="req-grid">
+      <button class="rq" data-req="access">
+        <b>📄 Access my data</b>
+        <span>A copy of everything we hold about you, in a readable form.</span>
+        <span class="go">Compose request →</span>
+      </button>
+      <button class="rq" data-req="erase">
+        <b>🗑 Delete my account</b>
+        <span>Erase your account and entries, subject to winner-record retention.</span>
+        <span class="go">Compose request →</span>
+      </button>
+      <button class="rq" data-req="port">
+        <b>📦 Export my data</b>
+        <span>Your record in a structured, machine-readable format.</span>
+        <span class="go">Compose request →</span>
+      </button>
+      <button class="rq" data-req="object">
+        <b>🔕 Stop marketing</b>
+        <span>Withdraw consent and object to direct marketing.</span>
+        <span class="go">Compose request →</span>
+      </button>
+    </div>
+    <p class="req-f">Privacy inbox: <code>privacy@getstackdeals.xyz</code> · General support: <code>support@getstackdeals.xyz</code>. If we cannot verify your identity we may ask for extra confirmation before acting, and we will tell you why.</p>
+  </section>
+
+  <div class="regionbar">
+    <span class="rb-lbl">I live in</span>
+    <div class="seg" id="regSeg">
+      <button data-reg="all" class="on">Anywhere</button>
+      <button data-reg="uk">UK / EU</button>
+      <button data-reg="us">United States</button>
+      <button data-reg="ca">Canada</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" class="inp" id="q" placeholder="Search this policy…" aria-label="Search this policy">
+    </div>
+    <span class="count" id="count">14 sections</span>
+    <button class="btn ghost sm" id="print">🖨 Print</button>
+  </div>
+
+  <div class="tocrail noscroll" id="tocRail"></div>
+
+  <div class="split">
+    <aside class="toc" id="toc">
+      <p class="toc-h">Contents</p>
+      <nav id="tocNav"></nav>
+      <div class="toc-f">
+        <a class="btn ghost sm full" href="/contest-rules.html">Official Rules</a>
+        <a class="btn ghost sm full" href="/terms.html">Terms of Service</a>
+      </div>
+    </aside>
+
+    <div class="doc" id="doc">
+
+      <section class="sec reveal" id="p1" data-title="Who we are">
+        <div class="sec-h"><span class="sec-n">1</span><h2>Who we are</h2><button class="copy" data-copy="p1" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>StackDeals ("we", "us") operates <a href="https://getstackdeals.xyz">getstackdeals.xyz</a>, including the deals hub, giveaways and bonus-tasks pages. We are the controller of the personal data described here.</p>
+        <p>Privacy questions and requests: <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a>. Anything else: <a href="mailto:support@getstackdeals.xyz">support@getstackdeals.xyz</a>, or the <a href="/contact.html">contact form</a>.</p>
+      </section>
+
+      <section class="sec reveal" id="p2" data-title="What we collect">
+        <div class="sec-h"><span class="sec-n">2</span><h2>What we collect</h2><button class="copy" data-copy="p2" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Only what the service needs to function. Nothing here is bought in from data brokers.</p>
+        <div class="tbl">
+          <div class="tbl-h"><span>Category</span><span>Exactly what, and when</span></div>
+          <div class="tbl-r"><b>Account</b><span>Email address; a normalised form of it so trivial variations cannot register twice; whether it is verified and how; the date you joined and were last seen.</span></div>
+          <div class="tbl-r"><b>Google profile</b><span>Only if you choose Google sign-in: your name, profile picture URL, and Google's account identifier. See section 4.</span></div>
+          <div class="tbl-r"><b>Entries</b><span>Your referral code, who referred you, and an append-only ledger of every entry movement — type, source reference, amount, timestamp and which contest it belongs to.</span></div>
+          <div class="tbl-r"><b>Consent</b><span>Whether you ticked the marketing box, when, and which version of the wording you saw. Rules acceptance is recorded separately from marketing consent.</span></div>
+          <div class="tbl-r"><b>Security</b><span>A salted hash of your network address (never the address itself in our database), country and region from the network edge, browser user-agent, and bot-check tokens.</span></div>
+          <div class="tbl-r"><b>Bonus tasks</b><span>For each task you start or complete: the network, the offer identifier, a pseudonymous lead identifier, the payout amount, entries awarded, and the hashed network address captured when you started it.</span></div>
+          <div class="tbl-r"><b>Deal reports</b><span>Reason, your optional note, and your optional email address with a separate marketing-consent flag. Reports can be submitted without an account.</span></div>
+          <div class="tbl-r"><b>Deal likes</b><span>A key derived from your session, or from a hashed network address if you are not signed in, so one person cannot like the same deal repeatedly.</span></div>
+          <div class="tbl-r"><b>Notifications</b><span>The in-app messages we show you, whether you have read them, and which contest they relate to.</span></div>
+        </div>
+        <div class="note ok"><span class="ic">✅</span><div>We do <strong>not</strong> collect payment card details, bank details, government identifiers, precise location, contacts, or any special-category data.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p3" data-title="Why, and legal basis">
+        <div class="sec-h"><span class="sec-n">3</span><h2>Why we use it, and our legal basis</h2><button class="copy" data-copy="p3" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <div class="tbl">
+          <div class="tbl-h"><span>Purpose</span><span>Basis (UK / EU GDPR)</span></div>
+          <div class="tbl-r"><b>Running your entry</b><span>Performance of the contest agreement you enter into — verifying you, recording entries, running the draw, delivering a prize.</span></div>
+          <div class="tbl-r"><b>Transactional email</b><span>Same agreement — confirmation links, sign-in links, winner notification and claim instructions. These cannot be opted out of while an entry is active.</span></div>
+          <div class="tbl-r"><b>Fraud prevention</b><span>Legitimate interest in keeping contests fair and prizes reachable — bot checks, network reputation, velocity limits, one-account enforcement.</span></div>
+          <div class="tbl-r"><b>Marketing email</b><span><strong>Consent only.</strong> A separate, unticked box. Withdraw any time; withdrawal never affects your entries.</span></div>
+          <div class="tbl-r"><b>Site analytics</b><span>Legitimate interest in knowing which finds are useful — aggregate impression and click counts on deals, not cross-site profiles.</span></div>
+          <div class="tbl-r"><b>Legal records</b><span>Legal obligation — winner and prize records kept for tax and dispute purposes.</span></div>
+        </div>
+        <p>Where we rely on legitimate interest, you can object; we will stop unless we can show a compelling reason that overrides your rights. See section 11.</p>
+      </section>
+
+      <section class="sec reveal" id="p4" data-title="Google sign-in">
+        <div class="sec-h"><span class="sec-n">4</span><h2>Google sign-in</h2><button class="copy" data-copy="p4" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>If you press <strong>Continue with Google</strong>, Google authenticates you and returns a signed token. We check that token's signature, issuer, audience and expiry on our server before accepting it. From it we read:</p>
+        <ul>
+          <li><strong>Email address</strong> and whether Google has verified it. A Google-verified address lets us skip our own confirmation link, because the address is already proven.</li>
+          <li><strong>Name and profile picture</strong>, used only to personalise your entry stub.</li>
+          <li><strong>A stable Google account identifier</strong>, stored so the same Google account always maps to the same StackDeals account.</li>
+        </ul>
+        <p>We never receive your Google password, and we do not request access to your Gmail, Drive, contacts or calendar. Signing in with Google does <strong>not</strong> subscribe you to marketing — that still requires the separate box.</p>
+        <div class="note info"><span class="ic">🔒</span><div>Google's own handling of your sign-in is governed by Google's privacy policy. In private or incognito windows Google may refuse to verify the account; the email route always remains available.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p5" data-title="Storage & cookies">
+        <div class="sec-h"><span class="sec-n">5</span><h2>Browser storage &amp; cookies</h2><button class="copy" data-copy="p5" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>We set <strong>no advertising or cross-site tracking cookies</strong>, and we load no third-party analytics, font or stylesheet services. The pages carry their own styling and scripts. What we do use is your browser's own storage:</p>
+        <div class="tbl">
+          <div class="tbl-h"><span>Key</span><span>Purpose and lifetime</span></div>
+          <div class="tbl-r"><b><code>sd_session</code></b><span>Your signed session token so you stay signed in. Expires on its own; cleared when you sign out.</span></div>
+          <div class="tbl-r"><b><code>sd_ref</code></b><span>The referral code from the link you arrived on, so credit lands with the right person. Persists until cleared.</span></div>
+          <div class="tbl-r"><b><code>votedDeals</code></b><span>Which deals you liked, so the button reflects your choice. Persists until cleared.</span></div>
+          <div class="tbl-r"><b><code>sd_ow_dev</code></b><span>Your device preference on the bonus-tasks page. Only set if you override auto-detection.</span></div>
+          <div class="tbl-r"><b><code>sd_report_*</code></b><span>A timestamp preventing duplicate reports of the same deal within a minute.</span></div>
+          <div class="tbl-r"><b><code>sd_tips_*</code></b><span>Your region choice and rescue-checklist progress on the tips page.</span></div>
+          <div class="tbl-r"><b>Session cache</b><span>A short-lived cache of the contest list so pages load quickly. Cleared when you close the tab.</span></div>
+        </div>
+        <p>Our bot-protection provider may set a strictly necessary cookie or use its own storage to complete a challenge. That is security, not advertising.</p>
+        <div class="note warn"><span class="ic">⚠️</span><div>Clearing browser storage signs you out on that device. Your account and entries are unaffected — sign in again, or use the emailed sign-in link.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p6" data-title="Who processes it">
+        <div class="sec-h"><span class="sec-n">6</span><h2>Who processes your data</h2><button class="copy" data-copy="p6" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>We use a small number of infrastructure providers. Each receives only what its job requires.</p>
+        <div class="tbl">
+          <div class="tbl-h"><span>Provider</span><span>Role and what it receives</span></div>
+          <div class="tbl-r"><b>Cloudflare</b><span>Hosting, database, cache, bot protection and network edge. Processes network addresses, user-agent and country as part of routing and security. Global network.</span></div>
+          <div class="tbl-r"><b>Google</b><span>Identity only, and only if you choose Google sign-in. Authenticates you and returns the token described in section 4.</span></div>
+          <div class="tbl-r"><b>Resend</b><span>Delivers transactional email — confirmation links, sign-in links, winner notifications. Receives your address and the message content. Delivery infrastructure is in the EU.</span></div>
+          <div class="tbl-r"><b>Kit (ConvertKit)</b><span>Marketing list management. Receives your address <strong>only</strong> if you ticked the marketing box, plus your referral code and entry total for segmentation.</span></div>
+          <div class="tbl-r"><b>OGAds · BitLabs · CPAlead</b><span>Optional bonus-task networks. Receive a pseudonymous identifier when you choose to start a task, so completion can be credited. Never your email or name.</span></div>
+          <div class="tbl-r"><b>QR image service</b><span>On the desktop bonus-tasks page only, a third-party image service renders the scannable code. It receives the page address, which contains a short-lived signed link. Nothing else about you.</span></div>
+        </div>
+        <p>We do not share your personal data with any other party for its own marketing. All providers act on our instructions under their published data-processing terms.</p>
+      </section>
+
+      <section class="sec reveal" id="p7" data-title="Affiliate links">
+        <div class="sec-h"><span class="sec-n">7</span><h2>Affiliate links &amp; advertising</h2><button class="copy" data-copy="p7" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p><strong>As an Amazon Associate we earn from qualifying purchases at no extra cost to you.</strong> Deal links may carry an affiliate tag, and we may use affiliate networks to route some links. Those networks and the retailer may set their own cookies once you arrive on their site — that is their processing, under their policy, not ours.</p>
+        <p>Outbound deal links carry <code style="font-family:ui-monospace,Menlo,monospace;font-size:11px">noreferrer</code>, so the retailer is not told which page you came from. We pass no personal data with an affiliate click.</p>
+        <p>Deal impressions and clicks are counted in aggregate on our own side to judge which finds are worth publishing. We do not build advertising profiles and we do not sell or share data for cross-context behavioural advertising.</p>
+      </section>
+
+      <section class="sec reveal" id="p8" data-title="Bonus tasks">
+        <div class="sec-h"><span class="sec-n">8</span><h2>Bonus tasks &amp; attribution</h2><button class="copy" data-copy="p8" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Bonus tasks are optional and supplied by third-party advertisers. When you start one, a pseudonymous identifier travels with the click so the network can tell us it completed. That identifier is not your email, name or Google account.</p>
+        <ul>
+          <li>The advertiser sees its own offer traffic and whatever you choose to give it directly. Its terms and privacy policy apply to that interaction.</li>
+          <li>We record the network, offer, payout and entries awarded so we can credit you and reconcile disputes.</li>
+          <li>We capture the hashed network address at the moment you start a task, because the completion notice arrives from the advertiser's server, not yours.</li>
+          <li>Reversed or fraudulent completions have their entries deducted from that contest's balance.</li>
+        </ul>
+        <div class="note info"><span class="ic">🎟️</span><div>Tasks are never required to enter a giveaway, and a purchase never improves your odds. See the <a href="/contest-rules.html">Official Rules</a>.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p9" data-title="Retention">
+        <div class="sec-h"><span class="sec-n">9</span><h2>How long we keep it</h2><button class="copy" data-copy="p9" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <div class="tbl">
+          <div class="tbl-h"><span>Record</span><span>Retention policy</span></div>
+          <div class="tbl-r"><b>Active account</b><span>While your account is open, so your entries and contest history remain available to you.</span></div>
+          <div class="tbl-r"><b>Unconfirmed signup</b><span>A confirmation link is valid for 72 hours. Unconfirmed records are removed on request and during periodic clean-up.</span></div>
+          <div class="tbl-r"><b>Winner &amp; prize records</b><span>Up to 36 months after the contest closes, for tax, accounting and dispute handling.</span></div>
+          <div class="tbl-r"><b>Entry ledger</b><span>Kept with the account as the audit trail behind every balance, then removed with it subject to the winner-record period above.</span></div>
+          <div class="tbl-r"><b>Security hashes</b><span>Retained for fraud investigation and removed during periodic clean-up, target 90 days.</span></div>
+          <div class="tbl-r"><b>Marketing list</b><span>Until you unsubscribe or ask us to delete you.</span></div>
+          <div class="tbl-r"><b>Deal reports</b><span>Kept as a moderation record. Your optional email is removed on request.</span></div>
+        </div>
+        <div class="note warn"><span class="ic">🧹</span><div>Clean-up is a scheduled maintenance task, not an instant purge. <strong>Deletion on request is always available and takes priority</strong> — use the request buttons above and we will action it inside the statutory window rather than waiting for a cycle.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p10" data-title="International transfers">
+        <div class="sec-h"><span class="sec-n">10</span><h2>International transfers</h2><button class="copy" data-copy="p10" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>StackDeals is operated from the United States. Our hosting network is global, so a request may be handled at an edge location near you, and our transactional email provider delivers from EU infrastructure. Your data therefore moves between the UK/EEA, the US and other processing locations.</p>
+        <p>Each provider documents its own transfer safeguards, which typically include standard contractual clauses and, where applicable, reliance on an adequacy decision. Ask us at <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> and we will tell you which safeguard applies to your data and how to obtain a copy.</p>
+      </section>
+
+      <section class="sec reveal" id="p11" data-title="Your rights">
+        <div class="sec-h"><span class="sec-n">11</span><h2>Your rights</h2><button class="copy" data-copy="p11" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Pick your region above to bring the relevant rights to the top. All of them are exercisable through the request buttons on this page, at no cost.</p>
+        <div class="rights" id="rights">
+          <div class="rt" data-reg="uk">
+            <div class="rt-h"><h3>United Kingdom &amp; European Union</h3><span class="rt-tag">UK GDPR · EU GDPR</span></div>
+            <ul>
+              <li><strong>Access</strong> — a copy of your personal data.</li>
+              <li><strong>Rectification</strong> — correct anything inaccurate.</li>
+              <li><strong>Erasure</strong> — deletion, subject to legal retention of winner records.</li>
+              <li><strong>Restriction</strong> — pause processing while a dispute is resolved.</li>
+              <li><strong>Portability</strong> — your data in a structured, machine-readable format.</li>
+              <li><strong>Objection</strong> — to processing based on legitimate interest, including analytics.</li>
+              <li><strong>Withdraw consent</strong> — marketing at any time, without affecting prior processing or your entries.</li>
+            </ul>
+            <p>We respond within <strong>30 days</strong>. You may also complain to the UK Information Commissioner's Office (ico.org.uk) or your EU supervisory authority.</p>
+          </div>
+          <div class="rt" data-reg="us">
+            <div class="rt-h"><h3>United States, including California</h3><span class="rt-tag">CCPA · CPRA</span></div>
+            <ul>
+              <li><strong>Know</strong> — the categories and specific pieces of data we hold.</li>
+              <li><strong>Delete</strong> — subject to statutory exceptions such as transaction records.</li>
+              <li><strong>Correct</strong> — inaccurate personal information.</li>
+              <li><strong>Opt out of sale or sharing</strong> — we do <strong>not</strong> sell personal information and do not share it for cross-context behavioural advertising, so there is nothing to opt out of.</li>
+              <li><strong>Non-discrimination</strong> — exercising rights never reduces your entries or odds.</li>
+            </ul>
+            <p>We respond within <strong>45 days</strong>. You may use an authorised agent with written permission.</p>
+          </div>
+          <div class="rt" data-reg="ca">
+            <div class="rt-h"><h3>Canada</h3><span class="rt-tag">PIPEDA</span></div>
+            <ul>
+              <li><strong>Access</strong> — your personal information and how it has been used.</li>
+              <li><strong>Correction</strong> — fix inaccuracies.</li>
+              <li><strong>Withdraw consent</strong> — for marketing, subject to legal and contractual limits.</li>
+              <li><strong>Challenge compliance</strong> — ask us to justify our handling.</li>
+            </ul>
+            <p>We respond within <strong>30 days</strong>. You may escalate to the Office of the Privacy Commissioner of Canada (priv.gc.ca).</p>
+          </div>
+        </div>
+        <div class="note info"><span class="ic">🛡️</span><div>Exercising any right never costs you entries, never reduces your odds, and never affects eligibility. We may need to verify your identity first, and we will explain if any legal obligation prevents part of a request.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p12" data-title="Marketing choices">
+        <div class="sec-h"><span class="sec-n">12</span><h2>Marketing choices &amp; unsubscribe</h2><button class="copy" data-copy="p12" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Marketing is opt-in and separate from accepting the contest rules. The box starts unticked. Signing in with Google does not tick it for you, and signing in again on another device never withdraws a consent you already gave.</p>
+        <ul>
+          <li><strong>Unsubscribe</strong> — every marketing email carries a one-click link. It takes effect immediately.</li>
+          <li><strong>Withdraw by email</strong> — use the "Stop marketing" request button above.</li>
+          <li><strong>Transactional email</strong> — confirmation links, sign-in links and winner notifications are part of running your entry and cannot be opted out of while it is active. Delete your account to stop them.</li>
+        </ul>
+        <div class="note ok"><span class="ic">📬</span><div>Withdrawing marketing consent leaves your account, entries and odds exactly as they were.</div></div>
+      </section>
+
+      <section class="sec reveal" id="p13" data-title="Children & security">
+        <div class="sec-h"><span class="sec-n">13</span><h2>Children &amp; security</h2><button class="copy" data-copy="p13" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p><strong>Age.</strong> The service is for adults aged 18 or over and is not directed at children. We do not knowingly collect data from anyone under 18. If you believe a minor has registered, contact <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> and we will delete the record.</p>
+        <p><strong>Security.</strong> Traffic is encrypted in transit. Sessions are signed tokens that expire. Network addresses are stored as salted hashes rather than raw values. Admin access is authenticated and separated from public pages. Bot checks, network-reputation screening and velocity limits guard signup and crediting.</p>
+        <p>No system is perfectly secure. If a breach affects your personal data we will notify you and the relevant regulator where the law requires it, without undue delay.</p>
+      </section>
+
+      <section class="sec reveal" id="p14" data-title="Push, changes & contact">
+        <div class="sec-h"><span class="sec-n">14</span><h2>Push notifications, changes &amp; contact</h2><button class="copy" data-copy="p14" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p><strong>Push notifications are not enabled today.</strong> The bell on this site shows in-app updates only and needs no permission. If we introduce optional push alerts, we will ask first, store only the push endpoint and encryption keys your browser issues, use them solely to deliver the alerts you chose, and let you switch them off in one action. This policy will be updated before that changes.</p>
+        <p><strong>Changes.</strong> Material changes are posted here with a new "last updated" date, and we will flag anything that changes how consent works. Continuing to use the service after a change means the updated policy applies.</p>
+        <p><strong>Contact.</strong> Privacy: <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a>. Support: <a href="mailto:support@getstackdeals.xyz">support@getstackdeals.xyz</a> or the <a href="/contact.html">contact form</a>. Related documents: <a href="/contest-rules.html">Official Rules</a> and <a href="/terms.html">Terms of Service</a>.</p>
+      </section>
+
+      <div class="nomatch hide" id="nomatch">
+        <h4>No section matches that search</h4>
+        <p>Try a shorter phrase — for example "Google", "retention", "delete" or "cookie".</p>
+        <button class="btn ghost" id="clearQ">Clear search</button>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <nav class="fnav">
+      <a href="/">Home</a><a href="/deals/">Hot Deals</a><a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a><a href="/deals/tips.html">Deal Tips</a>
+      <a href="/contest-rules.html">Official Rules</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a>
+    </nav>
+    <p class="fnote">© 2026 StackDeals. No purchase necessary. Void where prohibited. 18+, US / UK / CA. As an Amazon Associate we earn from qualifying purchases.</p>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="pscrim" id="pScrim"></div>
+<div class="panel" id="panel" role="dialog" aria-label="Notifications">
+  <div class="grip"></div>
+  <div class="ph">
+    <span class="pt">Notifications</span>
+    <button class="pmark" id="pMark">Mark all read</button>
+    <button class="px" id="pX" aria-label="Close">✕</button>
+  </div>
+  <div class="pb" id="pB"></div>
+  <div class="pf"><a href="/giveaway.html">View my entries →</a></div>
+</div>
+
+<div class="sscrim" id="sScrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <div class="sh"><h3 id="shT">Details</h3><button class="sx" id="sX" aria-label="Close">✕</button></div>
+  <div class="sb" id="sB"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var MAIN='/api',TIMEOUT=12000,PRIVACY='privacy@getstackdeals.xyz',REG_KEY='sd_priv_region';
+var NT={offer_credit:{i:'⚡',c:'amber'},referral_offer:{i:'🎉',c:'green'},referral_verify:{i:'🤝',c:'green'},
+ winner:{i:'🏆',c:'amber'},welcome:{i:'🎟️',c:'blue'},countdown:{i:'⏳',c:'rose'},
+ streak_reminder:{i:'🔥',c:'amber'},reward_unlocked:{i:'🎁',c:'violet'},signin:{i:'👋',c:'blue'}};
+var BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+var REQ={
+  access:{s:'Privacy request — access to my data',
+    b:'Hello StackDeals,\n\nPlease send me a copy of all personal data you hold about my account.\n\nAccount email: [your account email]\nRegion: [UK/EU, US, Canada, other]\n\nI am sending this from the address on my account. Please confirm receipt and let me know if you need anything further to verify my identity.\n\nThank you.'},
+  erase:{s:'Privacy request — delete my account',
+    b:'Hello StackDeals,\n\nPlease delete my account and associated personal data.\n\nAccount email: [your account email]\nRegion: [UK/EU, US, Canada, other]\n\nI understand winner and prize records may be retained where legally required, and that deletion removes my entries. Please confirm what will be retained and why.\n\nThank you.'},
+  port:{s:'Privacy request — data portability',
+    b:'Hello StackDeals,\n\nPlease provide my personal data in a structured, machine-readable format (JSON or CSV).\n\nAccount email: [your account email]\nRegion: [UK/EU, US, Canada, other]\n\nPlease include my account record, consent record and entry ledger.\n\nThank you.'},
+  object:{s:'Privacy request — stop marketing',
+    b:'Hello StackDeals,\n\nPlease withdraw my marketing consent and stop all marketing email to this address. I also object to processing based on legitimate interest where applicable.\n\nAccount email: [your account email]\nRegion: [UK/EU, US, Canada, other]\n\nPlease confirm my contest entries are unaffected.\n\nThank you.'}
+};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function n(v){var x=Number(v);return isFinite(x)?x:0;}
+function fmt(v){return n(v).toLocaleString();}
+function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function each(l,f){Array.prototype.forEach.call(l||[],f);}
+function debounce(f,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){f.apply(c,a);},ms);};}
+var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
+
+async function api(p,o){
+  var opts={},k;for(k in(o||{})){if(Object.prototype.hasOwnProperty.call(o,k))opts[k]=o[k];}
+  var ctl=null,tm=null;
+  if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort();}catch(e){}},TIMEOUT);}
+  var r;
+  try{r=await fetch(MAIN+p,opts);}
+  catch(e){if(tm)clearTimeout(tm);return{ok:false,error:'Cannot reach the server.',_net:true};}
+  if(tm)clearTimeout(tm);
+  var tx='';try{tx=await r.text();}catch(e){}
+  try{var d=JSON.parse(tx);if(d&&typeof d==='object')return d;return{ok:false,error:'Unexpected response ('+r.status+')'};}
+  catch(e){return{ok:false,error:'Server error ('+r.status+')'};}
+}
+
+var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,notifs:null,
+ loadN:false,loadMe:false,lastMe:0,q:'',region:'all',drawer:false,panel:false,sheet:false,
+ focus:null,title:document.title,secObs:null,cache:{}};
+
+function toast(m,k,ms){
+  var h=$('toasts');if(!h)return;
+  var e=document.createElement('div');e.className='toast'+(k?' '+k:'');e.textContent=String(m);
+  h.appendChild(e);requestAnimationFrame(function(){e.classList.add('in');});
+  setTimeout(function(){e.classList.remove('in');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},260);},Math.max(1700,n(ms)||3400));
+  while(h.children.length>3)h.removeChild(h.firstChild);
+}
+function lock(){document.body.style.overflow=(S.drawer||S.sheet||(S.panel&&window.innerWidth<=1023))?'hidden':'';}
+function openSheet(ti,html,mount){
+  S.focus=document.activeElement;
+  $('shT').textContent=ti;$('sB').innerHTML=html;
+  $('sScrim').classList.add('on');$('sheet').classList.add('on');S.sheet=true;lock();
+  if(typeof mount==='function'){try{mount($('sB'));}catch(e){}}
+  setTimeout(function(){var f=$('sheet').querySelector('input,select,textarea,button:not(.sx),a[href]');
+    if(f)f.focus();else $('sX').focus();},60);
+}
+function closeSheet(){
+  if(!S.sheet)return;
+  $('sheet').classList.remove('on');$('sScrim').classList.remove('on');S.sheet=false;lock();
+  if(S.focus&&S.focus.focus){try{S.focus.focus();}catch(e){}}
+}
+$('sX').onclick=closeSheet;$('sScrim').onclick=closeSheet;
+$('sheet').addEventListener('keydown',function(e){
+  if(e.key!=='Tab')return;
+  var f=$('sheet').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea');
+  if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+});
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+  try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}
+}
+
+/* ---------------- session + chrome ---------------- */
+function readSession(){
+  try{
+    var p=new URLSearchParams(location.search),s=p.get('session');
+    if(s){LS.s('sd_session',s);p.delete('session');var q=p.toString();
+      history.replaceState({},document.title,location.pathname+(q?'?'+q:'')+location.hash);}
+    var r=p.get('ref');if(r&&/^[a-zA-Z0-9_-]{3,20}$/.test(r))LS.s('sd_ref',r);
+  }catch(e){}
+  S.session=LS.g('sd_session')||null;
+}
+function badge(v){
+  var x=Math.max(0,n(v));
+  document.title=x>0?'('+x+') '+S.title:S.title;
+  try{if(x>0&&navigator.setAppBadge)navigator.setAppBadge(x).catch(function(){});
+    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});}catch(e){}
+}
+function paintBell(){var b=$('bell');if(b)b.innerHTML=BELL+(S.unread>0?'<span class="bell-n">'+n(S.unread)+'</span>':'');}
+function enterHref(){return S.primary?'/giveaway.html?id='+encodeURIComponent(S.primary.id):'/giveaway.html';}
+function paintEnter(){
+  var p=$('enter');if(!p)return;
+  var val=S.pts!=null?S.pts:(S.me?n(S.me.points):null);
+  p.innerHTML=val!=null?'<span class="gift">🎟️</span> <b>'+fmt(val)+'</b>':'<span class="gift">🎁</span> Enter Free';
+  p.href=enterHref();
+}
+async function me(force){
+  if(!S.session||S.loadMe)return;
+  if(!force&&Date.now()-S.lastMe<4000)return;
+  S.loadMe=true;
+  var r=await api('/me?session='+encodeURIComponent(S.session));
+  S.loadMe=false;S.lastMe=Date.now();
+  if(r&&r._net)return;
+  if(!r||!r.ok||!r.me){LS.d('sd_session');S.session=null;S.me=null;S.unread=0;badge(0);closePanel();paintBell();paintEnter();paintDrawer();return;}
+  var prev=S.pts;
+  S.me=r.me;S.unread=n(r.unread_notifications);
+  S.pts=r.campaign_points!=null?n(r.campaign_points):n(r.me.points);
+  badge(S.unread);paintBell();paintEnter();paintDrawer();
+  if(prev!=null&&S.pts>prev){
+    toast('+'+fmt(S.pts-prev)+' entries confirmed 🎉','gold');
+    var b=$('bell');if(b){b.classList.add('ring');setTimeout(function(){b.classList.remove('ring');},760);}
+  }
+}
+async function camps(){
+  var r=await api('/campaigns');
+  if(r&&r.ok&&Array.isArray(r.campaigns)){S.camps=r.campaigns;S.primary=r.campaigns[0]||null;}
+  paintEnter();paintDrawer();
+}
+function paintDrawer(){
+  var b=$('drawerIn');if(!b)return;
+  var h='';
+  h+='<a class="dl" href="/deals/">Hot Deals<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/giveaway.html">Giveaways<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/offerwall/">Bonus Tasks<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/deals/tips.html">Deal Tips<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/contest-rules.html">Rules<span class="ar">›</span></a>';
+  h+='<div class="dh">Sections</div>';
+  each(document.querySelectorAll('.sec'),function(s){
+    if(s.classList.contains('hide'))return;
+    h+='<a class="dl" href="#'+s.id+'">'+esc(s.dataset.title||s.id)+'<span class="ar">›</span></a>';
+  });
+  h+='<div class="dh">More from StackDeals</div>';
+  h+='<span class="dl">Facebook Group<span class="dsoon">Soon</span></span>';
+  h+='<a class="dl" href="/contact.html">Contact Support<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/terms.html">Terms of Service<span class="ar">›</span></a>';
+  if(S.session){
+    h+='<div class="dh">Your account</div>';
+    h+='<button class="dl" id="dIn">Notifications<span class="n">'+(S.unread>0?S.unread+' new':'All read')+'</span></button>';
+    h+='<a class="dl" href="/giveaway.html">My entries<span class="n">'+fmt(S.pts!=null?S.pts:0)+'</span></a>';
+    h+='<div class="dfoot"><button class="dout" id="dOut">Sign out</button></div>';
+  }
+  b.innerHTML=h;
+  var i=$('dIn');if(i)i.onclick=function(){setDrawer(false);setTimeout(openPanel,200);};
+  var o=$('dOut');if(o)o.onclick=function(){setDrawer(false);LS.d('sd_session');S.session=null;S.me=null;S.unread=0;S.pts=null;badge(0);closePanel();paintBell();paintEnter();paintDrawer();toast('Signed out.','ok');};
+  each(b.querySelectorAll('a'),function(a){a.onclick=function(){setDrawer(false);};});
+}
+function setDrawer(o){
+  S.drawer=!!o;
+  $('drawer').classList.toggle('on',S.drawer);
+  $('scrim').classList.toggle('on',S.drawer);
+  $('burger').classList.toggle('on',S.drawer);
+  $('burger').setAttribute('aria-expanded',String(S.drawer));
+  lock();if(S.drawer){closePanel();paintDrawer();}
+}
+$('burger').onclick=function(){setDrawer(!S.drawer);};
+$('scrim').onclick=function(){setDrawer(false);};
+
+function placePanel(){
+  var p=$('panel');
+  if(window.innerWidth<=1023){p.classList.add('sheetmode');p.style.top='';p.style.right='';return;}
+  p.classList.remove('sheetmode');
+  var r=$('bell').getBoundingClientRect();
+  p.style.top=Math.round(r.bottom+10)+'px';
+  p.style.right=Math.max(12,Math.round(window.innerWidth-r.right))+'px';
+}
+async function openPanel(){
+  if(!S.session){
+    openSheet('Stay in the loop',
+      '<p style="font-size:var(--t-body);color:var(--s600);line-height:1.6;margin-bottom:14px">Enter a giveaway to track your entries, get credit alerts and hear the moment you win.</p>'+
+      '<a class="btn warm full" href="'+esc(enterHref())+'">🎁 Enter Free →</a>'+
+      '<p style="font-size:var(--t-meta);color:var(--s500);text-align:center;margin-top:10px">No purchase necessary. 18+, US / UK / CA.</p>');
+    return;
+  }
+  placePanel();S.panel=true;$('panel').classList.add('on');
+  if(window.innerWidth<=1023)$('pScrim').classList.add('on');
+  $('bell').classList.add('on');lock();
+  if(!S.notifs)$('pB').innerHTML='<div class="pempty"><div class="spin"></div></div>';
+  if(S.loadN)return;
+  S.loadN=true;
+  var r=await api('/notifications?session='+encodeURIComponent(S.session));
+  S.loadN=false;
+  if(!S.panel)return;
+  if(!r||!r.ok){$('pB').innerHTML='<div class="pempty"><span class="big">📡</span><h4>Could not load</h4><p>'+esc((r&&r.error)||'Check your connection.')+'</p></div>';return;}
+  S.notifs=r.notifications||[];paintNotifs();
+  if(S.unread>0)markAll(true);
+}
+function paintNotifs(){
+  var l=S.notifs||[];
+  if(!l.length){$('pB').innerHTML='<div class="pempty"><span class="big">🔔</span><h4>All quiet for now</h4><p>Check in daily or finish a bonus task and your updates will land here.</p></div>';return;}
+  $('pB').innerHTML=l.map(function(x){
+    var m=NT[x.type]||{i:'🔔',c:'blue'},c='';
+    if(x.campaign_id){var hit=S.camps.filter(function(y){return y.id===x.campaign_id;})[0];
+      c='<span class="cid">'+esc(hit?hit.title:x.campaign_id)+'</span>';}
+    return '<div class="nrow'+(n(x.read)===0?' unread':'')+'"><div class="nic '+m.c+'">'+m.i+'</div>'+
+      '<div class="ng"><p class="ngt">'+esc(x.message)+'</p><div class="nmeta"><time>'+ago(x.created_at)+'</time>'+c+'</div></div></div>';
+  }).join('');
+}
+async function markAll(quiet){
+  if(!S.session)return;
+  await api('/notifications/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:S.session})});
+  S.unread=0;badge(0);
+  if(S.notifs)S.notifs=S.notifs.map(function(x){x.read=1;return x;});
+  paintNotifs();paintBell();paintDrawer();
+  if(!quiet)toast('All caught up','ok');
+}
+function closePanel(){
+  if(!S.panel)return;
+  $('panel').classList.remove('on');$('pScrim').classList.remove('on');S.panel=false;
+  $('bell').classList.remove('on');lock();
+}
+$('bell').onclick=function(e){e.stopPropagation();if(S.panel)closePanel();else openPanel();};
+$('pX').onclick=closePanel;$('pScrim').onclick=closePanel;
+$('pMark').onclick=function(){markAll(false);};
+
+/* ---------------- request composer ---------------- */
+each(document.querySelectorAll('[data-req]'),function(btn){
+  btn.onclick=function(){
+    var key=btn.dataset.req,def=REQ[key];if(!def)return;
+    var email=(S.me&&S.me.email)||'';
+    var body=def.b;
+    if(email)body=body.replace('[your account email]',email);
+    var regLabel={uk:'UK / EU',us:'United States',ca:'Canada',all:''}[S.region];
+    if(regLabel)body=body.replace('[UK/EU, US, Canada, other]',regLabel);
+    var mailto='mailto:'+PRIVACY+'?subject='+encodeURIComponent(def.s)+'&body='+encodeURIComponent(body);
+    openSheet(def.s.split('—')[1]?def.s.split('—')[1].trim():'Privacy request',
+      '<p style="font-size:var(--t-body);color:var(--s600);line-height:1.6;margin-bottom:12px">'+
+      'Send this from the address on your account so we can verify it is you. '+
+      (email?'We have pre-filled <strong>'+esc(email)+'</strong>.':'Add your account email before sending.')+'</p>'+
+      '<div style="background:var(--s50);border:1px solid var(--s200);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:var(--t-meta);color:var(--s700);white-space:pre-wrap;line-height:1.6;max-height:210px;overflow:auto;margin-bottom:12px">'+esc(body)+'</div>'+
+      '<a class="btn full" href="'+esc(mailto)+'">Open in my email app →</a>'+
+      '<button class="btn ghost full" id="copyReq" style="margin-top:9px">Copy the message instead</button>'+
+      '<p style="font-size:var(--t-meta);color:var(--s500);text-align:center;margin-top:10px">To: '+esc(PRIVACY)+'</p>',
+      function(){
+        $('copyReq').onclick=async function(){
+          var ok=await copyText('To: '+PRIVACY+'\nSubject: '+def.s+'\n\n'+body);
+          toast(ok?'Request copied — paste it into any email.':'Could not copy.',ok?'ok':'err');
+        };
+      });
+  };
+});
+
+/* ---------------- region ---------------- */
+function applyRegion(){
+  each($('regSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.reg===S.region);});
+  var box=$('rights'),blocks=box.querySelectorAll('.rt');
+  each(blocks,function(el){
+    var mine=S.region!=='all'&&el.dataset.reg===S.region;
+    el.classList.toggle('hi',mine);
+    el.classList.toggle('hide',S.region!=='all'&&!mine);
+  });
+  if(S.region!=='all'){
+    var hit=box.querySelector('.rt[data-reg="'+S.region+'"]');
+    if(hit)box.insertBefore(hit,box.firstChild);
+  }else{
+    var order=['uk','us','ca'];
+    order.forEach(function(r){var el=box.querySelector('.rt[data-reg="'+r+'"]');if(el)box.appendChild(el);});
+  }
+  S.cache={};
+}
+each($('regSeg').querySelectorAll('button'),function(b){
+  b.onclick=function(){
+    S.region=b.dataset.reg;LS.s(REG_KEY,S.region);applyRegion();
+    var s=$('p11');if(s&&!s.classList.contains('hide'))s.scrollIntoView({behavior:'smooth',block:'start'});
+    toast(S.region==='all'?'Showing rights for every region':'Showing rights for '+({uk:'UK / EU',us:'United States',ca:'Canada'})[S.region],'ok');
+  };
+});
+
+/* ---------------- contents + spy ---------------- */
+function buildToc(){
+  var navHtml='',railHtml='';
+  each(document.querySelectorAll('.sec'),function(s,i){
+    var t=s.dataset.title||('Section '+(i+1));
+    navHtml+='<a href="#'+s.id+'" data-t="'+s.id+'"><i>'+(i+1)+'</i><span>'+esc(t)+'</span></a>';
+    railHtml+='<a class="tocchip" href="#'+s.id+'" data-t="'+s.id+'">'+esc(t)+'</a>';
+  });
+  $('tocNav').innerHTML=navHtml;$('tocRail').innerHTML=railHtml;
+}
+function markActive(id){
+  each(document.querySelectorAll('[data-t]'),function(a){a.classList.toggle('on',a.dataset.t===id);});
+  var chip=document.querySelector('.tocchip.on');
+  if(chip&&chip.scrollIntoView)chip.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+function spy(){
+  if(!window.IntersectionObserver)return;
+  if(S.secObs)S.secObs.disconnect();
+  S.secObs=new IntersectionObserver(function(en){
+    var best=null;
+    en.forEach(function(e){if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e;});
+    if(best)markActive(best.target.id);
+  },{rootMargin:'-80px 0px -55% 0px',threshold:[0,.25,.6]});
+  each(document.querySelectorAll('.sec'),function(s){if(!s.classList.contains('hide'))S.secObs.observe(s);});
+}
+
+/* ---------------- search ---------------- */
+function plain(el){
+  if(!S.cache[el.id])S.cache[el.id]=(el.textContent||'').toLowerCase();
+  return S.cache[el.id];
+}
+function applySearch(){
+  var q=S.q.trim().toLowerCase(),shown=0,total=document.querySelectorAll('.sec').length;
+  each(document.querySelectorAll('.sec'),function(s){
+    var hit=!q||plain(s).indexOf(q)>=0||String(s.dataset.title||'').toLowerCase().indexOf(q)>=0;
+    s.classList.toggle('hide',!hit);
+    if(hit)shown++;
+  });
+  each(document.querySelectorAll('[data-t]'),function(a){
+    var s=document.getElementById(a.dataset.t);
+    a.classList.toggle('hide',!!(s&&s.classList.contains('hide')));
+  });
+  $('count').textContent=q?(shown+' of '+total+' sections'):(total+' sections');
+  $('nomatch').classList.toggle('hide',shown>0);
+  spy();paintDrawer();
+}
+$('q').addEventListener('input',debounce(function(e){S.q=e.target.value;S.cache={};applySearch();},160));
+$('clearQ').onclick=function(){S.q='';$('q').value='';S.cache={};applySearch();$('q').focus();};
+$('print').onclick=function(){window.print();};
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy]');if(!b)return;
+  var url=location.origin+location.pathname+'#'+b.dataset.copy;
+  copyText(url).then(function(ok){toast(ok?'Link to that section copied.':'Could not copy the link.',ok?'ok':'err');});
+});
+
+/* ---------------- reveals + top ---------------- */
+function reveals(){
+  var els=document.querySelectorAll('.reveal');
+  if(!window.IntersectionObserver){each(els,function(e){e.classList.add('seen');});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});
+  },{threshold:.05});
+  each(els,function(e,i){e.style.transitionDelay=(Math.min(i,5)*40)+'ms';io.observe(e);});
+}
+var tb=$('top');
+function topState(){tb.classList.toggle('on',window.scrollY>420);}
+tb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.addEventListener('scroll',topState,{passive:true});
+
+/* ---------------- global ---------------- */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(S.sheet){closeSheet();return;}
+  if(S.panel){closePanel();return;}
+  if(S.drawer)setDrawer(false);
+});
+document.addEventListener('click',function(e){
+  if(!S.panel)return;
+  if($('panel').contains(e.target)||$('bell').contains(e.target))return;
+  closePanel();
+});
+window.addEventListener('resize',function(){
+  if(S.panel)placePanel();
+  if(window.innerWidth>1023)$('pScrim').classList.remove('on');
+  lock();
+});
+window.addEventListener('scroll',function(){if(S.panel&&window.innerWidth>1023)placePanel();},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.session)me(true);});
+window.addEventListener('focus',function(){if(S.session)me(false);});
+setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)me(false);},45000);
+
+/* ---------------- boot ---------------- */
+function step(name,f){try{f();}catch(e){try{console.error('[privacy:'+name+']',e);}catch(x){}}}
+step('session',readSession);
+step('bell',paintBell);
+step('enter',paintEnter);
+step('toc',buildToc);
+step('drawer',paintDrawer);
+step('region',function(){
+  var r=LS.g(REG_KEY);
+  S.region=(r==='uk'||r==='us'||r==='ca')?r:'all';
+  applyRegion();
+});
+step('search',applySearch);
+step('spy',spy);
+step('reveals',reveals);
+step('top',topState);
+step('anchor',function(){
+  var m=/^#(p\d+)$/.exec(location.hash);
+  if(!m)return;
+  var el=document.getElementById(m[1]);
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});markActive(m[1]);},140);
+});
+camps().catch(function(){});
+if(S.session)me(true).catch(function(){});
+})();
+</script>
 </body>
 </html>
