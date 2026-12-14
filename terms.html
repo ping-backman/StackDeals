@@ -1,194 +1,1150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Terms of Service | StackDeals</title>
-  <meta name="description" content="StackDeals Terms of Service. Rules governing use of the platform.">
-  <meta name="robots" content="INDEX,FOLLOW">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
-  <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .legal-page { max-width: 800px; margin: 0 auto; padding: 48px 20px 80px; }
-    .legal-page h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
-    .legal-page .legal-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
-    .legal-page h2 { font-size: 20px; font-weight: 700; margin: 32px 0 12px; color: var(--text); }
-    .legal-page p, .legal-page li { font-size: 15px; color: #334155; line-height: 1.75; }
-    .legal-page ol { padding-left: 24px; }
-    .legal-page ol > li { margin-bottom: 28px; }
-    .legal-page ol > li::marker { font-weight: 800; color: var(--primary); }
-    .legal-page ul { padding-left: 20px; margin: 8px 0; }
-    .legal-page ul li { margin-bottom: 6px; }
-    .legal-page strong { color: var(--text); }
-    .legal-page a { color: var(--primary); }
-    .legal-page .section-anchor { scroll-margin-top: 80px; }
-    .legal-page .toc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 32px; }
-    .legal-page .toc h3 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 12px; }
-    .legal-page .toc ol { padding-left: 20px; }
-    .legal-page .toc li { margin-bottom: 4px; }
-    .legal-page .toc a { font-size: 14px; color: var(--primary); text-decoration: none; }
-    .legal-page .toc a:hover { text-decoration: underline; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Terms of Service | StackDeals</title>
+<meta name="description" content="The terms governing use of StackDeals: accounts, per-contest entry balances, acceptable use, optional bonus tasks, affiliate disclosures, liability and your consumer rights.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   STACKDEALS · TERMS OF SERVICE — ONE FILE.
+   No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
+   ========================================================================== */
+:root{
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
+  --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
+  --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
+  --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
+  --r50:#fef2f2;--r200:#fecaca;--r600:#dc2626;--r800:#991b1b;
+  --ro50:#fff1f2;--ro300:#fda4af;--ro600:#e11d48;--ro700:#be123c;
+  --v50:#f5f3ff;--v200:#ddd6fe;--v600:#7c3aed;--v700:#6d28d9;--fu600:#c026d3;--i600:#4f46e5;--c700:#0e7490;
+  --t-micro:10px;--t-meta:11px;--t-small:12px;--t-body:13.5px;--t-title:14px;--t-sub:16px;--t-head:20px;
+  --nav:64px;--max:1280px;
+  --shx:0 1px 2px rgba(15,23,42,.06);--shs:0 1px 2px 0 rgba(0,0,0,.05);
+  --shm:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --shc:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.09);
+  --shch:0 6px 28px rgba(15,23,42,.16);
+  --shp:0 12px 40px -8px rgba(15,23,42,.24),0 2px 8px rgba(15,23,42,.08);
+  --shmo:0 25px 50px -12px rgba(0,0,0,.25);--shu:0 -8px 28px -14px rgba(15,23,42,.28);
+  --ez:cubic-bezier(.2,.8,.3,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+body{margin:0;background:var(--s50);color:var(--s800);font-size:var(--t-title);line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure,dl{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:var(--b600);text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none;border:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--b600);outline-offset:2px;border-radius:6px}
+.hide{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:var(--s300) var(--s100)}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--s100);border-radius:999px}
+::-webkit-scrollbar-thumb{background:var(--s300);border-radius:999px;border:2px solid var(--s100)}
+::-webkit-scrollbar-thumb:hover{background:var(--b600)}
+.noscroll::-webkit-scrollbar{display:none}
+.noscroll{-ms-overflow-style:none;scrollbar-width:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--s200);box-shadow:var(--shx)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:var(--nav);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--s900);flex:0 1 auto;min-width:0}
+.mark{width:32px;height:32px;background:var(--b600);border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:18px;line-height:1;flex:0 0 auto;box-shadow:var(--shm)}
+.word{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.025em;color:var(--s900);white-space:nowrap;line-height:1.1}
+.word i{font-style:normal;color:var(--b600)}
+.word em{font-style:normal;font-size:.7em;font-weight:500;color:var(--s400);letter-spacing:0}
+.links{display:flex;align-items:center;justify-content:center;gap:24px;flex:1 1 auto;font-size:var(--t-title);font-weight:600;min-width:0}
+.links a{color:var(--s600);transition:color .15s;position:relative;padding:4px 0;white-space:nowrap}
+.links a:hover{color:var(--b600)}
+.links a.on{color:var(--b600)}
+.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:var(--b600);border-radius:2px}
+.right{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);
+  font-size:var(--t-small);font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;flex:0 0 auto;transition:background .15s,border-color .15s}
+.pill:hover{background:var(--a100);border-color:var(--a300)}
+.pill b{font-variant-numeric:tabular-nums;font-size:var(--t-body);font-weight:900}
+.bell{position:relative;width:36px;height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  border-radius:999px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);transition:background .15s,border-color .15s,transform .15s}
+.bell:hover{background:var(--a100);border-color:var(--a300)}
+.bell:active{transform:scale(.94)}
+.bell.on{background:var(--a500);border-color:var(--a500);color:#fff}
+.bell svg{width:18px;height:18px}
+.bell-n{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;background:var(--ro600);color:#fff;
+  font-size:9px;font-weight:800;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
+.bell.ring svg{animation:ring .7s ease;transform-origin:50% 12%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.burger{width:36px;height:36px;flex:0 0 auto;display:none;align-items:center;justify-content:center;border-radius:8px;color:var(--s700);transition:background .15s,color .15s}
+.burger:hover{background:var(--s100);color:var(--b600)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:.2s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.on span{background:transparent}
+.burger.on span::before{top:0;transform:rotate(45deg)}
+.burger.on span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:75;background:#fff;border-bottom:1px solid var(--s200);
+  box-shadow:var(--shp);max-height:calc(100vh - var(--nav));overflow-y:auto;transform:translateY(-12px);opacity:0;
+  pointer-events:none;transition:.2s var(--ez)}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.drawer-in{padding:4px 0 10px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 18px;
+  color:var(--s900);font-size:var(--t-title);font-weight:600;border-bottom:1px solid var(--s100);transition:background .15s}
+.dl:hover{background:var(--s50)}
+.dl:last-child{border-bottom:none}
+.dl .ar{color:var(--s300);font-size:var(--t-title);flex:0 0 auto}
+.dl .n{font-size:var(--t-meta);font-weight:800;color:var(--a700);flex:0 0 auto}
+.dh{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);padding:14px 18px 6px}
+.dsoon{font-size:9px;font-weight:800;text-transform:uppercase;color:var(--s400);border:1px solid var(--s200);padding:1px 6px;border-radius:999px}
+.dfoot{padding:12px 18px 4px}
+.dout{font-size:var(--t-body);font-weight:700;color:var(--s500);text-decoration:underline}
+.dout:hover{color:var(--s900)}
+
+/* ---------- notification panel ---------- */
+.panel{position:fixed;z-index:102;width:400px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--s200);
+  border-radius:12px;box-shadow:var(--shp);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.98);
+  transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s var(--ez)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel.sheetmode{left:0;right:0;bottom:0;top:auto!important;width:100%;max-width:none;border-radius:20px 20px 0 0;border-bottom:none;
+  transform:translateY(102%);opacity:1;transform-origin:bottom center;padding-bottom:env(safe-area-inset-bottom,0px);
+  box-shadow:var(--shu);transition:transform .3s var(--ez)}
+.panel.sheetmode.on{transform:none}
+.grip{display:none;width:40px;height:4px;border-radius:999px;background:var(--s300);margin:9px auto 2px}
+.panel.sheetmode .grip{display:block}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--s200)}
+.pt{flex:1;font-size:var(--t-sub);font-weight:800;letter-spacing:-.01em;color:var(--s900)}
+.pmark{padding:4px 8px;border-radius:6px;font-size:var(--t-meta);font-weight:700;color:var(--b600)}
+.pmark:hover{background:var(--b50)}
+.px{display:none;width:28px;height:28px;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;align-items:center;justify-content:center}
+.panel.sheetmode .px{display:flex}
+.pb{max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain}
+.nrow{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--s100);position:relative;transition:background .15s}
+.nrow:last-child{border-bottom:none}
+.nrow:hover{background:var(--s50)}
+.nrow.unread{background:var(--b50)}
+.nrow.unread:hover{background:var(--b100)}
+.nrow.unread::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:999px;background:var(--b600)}
+.nic{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.nic.amber{background:var(--a50);border:1px solid var(--a200)}
+.nic.green{background:var(--e50);border:1px solid var(--e200)}
+.nic.blue{background:var(--b50);border:1px solid var(--b200)}
+.nic.rose{background:var(--ro50);border:1px solid var(--ro300)}
+.nic.violet{background:var(--v50);border:1px solid var(--v200)}
+.ng{flex:1;min-width:0}
+.ngt{font-size:var(--t-body);color:var(--s800);line-height:1.45;font-weight:500}
+.nmeta{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.nmeta time{font-size:var(--t-meta);color:var(--s400);font-weight:600}
+.cid{font-size:var(--t-micro);font-weight:800;color:var(--b800);background:var(--b50);border:1px solid var(--b200);padding:1px 7px;
+  border-radius:999px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pempty{padding:34px 24px;text-align:center}
+.pempty .big{font-size:30px;display:block;margin-bottom:9px;opacity:.8}
+.pempty h4{font-size:var(--t-title);font-weight:800;margin-bottom:5px;color:var(--s900)}
+.pempty p{font-size:var(--t-small);color:var(--s500);line-height:1.5}
+.pf{padding:10px 16px;border-top:1px solid var(--s200);background:var(--s50);text-align:center}
+.pf a{font-size:var(--t-small);font-weight:700}
+.pscrim{position:fixed;inset:0;z-index:101;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.pscrim.on{opacity:1;pointer-events:auto}
+
+/* ---------- sheets ---------- */
+.sscrim{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
+.sscrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:101;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:var(--shu);
+  transform:translateY(102%);pointer-events:none;transition:transform .3s var(--ez);
+  padding-bottom:env(safe-area-inset-bottom,0px);max-height:92vh;overflow-y:auto}
+.sheet.on{transform:none;pointer-events:auto}
+.sheet .grip{display:block;margin:8px auto 2px}
+.sh{display:flex;align-items:flex-start;gap:12px;padding:6px 18px 11px;border-bottom:1px solid var(--s200)}
+.sh h3{flex:1;font-size:var(--t-sub);font-weight:800;color:var(--s900);line-height:1.35}
+.sx{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;display:flex;align-items:center;justify-content:center}
+.sx:hover{background:var(--s100);color:var(--s900)}
+.sb{padding:14px 18px 18px}
+@media(min-width:640px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(94vw,470px);border-radius:12px;border:1px solid var(--s200);
+    box-shadow:var(--shmo);transform:translate(-50%,-46%) scale(.97);opacity:0;max-height:88vh;pointer-events:none;
+    transition:transform .2s var(--ez),opacity .2s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sheet .grip{display:none}
+  .sh{padding:16px 20px 11px}.sb{padding:15px 20px 20px}
+}
+
+/* ---------- primitives ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;
+  font-size:var(--t-body);font-weight:700;color:#fff;background:var(--b600);transition:background .15s,transform .15s}
+.btn:hover{background:var(--b700)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--s300);cursor:not-allowed;transform:none}
+.btn.full{width:100%}.btn.sm{padding:8px 13px;font-size:var(--t-small)}
+.btn.warm{background:var(--a500);color:var(--s900)}.btn.warm:hover{background:var(--a400)}
+.btn.ghost{background:#fff;color:var(--s600);border:1px solid var(--s300)}
+.btn.ghost:hover{background:var(--s100);color:var(--s900)}
+.spin{width:26px;height:26px;border-radius:999px;border:3px solid var(--s200);border-top-color:var(--b600);animation:sp 1s linear infinite;margin:0 auto 12px}
+.spin.sm{width:15px;height:15px;border-width:2px;margin:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- page ---------- */
+.main{flex:1 0 auto;width:100%;max-width:var(--max);margin:0 auto;padding:20px 24px 40px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:24px;color:#fff;
+  background:linear-gradient(135deg,#0f172a 0%,#312e81 42%,#1e40af 100%);box-shadow:var(--shc);margin-bottom:14px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(92% 80% at 88% -18%,rgba(255,255,255,.22),transparent 58%),radial-gradient(72% 70% at 2% 118%,rgba(245,158,11,.3),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;
+  background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:16px 16px}
+.hero-k{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:9px}
+.hero-k i{width:7px;height:7px;border-radius:999px;background:var(--a400);box-shadow:0 0 8px var(--a400);flex:0 0 auto}
+.hero h1{font-size:clamp(21px,4.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.hero p{font-size:var(--t-body);color:rgba(255,255,255,.92);margin-top:9px;max-width:66ch;line-height:1.65}
+.hero-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);font-size:var(--t-meta);font-weight:700;backdrop-filter:blur(4px)}
+
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sm{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px;box-shadow:var(--shc)}
+.sm.agree{border-color:var(--b200);background:linear-gradient(160deg,#eff6ff,#fff 60%)}
+.sm.promise{border-color:var(--e200);background:linear-gradient(160deg,#ecfdf5,#fff 60%)}
+.sm.never{border-color:var(--r200);background:linear-gradient(160deg,#fef2f2,#fff 60%)}
+.sm-h{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.sm-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;background:#fff;border:1px solid var(--s200)}
+.sm-h h2{font-size:var(--t-title);font-weight:800;color:var(--s900);letter-spacing:-.01em}
+.sm ul{display:flex;flex-direction:column;gap:6px}
+.sm li{position:relative;padding-left:15px;font-size:var(--t-small);color:var(--s600);line-height:1.55}
+.sm li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:999px;background:var(--s300)}
+.sm.agree li::before{background:var(--b600)}
+.sm.promise li::before{background:var(--e600)}
+.sm.never li::before{background:var(--r600)}
+
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.dc{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--s200);border-radius:12px;padding:15px;
+  box-shadow:var(--shc);transition:border-color .15s,box-shadow .15s,transform .15s}
+.dc:hover{border-color:var(--b300);box-shadow:var(--shch);transform:translateY(-2px)}
+.dc.here{border-color:var(--b600);background:linear-gradient(160deg,#eff6ff,#fff 65%)}
+.dc-t{display:flex;align-items:center;gap:9px}
+.dc-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;
+  background:var(--s50);border:1px solid var(--s200)}
+.dc.here .dc-ic{background:var(--b600);border-color:var(--b600);color:#fff}
+.dc-t b{font-size:var(--t-title);font-weight:800;color:var(--s900)}
+.dc-t .now{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--b800);
+  background:#fff;border:1px solid var(--b200);padding:2px 7px;border-radius:999px;margin-left:auto;flex:0 0 auto}
+.dc p{font-size:var(--t-small);color:var(--s500);line-height:1.55}
+.dc .go{font-size:var(--t-meta);font-weight:800;color:var(--b700);margin-top:auto}
+
+.regionbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rb-lbl{font-size:var(--t-micro);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--s400);flex:0 0 auto}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--s200);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--shs);flex:0 0 auto;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);transition:all .15s;white-space:nowrap}
+.seg button:hover{background:var(--s100);color:var(--s900)}
+.seg button.on{background:var(--s900);color:#fff}
+
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.searchwrap{position:relative;flex:1 1 240px;min-width:180px}
+.searchwrap svg{width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--s400);pointer-events:none}
+.inp{width:100%;padding:9px 12px 9px 36px;font-size:16px;background:#fff;border:1px solid var(--s200);border-radius:8px;
+  outline:none;color:var(--s800);transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--b500);box-shadow:0 0 0 2px rgba(59,130,246,.35)}
+.count{font-size:var(--t-meta);font-weight:700;color:var(--s500);background:#fff;border:1px solid var(--s200);
+  padding:6px 11px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+
+.tocrail{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:14px}
+.tocchip{padding:6px 13px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);background:#fff;
+  border:1px solid var(--s200);white-space:nowrap;flex:0 0 auto;transition:all .18s}
+.tocchip:hover{background:var(--s100);border-color:var(--s300)}
+.tocchip.on{background:var(--b600);border-color:var(--b600);color:#fff}
+
+.split{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(var(--nav) + 16px);background:#fff;border:1px solid var(--s200);border-radius:12px;
+  padding:14px;box-shadow:var(--shc);max-height:calc(100vh - var(--nav) - 32px);overflow-y:auto}
+.toc-h{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);margin-bottom:9px}
+.toc a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;font-size:var(--t-small);font-weight:600;
+  color:var(--s600);transition:background .15s,color .15s}
+.toc a:hover{background:var(--s50);color:var(--s900)}
+.toc a.on{background:var(--b50);color:var(--b800)}
+.toc a i{width:20px;height:20px;border-radius:6px;background:var(--s100);color:var(--s500);display:flex;align-items:center;
+  justify-content:center;font-size:var(--t-micro);font-weight:800;font-style:normal;flex:0 0 auto;transition:background .15s,color .15s}
+.toc a.on i{background:var(--b600);color:#fff}
+.toc-f{margin-top:12px;padding-top:12px;border-top:1px dashed var(--s200);display:flex;flex-direction:column;gap:8px}
+
+.doc{min-width:0;display:flex;flex-direction:column;gap:14px}
+.sec{background:#fff;border:1px solid #dbe2ea;border-radius:12px;padding:20px;box-shadow:var(--shc);scroll-margin-top:calc(var(--nav) + 18px)}
+.sec-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:11px}
+.sec-n{width:30px;height:30px;border-radius:9px;background:var(--s900);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:var(--t-small);font-weight:800;flex:0 0 auto}
+.sec-h h2{flex:1;font-size:var(--t-sub);font-weight:800;letter-spacing:-.015em;color:var(--s900);line-height:1.3;min-width:0}
+.copy{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--s200);border-radius:7px;background:var(--s50);
+  color:var(--s500);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.copy:hover{background:var(--b50);border-color:var(--b200);color:var(--b700)}
+.copy svg{width:14px;height:14px}
+.sec p{font-size:var(--t-body);color:var(--s600);line-height:1.75}
+.sec p + p{margin-top:9px}
+.sec strong{color:var(--s900)}
+.sec ul{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.sec ul li{position:relative;padding-left:16px;font-size:var(--t-body);color:var(--s600);line-height:1.7}
+.sec ul li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:999px;background:var(--b300)}
+.sec code{font-family:ui-monospace,Menlo,monospace;font-size:var(--t-meta);background:var(--s100);
+  border:1px solid var(--s200);padding:1px 5px;border-radius:4px;color:var(--s700)}
+
+.tbl{margin-top:12px;border:1px solid var(--s200);border-radius:10px;overflow:hidden}
+.tbl-h{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;background:var(--s50);padding:9px 13px;
+  font-size:var(--t-micro);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--s400);border-bottom:1px solid var(--s200)}
+.tbl-r{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;padding:11px 13px;border-bottom:1px solid var(--s100);
+  font-size:var(--t-small);line-height:1.6}
+.tbl-r:last-child{border-bottom:none}
+.tbl-r:hover{background:var(--s50)}
+.tbl-r b{color:var(--s900);font-weight:700;font-size:var(--t-small)}
+.tbl-r span{color:var(--s600);min-width:0}
+
+.note{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:10px;font-size:var(--t-body);line-height:1.65;margin-top:11px}
+.note .ic{font-size:15px;flex:0 0 auto;line-height:1.35}
+.note.warn{background:var(--a50);border:1px solid var(--a200);color:var(--a800)}
+.note.info{background:var(--b50);border:1px solid var(--b200);color:var(--b800)}
+.note.ok{background:var(--e50);border:1px solid var(--e200);color:var(--e800)}
+.note.bad{background:var(--r50);border:1px solid var(--r200);color:var(--r800)}
+.note strong{color:inherit}
+
+.rights{display:flex;flex-direction:column;gap:11px;margin-top:12px}
+.rt{border:1px solid var(--s200);border-radius:10px;padding:14px;background:var(--s50)}
+.rt.hi{border-color:var(--b300);background:var(--b50)}
+.rt-h{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.rt-h h3{font-size:var(--t-title);font-weight:800;color:var(--s900);flex:1 1 auto;min-width:0}
+.rt-tag{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;
+  background:#fff;border:1px solid var(--s200);color:var(--s500);flex:0 0 auto}
+.rt.hi .rt-tag{background:var(--b600);border-color:var(--b600);color:#fff}
+.rt p{font-size:var(--t-small);color:var(--s600);line-height:1.65;margin-top:8px}
+.rt ul{margin-top:0}
+
+.ask{background:#fff;border:1px solid var(--b200);border-radius:12px;padding:18px;box-shadow:var(--shc);
+  background:linear-gradient(160deg,#eff6ff,#fff 65%)}
+.ask-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.ask-h .ic{font-size:19px;flex:0 0 auto;line-height:1.2}
+.ask-h h2{font-size:var(--t-sub);font-weight:800;color:var(--s900);letter-spacing:-.015em}
+.ask-h p{font-size:var(--t-small);color:var(--s600);margin-top:4px;line-height:1.6}
+.ask-row{display:flex;gap:10px;flex-wrap:wrap}
+.ask-row .btn{flex:1 1 180px;min-width:0}
+
+.nomatch{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:34px 20px;text-align:center;color:var(--s500);box-shadow:var(--shc)}
+.nomatch h4{font-size:var(--t-sub);font-weight:700;color:var(--s700);margin-bottom:6px}
+.nomatch p{font-size:var(--t-body);margin-bottom:14px}
+
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.seen{opacity:1;transform:none;transition:opacity .45s var(--ez),transform .45s var(--ez)}
+
+/* ---------- toasts + top + footer ---------- */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
+  box-shadow:var(--shp);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.toast.in{opacity:1;transform:none}
+.toast.ok{background:var(--e700)}.toast.err{background:#b91c1c}.toast.gold{background:var(--a700)}
+.top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;background:var(--s900);color:#fff;border:1px solid var(--s700);box-shadow:var(--shp);opacity:0;
+  transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s var(--ez),transform .25s var(--ez),background .15s}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top:hover{background:var(--b600);border-color:var(--b500)}
+.top:active{transform:scale(.94)}
+.top svg{width:19px;height:19px}
+.foot{border-top:1px solid var(--s200);background:#fff;padding:30px 24px;margin-top:auto}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:var(--t-small);font-weight:600}
+.fnav a{color:var(--s500)}.fnav a:hover{color:var(--b600)}
+.fnote{color:var(--s400);font-size:var(--t-meta);text-align:center;max-width:672px;line-height:1.6}
+
+/* ---------- responsive ---------- */
+@media(max-width:1023px){
+  .links{display:none}.burger{display:flex}.nav-in{gap:10px}
+  .split{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .summary,.docs{grid-template-columns:1fr}
+}
+@media(min-width:1024px){.tocrail{display:none}}
+@media(max-width:639px){
+  :root{--t-micro:10px;--t-meta:11px;--t-small:11.5px;--t-body:13px;--t-title:14px;--t-sub:15px;--t-head:17px}
+  .main{padding:16px 14px 28px}
+  .nav-in{padding:0 12px;gap:8px}
+  .brand{gap:6px}.mark{width:28px;height:28px;font-size:16px;border-radius:7px}
+  .right{gap:6px}.pill{padding:6px 11px;gap:4px}
+  .bell,.burger{width:33px;height:33px}.bell svg{width:17px;height:17px}
+  .hero{padding:18px 16px;border-radius:12px}
+  .hero h1{font-size:21px}
+  .sec{padding:16px}
+  .sec-n{width:27px;height:27px;border-radius:8px}
+  .sm,.dc,.ask{padding:14px}
+  .tbl-h{display:none}
+  .tbl-r{grid-template-columns:1fr;gap:4px}
+  .tbl-r b{font-size:var(--t-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--s400)}
+  .ask-row .btn{flex:1 1 100%}
+  .foot{padding:24px 14px}
+  .top{right:14px;bottom:14px;width:41px;height:41px}
+}
+@media(max-width:400px){
+  .nav-in{padding:0 10px;gap:6px}
+  .brand{gap:5px}.mark{width:25px;height:25px;font-size:14px;border-radius:6px}
+  .word{font-size:15px}
+  .right{gap:4px}.pill{padding:5px 9px;font-size:var(--t-meta);gap:0}.pill .gift{display:none}
+  .bell,.burger{width:31px;height:31px}.bell svg{width:16px;height:16px}
+  .burger span,.burger span::before,.burger span::after{width:16px}
+  .seg button{padding:5px 10px;font-size:var(--t-meta)}
+  .rb-lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .spin{animation-duration:1s!important;animation-iteration-count:infinite!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  .nav,.drawer,.scrim,.panel,.pscrim,.sheet,.sscrim,.toasts,.top,.tools,.tocrail,.toc,.foot,.burger,.copy,.regionbar,.docs,.ask-row{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .main{padding:0;max-width:none}
+  .split{display:block}
+  .hero,.sec,.sm,.ask,.rt{box-shadow:none;border:1px solid #999;background:#fff!important;color:#000!important;break-inside:avoid}
+  .hero h1,.hero p,.hero-k,.hchip{color:#000!important;text-shadow:none}
+  .hero::before,.hero::after{display:none}
+  .sec p,.sec ul li,.tbl-r span,.sm li,.rt p{color:#000}
+  .reveal{opacity:1;transform:none}
+  .sec.hide,.rt.hide{display:block!important}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-      StackDeals
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <span class="mark">S</span>
+      <span class="word">Stack<i>Deals</i> <em>Terms</em></span>
     </a>
-    <nav>
-      <a href="/">Giveaway</a>
-      <a href="/contest-rules.html">Official Rules</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html" style="color:var(--primary)">Terms</a>
+    <nav class="links">
+      <a href="/deals/">Hot Deals</a>
+      <a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a>
+      <a href="/deals/tips.html">Deal Tips</a>
+      <a href="/contest-rules.html">Rules</a>
     </nav>
-  </header>
+    <div class="right">
+      <a class="pill" id="enter" href="/giveaway.html"><span class="gift">🎁</span> Enter Free</a>
+      <button class="bell" id="bell" aria-label="Notifications"></button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
 
-  <main class="legal-page">
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"><div class="drawer-in" id="drawerIn"></div></div>
+
+<main class="main">
+
+  <section class="hero">
+    <span class="hero-k"><i></i> The agreement</span>
     <h1>Terms of Service</h1>
-    <p class="legal-sub">StackDeals (getstackdeals.xyz) &bull; Effective: November 2026 &bull; Last Updated: November 2026</p>
-
-    <div class="toc">
-      <h3>Table of Contents</h3>
-      <ol>
-        <li><a href="#t1">Acceptance of Terms</a></li>
-        <li><a href="#t2">Eligibility &amp; One-Account Rule</a></li>
-        <li><a href="#t3">Points &amp; Entry System</a></li>
-        <li><a href="#t4">Third-Party Offers &amp; Chargebacks</a></li>
-        <li><a href="#t5">Third-Party Links &amp; Partner Content</a></li>
-        <li><a href="#t6">Intellectual Property</a></li>
-        <li><a href="#t7">Limitation of Liability</a></li>
-        <li><a href="#t8">Indemnification</a></li>
-        <li><a href="#t9">Modification of Terms</a></li>
-        <li><a href="#t10">Governing Law &amp; Dispute Resolution</a></li>
-        <li><a href="#t11">Severability</a></li>
-        <li><a href="#t12">Contact Information</a></li>
-      </ol>
+    <p>These terms cover the whole of StackDeals — the deals hub, giveaways and bonus tasks. They sit alongside the Official Rules for each contest and the Privacy Policy. Written to be read, not skimmed past.</p>
+    <div class="hero-meta">
+      <span class="hchip">Effective: December 2026</span>
+      <span class="hchip">Last updated: December 2026</span>
+      <span class="hchip">18+ · US / UK / CA</span>
     </div>
+  </section>
 
-    <ol>
-      <li class="section-anchor" id="t1">
-        <h2>1. Acceptance of Terms</h2>
-        <p>By accessing <a href="https://getstackdeals.xyz" target="_blank" rel="noopener">getstackdeals.xyz</a> (the "Site"), creating an account, or participating in any StackDeals promotion, giveaway, or sweepstakes, you agree to be bound by these Terms of Service ("Terms"), our <a href="/contest-rules.html">Official Contest Rules</a>, and our <a href="/privacy.html">Privacy Policy</a>.</p>
-        <p>If you do not agree to these Terms, you must not access or use the Site. Your continued use of the Site constitutes acceptance of these Terms and any future modifications.</p>
-      </li>
-
-      <li class="section-anchor" id="t2">
-        <h2>2. Eligibility &amp; One-Account Rule</h2>
-        <p>All promotions and giveaways on StackDeals are open only to legal residents of the <strong>United States</strong>, the <strong>United Kingdom</strong>, and <strong>Canada</strong> who are at least <strong>18 years of age</strong> or older.</p>
-        <ul>
-          <li>Each individual is strictly limited to <strong>one (1) account</strong>.</li>
-          <li>Creating multiple accounts, using disposable or temporary email services, or routing traffic through VPNs, proxies, or anonymizing services to manipulate referral counts, daily limits, or entry totals is strictly prohibited.</li>
-          <li>Violation of the one-account rule will result in immediate and permanent disqualification from all active and future promotions, forfeiture of all accumulated points, and potential blacklisting from the platform.</li>
-          <li>The Sponsor reserves the right to verify identity and eligibility before awarding prizes.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t3">
-        <h2>3. Points &amp; Entry System</h2>
-        <p>Entry points on StackDeals are earned through free activities such as email verification, daily check-ins, watching sponsored video clips, and verified referrals.</p>
-        <ul>
-          <li>Entry points have <strong>no cash value</strong>, cannot be purchased, sold, transferred, or redeemed outside of active sweepstakes drawings.</li>
-          <li>Points are non-transferable between accounts and expire at the conclusion of the applicable campaign unless otherwise stated.</li>
-          <li>Points are recorded in an immutable ledger. The Sponsor's records are the sole and final authority on point balances.</li>
-          <li>The Sponsor reserves the right to adjust, reverse, or remove points at any time if fraud, error, or abuse is detected.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t4">
-        <h2>4. Third-Party Offers &amp; Chargebacks</h2>
-        <p>From time to time, StackDeals may feature optional third-party promotional offers (such as CPAlead offerwall tasks) that award bonus entry points upon completion.</p>
-        <ul>
-          <li>These offers are provided by third-party advertisers, not by StackDeals. StackDeals does not endorse, guarantee, or assume responsibility for the content, accuracy, or fulfillment of third-party offers.</li>
-          <li>If a third-party offer is reversed, charged back, flagged as fraudulent, or otherwise invalidated by the offer provider before the winner draw, the corresponding entry points will be <strong>deducted from your balance</strong> without notice.</li>
-          <li>StackDeals is not liable for any loss, damage, or dispute arising from your participation in third-party offers.</li>
-          <li>You interact with third-party offer providers entirely at your own risk.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t5">
-        <h2>5. Third-Party Links &amp; Partner Content</h2>
-        <p>StackDeals features curated deals, partner promotions, and links to external media and content sites, including but not limited to <strong>WatchCinematix</strong> (watchcinematix.xyz).</p>
-        <ul>
-          <li>StackDeals is not responsible for the content, availability, accuracy, or privacy practices of external third-party websites.</li>
-          <li>Partner content sites may display advertisements to fund prize pools. By navigating to a partner site, you are subject to that site's own terms of service and privacy policy.</li>
-          <li>Links to external sites are provided for convenience and informational purposes only and do not imply endorsement by StackDeals.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t6">
-        <h2>6. Intellectual Property</h2>
-        <p>All content on the StackDeals website, including but not limited to the StackDeals name, logo, widget code, page designs, text, graphics, and software, is the property of the Sponsor and is protected by applicable intellectual property laws.</p>
-        <ul>
-          <li>You may not reproduce, distribute, modify, create derivative works of, publicly display, or exploit any content from the Site without prior written consent from the Sponsor.</li>
-          <li>Movie clips, trailers, and related media embedded on partner content sites remain the property of their respective copyright holders and are embedded in accordance with YouTube's Terms of Service.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t7">
-        <h2>7. Limitation of Liability</h2>
-        <p>StackDeals and the Site are provided on an <strong>"as-is"</strong> and <strong>"as-available"</strong> basis. To the maximum extent permitted by applicable law:</p>
-        <ul>
-          <li>The Sponsor disclaims all warranties, express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</li>
-          <li>The Sponsor shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, use, or goodwill, arising from your access to or use of the Site.</li>
-          <li>The Sponsor reserves the right to modify, suspend, or cancel any promotion, giveaway, or feature of the Site at any time, with or without notice, if technical issues, fraud, unauthorized intervention, or other circumstances compromise the integrity of the service.</li>
-          <li>The Sponsor is not responsible for errors, omissions, interruptions, deletions, defects, delays in operation or transmission, communication line failures, theft or destruction of data, or unauthorized access to the Site.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t8">
-        <h2>8. Indemnification</h2>
-        <p>You agree to indemnify, defend, and hold harmless the Sponsor, its affiliates, officers, directors, employees, agents, and partners from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising from:</p>
-        <ul>
-          <li>Your use of or access to the Site.</li>
-          <li>Your violation of these Terms or any applicable law.</li>
-          <li>Your violation of any third-party rights, including intellectual property or privacy rights.</li>
-          <li>Your participation in any sweepstakes or giveaway.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t9">
-        <h2>9. Modification of Terms</h2>
-        <p>The Sponsor reserves the right to modify these Terms at any time, with or without notice. Changes will be effective immediately upon posting to this page. Your continued use of the Site after any modifications constitutes acceptance of the updated Terms. We encourage you to review this page periodically for changes.</p>
-      </li>
-
-      <li class="section-anchor" id="t10">
-        <h2>10. Governing Law &amp; Dispute Resolution</h2>
-        <p>These Terms shall be governed by and construed in accordance with the laws of the <strong>State of Delaware, USA</strong>, without regard to conflict of law principles.</p>
-        <ul>
-          <li>Any dispute arising from or relating to these Terms or your use of the Site shall be resolved exclusively in the state or federal courts located in <strong>New Castle County, Delaware</strong>, and each party irrevocably consents to the personal jurisdiction of such courts.</li>
-          <li>If any provision of these Terms is found to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.</li>
-          <li>No class action claims may be brought against the Sponsor. All claims must be brought in the claimant's individual capacity.</li>
-        </ul>
-      </li>
-
-      <li class="section-anchor" id="t11">
-        <h2>11. Severability</h2>
-        <p>If any provision of these Terms is held to be invalid, illegal, or unenforceable by a court of competent jurisdiction, such invalidity, illegality, or unenforceability shall not affect any other provision of these Terms. The remaining provisions shall continue in full force and effect, and the invalid provision shall be modified to the minimum extent necessary to make it valid and enforceable.</p>
-      </li>
-
-      <li class="section-anchor" id="t12">
-        <h2>12. Contact Information</h2>
-        <p>If you have any questions about these Terms of Service, please contact us at:</p>
-        <ul>
-          <li><strong>General support:</strong> <a href="mailto:support@getstackdeals.xyz">support@getstackdeals.xyz</a></li>
-          <li><strong>Privacy inquiries:</strong> <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a></li>
-          <li><strong>Website:</strong> <a href="https://getstackdeals.xyz">https://getstackdeals.xyz</a></li>
-        </ul>
-      </li>
-    </ol>
-  </main>
-
-  <footer class="site-footer">
-    <div class="disc">
-      NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase or offer completion will not increase your chances of winning beyond the free daily/referral entry methods. Open only to legal residents of US/UK/CA, 18+. Void where prohibited.
+  <div class="summary">
+    <div class="sm agree">
+      <div class="sm-h"><span class="sm-ic">🤝</span><h2>What you agree to</h2></div>
+      <ul>
+        <li>One account per person, with a real reachable email</li>
+        <li>No automation, network masking or duplicate accounts</li>
+        <li>Advertiser terms apply to any optional task you start</li>
+        <li>Entries stay inside the contest they were earned in</li>
+      </ul>
     </div>
-    <div class="legal-links">
-      <a href="/contest-rules.html">Official Rules</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
+    <div class="sm promise">
+      <div class="sm-h"><span class="sm-ic">✅</span><h2>What we promise</h2></div>
+      <ul>
+        <li>Free entry always available, no purchase required</li>
+        <li>Every deal hand-checked before it is published</li>
+        <li>Marketing only with a ticked box, unsubscribe in one click</li>
+        <li>Your rights never cost you entries or odds</li>
+      </ul>
     </div>
-    <p>&copy; 2026 StackDeals. All rights reserved.</p>
-  </footer>
+    <div class="sm never">
+      <div class="sm-h"><span class="sm-ic">🚫</span><h2>What ends an account</h2></div>
+      <ul>
+        <li>Multiple accounts or disposable email addresses</li>
+        <li>VPN, proxy or datacentre masking to defeat limits</li>
+        <li>Scripts, bots or any manipulation of entries</li>
+        <li>Abuse of the report system or of other users</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="docs">
+    <a class="dc here" href="/terms.html">
+      <div class="dc-t"><span class="dc-ic">📄</span><b>Terms of Service</b><span class="now">You are here</span></div>
+      <p>Using the site: accounts, acceptable use, liability and disputes.</p>
+      <span class="go">Current document</span>
+    </a>
+    <a class="dc" href="/contest-rules.html">
+      <div class="dc-t"><span class="dc-ic">⚖️</span><b>Official Rules</b></div>
+      <p>Per-contest terms: entry methods, balances, draw mechanics and prizes.</p>
+      <span class="go">Open the rules →</span>
+    </a>
+    <a class="dc" href="/privacy.html">
+      <div class="dc-t"><span class="dc-ic">🔒</span><b>Privacy Policy</b></div>
+      <p>What we hold, who processes it, retention and how to exercise rights.</p>
+      <span class="go">Open the policy →</span>
+    </a>
+  </div>
+
+  <div class="regionbar">
+    <span class="rb-lbl">I live in</span>
+    <div class="seg" id="regSeg">
+      <button data-reg="all" class="on">Anywhere</button>
+      <button data-reg="uk">UK / EU</button>
+      <button data-reg="us">United States</button>
+      <button data-reg="ca">Canada</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" class="inp" id="q" placeholder="Search these terms…" aria-label="Search these terms">
+    </div>
+    <span class="count" id="count">14 sections</span>
+    <button class="btn ghost sm" id="print">🖨 Print</button>
+  </div>
+
+  <div class="tocrail noscroll" id="tocRail"></div>
+
+  <div class="split">
+    <aside class="toc" id="toc">
+      <p class="toc-h">Contents</p>
+      <nav id="tocNav"></nav>
+      <div class="toc-f">
+        <a class="btn ghost sm full" href="/contest-rules.html">Official Rules</a>
+        <a class="btn ghost sm full" href="/privacy.html">Privacy Policy</a>
+      </div>
+    </aside>
+
+    <div class="doc" id="doc">
+
+      <section class="sec reveal" id="t1" data-title="Agreement & scope">
+        <div class="sec-h"><span class="sec-n">1</span><h2>Agreement &amp; scope</h2><button class="copy" data-copy="t1" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>By using <a href="https://getstackdeals.xyz">getstackdeals.xyz</a> — including the deals hub, any giveaway page and the bonus-tasks page — you agree to these Terms, to the <a href="/contest-rules.html">Official Rules</a> of each contest you enter, and to the <a href="/privacy.html">Privacy Policy</a>. Together they form the whole agreement between you and StackDeals ("we", "us", "the Sponsor").</p>
+        <p>If you do not agree, do not use the site. Where a contest's Official Rules conflict with these Terms on a matter specific to that contest, the Official Rules govern that contest.</p>
+        <div class="note info"><span class="ic">📌</span><div>Browsing deals needs no account. An account is only created when you choose to enter a giveaway or subscribe to updates.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t2" data-title="Eligibility & one account">
+        <div class="sec-h"><span class="sec-n">2</span><h2>Eligibility &amp; the one-account rule</h2><button class="copy" data-copy="t2" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Giveaways are open only to legal residents of the <strong>United States</strong>, the <strong>United Kingdom</strong> and <strong>Canada</strong> who are <strong>18 or older</strong>. Employees, contractors and affiliates of the Sponsor, and their immediate family and household members, are not eligible to win.</p>
+        <ul>
+          <li>Each individual may hold <strong>one account</strong>. That account may enter several contests at once.</li>
+          <li>Use a personal email address you control. Disposable, temporary and unrecognised domains are refused so winner notifications reach a real inbox.</li>
+          <li>Do not use VPNs, proxies, datacentre networks or anonymising services to defeat limits or disguise identity.</li>
+          <li>We may require proof of identity, age and residence before awarding a prize.</li>
+        </ul>
+        <div class="note bad"><span class="ic">🚫</span><div>Breach of the one-account rule results in <strong>permanent disqualification</strong> from all current and future contests and forfeiture of all entries, without notice. Our determination of fraud is final.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t3" data-title="Your account & sign-in">
+        <div class="sec-h"><span class="sec-n">3</span><h2>Your account &amp; sign-in</h2><button class="copy" data-copy="t3" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Two routes create the same account. Choose whichever you prefer:</p>
+        <div class="tbl">
+          <div class="tbl-h"><span>Route</span><span>How it works</span></div>
+          <div class="tbl-r"><b>Google</b><span>Google verifies you and returns a signed token we check on our server. A Google-verified address skips our confirmation link. We store your name and profile picture to personalise your entry stub.</span></div>
+          <div class="tbl-r"><b>Email</b><span>We send a confirmation link valid for 72 hours. Entries are awarded only after you confirm. Returning on a new device uses a one-time sign-in link valid for 15 minutes.</span></div>
+        </div>
+        <p>You are responsible for keeping access to your email account secure, and for activity under your session. Sessions expire automatically. Sign out from the menu on any page to end a session on that device.</p>
+        <div class="note warn"><span class="ic">🔑</span><div>Sign-in links are single-use and short-lived. Never forward one to anybody — whoever opens it first gains access to your account on that device.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t4" data-title="Entries & contest isolation">
+        <div class="sec-h"><span class="sec-n">4</span><h2>Entries, balances &amp; contest isolation</h2><button class="copy" data-copy="t4" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Throughout the site the unit you earn is called an <strong>entry</strong>. One entry is one ticket in that contest's weighted draw. There is no separate currency and no conversion to work out.</p>
+        <ul>
+          <li><strong>Entries belong to a contest.</strong> Each contest keeps its own balance. Entries never move between contests and cannot be pooled, gifted, sold or transferred.</li>
+          <li><strong>Entries have no cash value</strong> and cannot be redeemed outside the contest they were earned in.</li>
+          <li>Every movement is written to an append-only ledger recording the contest, type, source and amount. That ledger is the authoritative record.</li>
+          <li>Base entry, daily check-in and referral credit are each awarded once per person per contest, enforced by the database.</li>
+          <li>A contest's entries stop being usable for a draw once that contest closes. Your lifetime total across contests is shown for history, not as a spendable balance.</li>
+          <li>We may adjust, reverse or remove entries where fraud, error or abuse is detected.</li>
+        </ul>
+        <div class="note ok"><span class="ic">🎟️</span><div>Free entry methods carry the same weight per entry as any optional method. A per-person cap applies at the draw so no entrant can dominate the odds. See the <a href="/contest-rules.html">Official Rules</a>.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t5" data-title="Acceptable use">
+        <div class="sec-h"><span class="sec-n">5</span><h2>Acceptable use</h2><button class="copy" data-copy="t5" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>You agree not to:</p>
+        <ul>
+          <li>Use scripts, bots, headless browsers or automation to enter, check in, like, report or complete tasks.</li>
+          <li>Create or operate more than one account, or share an account with another person.</li>
+          <li>Circumvent rate limits, bot checks, network screening or device matching.</li>
+          <li>Submit false or bulk deal reports, or use the report system to suppress a competitor's listing.</li>
+          <li>Scrape, mirror, republish or resell the deal feed or site content without written permission.</li>
+          <li>Probe, overload or attempt to gain unauthorised access to any part of the service or its data.</li>
+          <li>Upload or transmit anything unlawful, harmful or infringing through any form on the site.</li>
+        </ul>
+        <p>We may rate-limit, suspend or block access where we reasonably believe any of the above is happening, and may report unlawful activity to the relevant authorities.</p>
+      </section>
+
+      <section class="sec reveal" id="t6" data-title="Bonus tasks & chargebacks">
+        <div class="sec-h"><span class="sec-n">6</span><h2>Optional bonus tasks &amp; chargebacks</h2><button class="copy" data-copy="t6" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>The bonus-tasks page lists optional promotional actions supplied by third-party advertising networks, which may include <strong>OGAds</strong>, <strong>BitLabs</strong> and <strong>CPAlead</strong>. They are never a condition of entry.</p>
+        <ul>
+          <li>The advertiser — not StackDeals — is responsible for the content, accuracy, availability and fulfilment of its own offer.</li>
+          <li>You engage with an advertiser under its terms and privacy policy, at your own risk. Read them before starting.</li>
+          <li>Entries credit when the network confirms completion. Confirmation can lag, and some offers never confirm.</li>
+          <li>Per-contest, per-account and per-network daily limits apply, and later tasks in a day may award fewer entries.</li>
+          <li>An offer completed once is not payable twice for the same person, so it will not reappear in another contest.</li>
+        </ul>
+        <div class="note bad"><span class="ic">↩️</span><div><strong>Chargebacks.</strong> If a network reverses, cancels or flags a completion as fraudulent before the draw, the corresponding entries are deducted from that contest's balance without notice. We are not liable for any loss or dispute arising from your participation in a third-party offer.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t7" data-title="Deals, affiliates & accuracy">
+        <div class="sec-h"><span class="sec-n">7</span><h2>Deals, affiliate links &amp; accuracy</h2><button class="copy" data-copy="t7" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p><strong>As an Amazon Associate we earn from qualifying purchases at no extra cost to you.</strong> Deal links may carry an affiliate tag, and some links are routed through affiliate networks. This never affects which finds are published, and never affects contest entries or odds.</p>
+        <p>Every find is hand-checked before publication, but prices, promo codes, coupons and stock change constantly and can die within minutes. Many codes are limited-quantity seller codes that stop working before any stated expiry.</p>
+        <ul>
+          <li>Deal information is provided for convenience, not as a guarantee of price or availability.</li>
+          <li>Always confirm the final total and that a promotion has applied before completing a purchase.</li>
+          <li>Codes may cover one variation, one unit, or require a minimum spend. Check the deal's note line.</li>
+          <li>Community reports flag and then hide dead finds. Reports are opinions of other shoppers, not our verification.</li>
+          <li>Your purchase is a contract with the retailer, governed by their terms — not ours.</li>
+        </ul>
+        <div class="note info"><span class="ic">💡</span><div>Our <a href="/deals/tips.html">deal hunting guide</a> covers stacking order and the six checks that fix most "code won't apply" cases.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t8" data-title="Intellectual property">
+        <div class="sec-h"><span class="sec-n">8</span><h2>Intellectual property</h2><button class="copy" data-copy="t8" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>The StackDeals name, mark, page designs, copy, code and the curated selection and arrangement of the deal feed belong to the Sponsor and are protected by intellectual-property law.</p>
+        <ul>
+          <li>You may browse, share links to pages, and quote short extracts with attribution.</li>
+          <li>You may not reproduce, mirror, republish, resell or create derivative works from the feed or site content without prior written consent.</li>
+          <li>Product names, logos, brands and imagery remain the property of their respective owners. Their appearance is descriptive, not an endorsement.</li>
+          <li>StackDeals is not affiliated with, endorsed by, or sponsored by Amazon or any advertiser whose offers appear here.</li>
+        </ul>
+        <p>Where you submit a deal report, note or other content, you grant us a non-exclusive licence to use it to operate and improve the service, including displaying moderation outcomes. You keep ownership of what you wrote.</p>
+      </section>
+
+      <section class="sec reveal" id="t9" data-title="Third-party services">
+        <div class="sec-h"><span class="sec-n">9</span><h2>Third-party services &amp; links</h2><button class="copy" data-copy="t9" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>The service depends on a small number of providers — hosting and security infrastructure, Google for optional sign-in, an email delivery provider, a newsletter platform, and the advertising networks behind optional tasks. Their handling of data is described in the <a href="/privacy.html">Privacy Policy</a>.</p>
+        <p>Links to retailers, advertisers and any other external site are provided for convenience. We do not control those sites and are not responsible for their content, availability, accuracy, security or privacy practices. Arriving on one places you under that site's own terms.</p>
+        <div class="note warn"><span class="ic">🔌</span><div>Third-party outages can delay confirmation emails, sign-in, task crediting or prize notification. We are not liable for failures outside our reasonable control, but we will tell you when something is paused.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t10" data-title="Privacy & data">
+        <div class="sec-h"><span class="sec-n">10</span><h2>Privacy &amp; your data</h2><button class="copy" data-copy="t10" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Our <a href="/privacy.html">Privacy Policy</a> explains what we collect, why, who processes it, how long we keep it and how to exercise your rights. It forms part of this agreement.</p>
+        <ul>
+          <li>We do not sell, rent or trade your personal data.</li>
+          <li>Marketing requires a separate, unticked box. Signing in with Google does not subscribe you.</li>
+          <li>Advertisers receive a pseudonymous identifier for attribution, never your email or name.</li>
+          <li>Access, correction, deletion and portability are available on request from the privacy page.</li>
+        </ul>
+        <div class="note ok"><span class="ic">🛡️</span><div>Exercising a privacy right never reduces your entries, your odds or your eligibility.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t11" data-title="Your consumer rights">
+        <div class="sec-h"><span class="sec-n">11</span><h2>Your consumer rights</h2><button class="copy" data-copy="t11" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>Nothing in these Terms removes a right you have under the mandatory law of the country you live in. Pick your region above to bring the relevant note to the top.</p>
+        <div class="rights" id="rights">
+          <div class="rt" data-reg="uk">
+            <div class="rt-h"><h3>United Kingdom &amp; European Union</h3><span class="rt-tag">Consumer law · UK GDPR</span></div>
+            <ul>
+              <li>Statutory rights under the Consumer Rights Act 2015 and equivalent EU consumer law are unaffected.</li>
+              <li>Unfair terms are not binding on you, even if written here.</li>
+              <li>Liability for death or personal injury caused by negligence, and for fraud, is never excluded.</li>
+              <li>You keep the right to bring proceedings in your own country of residence.</li>
+              <li>Data rights under UK/EU GDPR apply — see the Privacy Policy.</li>
+            </ul>
+            <p>Where a clause below would remove a protection you cannot lawfully waive, that clause does not apply to you.</p>
+          </div>
+          <div class="rt" data-reg="us">
+            <div class="rt-h"><h3>United States</h3><span class="rt-tag">State law · CCPA / CPRA</span></div>
+            <ul>
+              <li>Mandatory state consumer-protection rights are unaffected.</li>
+              <li>Some states do not allow certain warranty disclaimers or liability limits; where prohibited, those limits do not apply to you.</li>
+              <li>California residents have the privacy rights described in the Privacy Policy.</li>
+              <li>Sweepstakes are void where prohibited by state law.</li>
+            </ul>
+            <p>The dispute provisions in section 14 apply only to the extent your state's law permits them.</p>
+          </div>
+          <div class="rt" data-reg="ca">
+            <div class="rt-h"><h3>Canada</h3><span class="rt-tag">Provincial law · PIPEDA</span></div>
+            <ul>
+              <li>Provincial consumer-protection legislation, including in Quebec, is unaffected.</li>
+              <li>Terms that cannot lawfully be waived do not apply to you.</li>
+              <li>PIPEDA rights of access and correction apply — see the Privacy Policy.</li>
+              <li>Contests are void where prohibited by provincial law.</li>
+            </ul>
+            <p>Where a limitation below conflicts with a mandatory provincial protection, the protection prevails.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="t12" data-title="Disclaimers & liability">
+        <div class="sec-h"><span class="sec-n">12</span><h2>Disclaimers &amp; limitation of liability</h2><button class="copy" data-copy="t12" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>The site and every contest are provided <strong>"as is" and "as available"</strong>. To the extent your local law permits, we disclaim implied warranties of merchantability, fitness for a particular purpose and non-infringement, and we do not warrant that the service will be uninterrupted, error-free or that any deal will still be live when you reach it.</p>
+        <p>To the extent permitted by law, we are not liable for indirect, incidental, special, consequential or punitive damages, or for loss of profit, data, goodwill or opportunity, arising from your use of the site, a purchase from a retailer, or participation in a third-party offer.</p>
+        <ul>
+          <li>We are not responsible for retailer pricing errors, stock, delivery, returns or disputes.</li>
+          <li>We are not responsible for prizes lost to spam filters, full inboxes or an incorrect address you supplied.</li>
+          <li>We may modify, suspend or cancel a contest or feature where technical failure, fraud or unauthorised intervention compromises its integrity.</li>
+        </ul>
+        <div class="note info"><span class="ic">⚖️</span><div>Nothing here excludes liability that cannot lawfully be excluded — including for death or personal injury caused by negligence, for fraud, or for any mandatory consumer remedy. Where a limit is unenforceable against you, it simply does not apply.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t13" data-title="Changes & termination">
+        <div class="sec-h"><span class="sec-n">13</span><h2>Changes, suspension &amp; termination</h2><button class="copy" data-copy="t13" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p><strong>Changes to these Terms.</strong> We may update them. Material changes are posted here with a new "last updated" date, and we will flag anything that changes how consent or eligibility works. Continuing to use the service after a change means the updated Terms apply. The version published when a contest closes governs that contest.</p>
+        <p><strong>Ending your account.</strong> You may stop at any time and request deletion from the <a href="/privacy.html">privacy page</a>. Deletion removes your entries; winner and prize records may be retained where legally required.</p>
+        <p><strong>Ending access.</strong> We may suspend or terminate access, and forfeit entries, where these Terms or the Official Rules are breached, where fraud is detected, or where continuing to serve an account would put the service or other users at risk. Where it is reasonable to do so we will tell you why.</p>
+        <div class="note warn"><span class="ic">⏸</span><div>A pause is not always a termination. Bonus tasks can be paused site-wide during maintenance or investigation while your existing entries stay intact.</div></div>
+      </section>
+
+      <section class="sec reveal" id="t14" data-title="Law, disputes & contact">
+        <div class="sec-h"><span class="sec-n">14</span><h2>Governing law, disputes &amp; contact</h2><button class="copy" data-copy="t14" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
+        <p>These Terms are governed by the laws of the <strong>State of Delaware, USA</strong>, without regard to conflict-of-law principles. Subject to the mandatory protections in section 11, disputes shall be resolved in the state or federal courts of <strong>New Castle County, Delaware</strong>.</p>
+        <p><strong>Talk to us first.</strong> Most problems are a missing confirmation email or a dead code. Contact support and give us a reasonable chance to fix it before starting formal proceedings.</p>
+        <p>If any provision is held invalid or unenforceable, the remainder continues in force and that provision is narrowed only as far as needed to make it enforceable. Our failure to enforce a clause is not a waiver of it.</p>
+        <div class="tbl">
+          <div class="tbl-h"><span>Contact</span><span>Use it for</span></div>
+          <div class="tbl-r"><b>Support</b><span><a href="mailto:support@getstackdeals.xyz">support@getstackdeals.xyz</a> — entries, sign-in, dead deals, anything broken. Or the <a href="/contact.html">contact form</a>.</span></div>
+          <div class="tbl-r"><b>Privacy</b><span><a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> — access, correction, deletion, portability, marketing withdrawal.</span></div>
+          <div class="tbl-r"><b>Winners list</b><span>Request by email to support within thirty days of a contest closing.</span></div>
+        </div>
+      </section>
+
+      <section class="ask reveal">
+        <div class="ask-h">
+          <span class="ic">💬</span>
+          <div>
+            <h2>Something here unclear?</h2>
+            <p>Legal text should not be a puzzle. Tell us which section is confusing and we will rewrite it in plainer language — that is genuinely how these pages have been improved.</p>
+          </div>
+        </div>
+        <div class="ask-row">
+          <a class="btn" href="/contact.html">Ask about these terms</a>
+          <a class="btn ghost" href="/contest-rules.html">Read the Official Rules</a>
+          <a class="btn ghost" href="/privacy.html">Read the Privacy Policy</a>
+        </div>
+      </section>
+
+      <div class="nomatch hide" id="nomatch">
+        <h4>No section matches that search</h4>
+        <p>Try a shorter phrase — for example "entries", "affiliate", "delete" or "liability".</p>
+        <button class="btn ghost" id="clearQ">Clear search</button>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <nav class="fnav">
+      <a href="/">Home</a><a href="/deals/">Hot Deals</a><a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a><a href="/deals/tips.html">Deal Tips</a>
+      <a href="/contest-rules.html">Official Rules</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+    </nav>
+    <p class="fnote">© 2026 StackDeals. No purchase necessary. Void where prohibited. 18+, US / UK / CA. As an Amazon Associate we earn from qualifying purchases. All trademarks belong to their respective owners.</p>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="pscrim" id="pScrim"></div>
+<div class="panel" id="panel" role="dialog" aria-label="Notifications">
+  <div class="grip"></div>
+  <div class="ph">
+    <span class="pt">Notifications</span>
+    <button class="pmark" id="pMark">Mark all read</button>
+    <button class="px" id="pX" aria-label="Close">✕</button>
+  </div>
+  <div class="pb" id="pB"></div>
+  <div class="pf"><a href="/giveaway.html">View my entries →</a></div>
+</div>
+
+<div class="sscrim" id="sScrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <div class="sh"><h3 id="shT">Details</h3><button class="sx" id="sX" aria-label="Close">✕</button></div>
+  <div class="sb" id="sB"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var MAIN='/api',TIMEOUT=12000,REG_KEY='sd_terms_region';
+var NT={offer_credit:{i:'⚡',c:'amber'},referral_offer:{i:'🎉',c:'green'},referral_verify:{i:'🤝',c:'green'},
+ winner:{i:'🏆',c:'amber'},welcome:{i:'🎟️',c:'blue'},countdown:{i:'⏳',c:'rose'},
+ streak_reminder:{i:'🔥',c:'amber'},reward_unlocked:{i:'🎁',c:'violet'},signin:{i:'👋',c:'blue'}};
+var BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function n(v){var x=Number(v);return isFinite(x)?x:0;}
+function fmt(v){return n(v).toLocaleString();}
+function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function each(l,f){Array.prototype.forEach.call(l||[],f);}
+function debounce(f,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){f.apply(c,a);},ms);};}
+var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
+
+async function api(p,o){
+  var opts={},k;for(k in(o||{})){if(Object.prototype.hasOwnProperty.call(o,k))opts[k]=o[k];}
+  var ctl=null,tm=null;
+  if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort();}catch(e){}},TIMEOUT);}
+  var r;
+  try{r=await fetch(MAIN+p,opts);}
+  catch(e){if(tm)clearTimeout(tm);return{ok:false,error:'Cannot reach the server.',_net:true};}
+  if(tm)clearTimeout(tm);
+  var tx='';try{tx=await r.text();}catch(e){}
+  try{var d=JSON.parse(tx);if(d&&typeof d==='object')return d;return{ok:false,error:'Unexpected response ('+r.status+')'};}
+  catch(e){return{ok:false,error:'Server error ('+r.status+')'};}
+}
+
+var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,notifs:null,
+ loadN:false,loadMe:false,lastMe:0,q:'',region:'all',drawer:false,panel:false,sheet:false,
+ focus:null,title:document.title,secObs:null,cache:{}};
+
+function toast(m,k,ms){
+  var h=$('toasts');if(!h)return;
+  var e=document.createElement('div');e.className='toast'+(k?' '+k:'');e.textContent=String(m);
+  h.appendChild(e);requestAnimationFrame(function(){e.classList.add('in');});
+  setTimeout(function(){e.classList.remove('in');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},260);},Math.max(1700,n(ms)||3400));
+  while(h.children.length>3)h.removeChild(h.firstChild);
+}
+function lock(){document.body.style.overflow=(S.drawer||S.sheet||(S.panel&&window.innerWidth<=1023))?'hidden':'';}
+function openSheet(ti,html,mount){
+  S.focus=document.activeElement;
+  $('shT').textContent=ti;$('sB').innerHTML=html;
+  $('sScrim').classList.add('on');$('sheet').classList.add('on');S.sheet=true;lock();
+  if(typeof mount==='function'){try{mount($('sB'));}catch(e){}}
+  setTimeout(function(){var f=$('sheet').querySelector('input,select,textarea,button:not(.sx),a[href]');
+    if(f)f.focus();else $('sX').focus();},60);
+}
+function closeSheet(){
+  if(!S.sheet)return;
+  $('sheet').classList.remove('on');$('sScrim').classList.remove('on');S.sheet=false;lock();
+  if(S.focus&&S.focus.focus){try{S.focus.focus();}catch(e){}}
+}
+$('sX').onclick=closeSheet;$('sScrim').onclick=closeSheet;
+$('sheet').addEventListener('keydown',function(e){
+  if(e.key!=='Tab')return;
+  var f=$('sheet').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea');
+  if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+});
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+  try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}
+}
+
+/* ---------------- session + chrome ---------------- */
+function readSession(){
+  try{
+    var p=new URLSearchParams(location.search),s=p.get('session');
+    if(s){LS.s('sd_session',s);p.delete('session');var q=p.toString();
+      history.replaceState({},document.title,location.pathname+(q?'?'+q:'')+location.hash);}
+    var r=p.get('ref');if(r&&/^[a-zA-Z0-9_-]{3,20}$/.test(r))LS.s('sd_ref',r);
+  }catch(e){}
+  S.session=LS.g('sd_session')||null;
+}
+function badge(v){
+  var x=Math.max(0,n(v));
+  document.title=x>0?'('+x+') '+S.title:S.title;
+  try{if(x>0&&navigator.setAppBadge)navigator.setAppBadge(x).catch(function(){});
+    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});}catch(e){}
+}
+function paintBell(){var b=$('bell');if(b)b.innerHTML=BELL+(S.unread>0?'<span class="bell-n">'+n(S.unread)+'</span>':'');}
+function enterHref(){return S.primary?'/giveaway.html?id='+encodeURIComponent(S.primary.id):'/giveaway.html';}
+function paintEnter(){
+  var p=$('enter');if(!p)return;
+  var val=S.pts!=null?S.pts:(S.me?n(S.me.points):null);
+  p.innerHTML=val!=null?'<span class="gift">🎟️</span> <b>'+fmt(val)+'</b>':'<span class="gift">🎁</span> Enter Free';
+  p.href=enterHref();
+}
+async function me(force){
+  if(!S.session||S.loadMe)return;
+  if(!force&&Date.now()-S.lastMe<4000)return;
+  S.loadMe=true;
+  var r=await api('/me?session='+encodeURIComponent(S.session));
+  S.loadMe=false;S.lastMe=Date.now();
+  if(r&&r._net)return;
+  if(!r||!r.ok||!r.me){LS.d('sd_session');S.session=null;S.me=null;S.unread=0;badge(0);closePanel();paintBell();paintEnter();paintDrawer();return;}
+  var prev=S.pts;
+  S.me=r.me;S.unread=n(r.unread_notifications);
+  S.pts=r.campaign_points!=null?n(r.campaign_points):n(r.me.points);
+  badge(S.unread);paintBell();paintEnter();paintDrawer();
+  if(prev!=null&&S.pts>prev){
+    toast('+'+fmt(S.pts-prev)+' entries confirmed 🎉','gold');
+    var b=$('bell');if(b){b.classList.add('ring');setTimeout(function(){b.classList.remove('ring');},760);}
+  }
+}
+async function camps(){
+  var r=await api('/campaigns');
+  if(r&&r.ok&&Array.isArray(r.campaigns)){S.camps=r.campaigns;S.primary=r.campaigns[0]||null;}
+  paintEnter();paintDrawer();
+}
+function paintDrawer(){
+  var b=$('drawerIn');if(!b)return;
+  var h='';
+  h+='<a class="dl" href="/deals/">Hot Deals<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/giveaway.html">Giveaways<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/offerwall/">Bonus Tasks<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/deals/tips.html">Deal Tips<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/contest-rules.html">Rules<span class="ar">›</span></a>';
+  h+='<div class="dh">Sections</div>';
+  each(document.querySelectorAll('.sec'),function(s){
+    if(s.classList.contains('hide'))return;
+    h+='<a class="dl" href="#'+s.id+'">'+esc(s.dataset.title||s.id)+'<span class="ar">›</span></a>';
+  });
+  h+='<div class="dh">Documents</div>';
+  h+='<a class="dl" href="/contest-rules.html">Official Rules<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/privacy.html">Privacy Policy<span class="ar">›</span></a>';
+  h+='<div class="dh">More from StackDeals</div>';
+  h+='<span class="dl">Facebook Group<span class="dsoon">Soon</span></span>';
+  h+='<a class="dl" href="/contact.html">Contact Support<span class="ar">›</span></a>';
+  if(S.session){
+    h+='<div class="dh">Your account</div>';
+    h+='<button class="dl" id="dIn">Notifications<span class="n">'+(S.unread>0?S.unread+' new':'All read')+'</span></button>';
+    h+='<a class="dl" href="/giveaway.html">My entries<span class="n">'+fmt(S.pts!=null?S.pts:0)+'</span></a>';
+    h+='<div class="dfoot"><button class="dout" id="dOut">Sign out</button></div>';
+  }
+  b.innerHTML=h;
+  var i=$('dIn');if(i)i.onclick=function(){setDrawer(false);setTimeout(openPanel,200);};
+  var o=$('dOut');if(o)o.onclick=function(){setDrawer(false);LS.d('sd_session');S.session=null;S.me=null;S.unread=0;S.pts=null;badge(0);closePanel();paintBell();paintEnter();paintDrawer();toast('Signed out.','ok');};
+  each(b.querySelectorAll('a'),function(a){a.onclick=function(){setDrawer(false);};});
+}
+function setDrawer(o){
+  S.drawer=!!o;
+  $('drawer').classList.toggle('on',S.drawer);
+  $('scrim').classList.toggle('on',S.drawer);
+  $('burger').classList.toggle('on',S.drawer);
+  $('burger').setAttribute('aria-expanded',String(S.drawer));
+  lock();if(S.drawer){closePanel();paintDrawer();}
+}
+$('burger').onclick=function(){setDrawer(!S.drawer);};
+$('scrim').onclick=function(){setDrawer(false);};
+
+function placePanel(){
+  var p=$('panel');
+  if(window.innerWidth<=1023){p.classList.add('sheetmode');p.style.top='';p.style.right='';return;}
+  p.classList.remove('sheetmode');
+  var r=$('bell').getBoundingClientRect();
+  p.style.top=Math.round(r.bottom+10)+'px';
+  p.style.right=Math.max(12,Math.round(window.innerWidth-r.right))+'px';
+}
+async function openPanel(){
+  if(!S.session){
+    openSheet('Stay in the loop',
+      '<p style="font-size:var(--t-body);color:var(--s600);line-height:1.6;margin-bottom:14px">Enter a giveaway to track your entries, get credit alerts and hear the moment you win.</p>'+
+      '<a class="btn warm full" href="'+esc(enterHref())+'">🎁 Enter Free →</a>'+
+      '<p style="font-size:var(--t-meta);color:var(--s500);text-align:center;margin-top:10px">No purchase necessary. 18+, US / UK / CA.</p>');
+    return;
+  }
+  placePanel();S.panel=true;$('panel').classList.add('on');
+  if(window.innerWidth<=1023)$('pScrim').classList.add('on');
+  $('bell').classList.add('on');lock();
+  if(!S.notifs)$('pB').innerHTML='<div class="pempty"><div class="spin"></div></div>';
+  if(S.loadN)return;
+  S.loadN=true;
+  var r=await api('/notifications?session='+encodeURIComponent(S.session));
+  S.loadN=false;
+  if(!S.panel)return;
+  if(!r||!r.ok){$('pB').innerHTML='<div class="pempty"><span class="big">📡</span><h4>Could not load</h4><p>'+esc((r&&r.error)||'Check your connection.')+'</p></div>';return;}
+  S.notifs=r.notifications||[];paintNotifs();
+  if(S.unread>0)markAll(true);
+}
+function paintNotifs(){
+  var l=S.notifs||[];
+  if(!l.length){$('pB').innerHTML='<div class="pempty"><span class="big">🔔</span><h4>All quiet for now</h4><p>Check in daily or finish a bonus task and your updates will land here.</p></div>';return;}
+  $('pB').innerHTML=l.map(function(x){
+    var m=NT[x.type]||{i:'🔔',c:'blue'},c='';
+    if(x.campaign_id){var hit=S.camps.filter(function(y){return y.id===x.campaign_id;})[0];
+      c='<span class="cid">'+esc(hit?hit.title:x.campaign_id)+'</span>';}
+    return '<div class="nrow'+(n(x.read)===0?' unread':'')+'"><div class="nic '+m.c+'">'+m.i+'</div>'+
+      '<div class="ng"><p class="ngt">'+esc(x.message)+'</p><div class="nmeta"><time>'+ago(x.created_at)+'</time>'+c+'</div></div></div>';
+  }).join('');
+}
+async function markAll(quiet){
+  if(!S.session)return;
+  await api('/notifications/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:S.session})});
+  S.unread=0;badge(0);
+  if(S.notifs)S.notifs=S.notifs.map(function(x){x.read=1;return x;});
+  paintNotifs();paintBell();paintDrawer();
+  if(!quiet)toast('All caught up','ok');
+}
+function closePanel(){
+  if(!S.panel)return;
+  $('panel').classList.remove('on');$('pScrim').classList.remove('on');S.panel=false;
+  $('bell').classList.remove('on');lock();
+}
+$('bell').onclick=function(e){e.stopPropagation();if(S.panel)closePanel();else openPanel();};
+$('pX').onclick=closePanel;$('pScrim').onclick=closePanel;
+$('pMark').onclick=function(){markAll(false);};
+
+/* ---------------- region ---------------- */
+function applyRegion(){
+  each($('regSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.reg===S.region);});
+  var box=$('rights');
+  each(box.querySelectorAll('.rt'),function(el){
+    var mine=S.region!=='all'&&el.dataset.reg===S.region;
+    el.classList.toggle('hi',mine);
+    el.classList.toggle('hide',S.region!=='all'&&!mine);
+  });
+  if(S.region!=='all'){
+    var hit=box.querySelector('.rt[data-reg="'+S.region+'"]');
+    if(hit)box.insertBefore(hit,box.firstChild);
+  }else{
+    ['uk','us','ca'].forEach(function(r){var el=box.querySelector('.rt[data-reg="'+r+'"]');if(el)box.appendChild(el);});
+  }
+  S.cache={};
+}
+each($('regSeg').querySelectorAll('button'),function(b){
+  b.onclick=function(){
+    S.region=b.dataset.reg;LS.s(REG_KEY,S.region);applyRegion();
+    var s=$('t11');if(s&&!s.classList.contains('hide'))s.scrollIntoView({behavior:'smooth',block:'start'});
+    toast(S.region==='all'?'Showing protections for every region':'Showing protections for '+({uk:'UK / EU',us:'United States',ca:'Canada'})[S.region],'ok');
+  };
+});
+
+/* ---------------- contents + spy ---------------- */
+function buildToc(){
+  var navHtml='',railHtml='';
+  each(document.querySelectorAll('.sec'),function(s,i){
+    var t=s.dataset.title||('Section '+(i+1));
+    navHtml+='<a href="#'+s.id+'" data-t="'+s.id+'"><i>'+(i+1)+'</i><span>'+esc(t)+'</span></a>';
+    railHtml+='<a class="tocchip" href="#'+s.id+'" data-t="'+s.id+'">'+esc(t)+'</a>';
+  });
+  $('tocNav').innerHTML=navHtml;$('tocRail').innerHTML=railHtml;
+}
+function markActive(id){
+  each(document.querySelectorAll('[data-t]'),function(a){a.classList.toggle('on',a.dataset.t===id);});
+  var chip=document.querySelector('.tocchip.on');
+  if(chip&&chip.scrollIntoView)chip.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+function spy(){
+  if(!window.IntersectionObserver)return;
+  if(S.secObs)S.secObs.disconnect();
+  S.secObs=new IntersectionObserver(function(en){
+    var best=null;
+    en.forEach(function(e){if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e;});
+    if(best)markActive(best.target.id);
+  },{rootMargin:'-80px 0px -55% 0px',threshold:[0,.25,.6]});
+  each(document.querySelectorAll('.sec'),function(s){if(!s.classList.contains('hide'))S.secObs.observe(s);});
+}
+
+/* ---------------- search ---------------- */
+function plain(el){
+  if(!S.cache[el.id])S.cache[el.id]=(el.textContent||'').toLowerCase();
+  return S.cache[el.id];
+}
+function applySearch(){
+  var q=S.q.trim().toLowerCase(),shown=0,total=document.querySelectorAll('.sec').length;
+  each(document.querySelectorAll('.sec'),function(s){
+    var hit=!q||plain(s).indexOf(q)>=0||String(s.dataset.title||'').toLowerCase().indexOf(q)>=0;
+    s.classList.toggle('hide',!hit);
+    if(hit)shown++;
+  });
+  each(document.querySelectorAll('[data-t]'),function(a){
+    var s=document.getElementById(a.dataset.t);
+    a.classList.toggle('hide',!!(s&&s.classList.contains('hide')));
+  });
+  $('count').textContent=q?(shown+' of '+total+' sections'):(total+' sections');
+  $('nomatch').classList.toggle('hide',shown>0);
+  spy();paintDrawer();
+}
+$('q').addEventListener('input',debounce(function(e){S.q=e.target.value;S.cache={};applySearch();},160));
+$('clearQ').onclick=function(){S.q='';$('q').value='';S.cache={};applySearch();$('q').focus();};
+$('print').onclick=function(){window.print();};
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy]');if(!b)return;
+  var url=location.origin+location.pathname+'#'+b.dataset.copy;
+  copyText(url).then(function(ok){toast(ok?'Link to that section copied.':'Could not copy the link.',ok?'ok':'err');});
+});
+
+/* ---------------- reveals + top ---------------- */
+function reveals(){
+  var els=document.querySelectorAll('.reveal');
+  if(!window.IntersectionObserver){each(els,function(e){e.classList.add('seen');});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});
+  },{threshold:.05});
+  each(els,function(e,i){e.style.transitionDelay=(Math.min(i,5)*40)+'ms';io.observe(e);});
+}
+var tb=$('top');
+function topState(){tb.classList.toggle('on',window.scrollY>420);}
+tb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.addEventListener('scroll',topState,{passive:true});
+
+/* ---------------- global ---------------- */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(S.sheet){closeSheet();return;}
+  if(S.panel){closePanel();return;}
+  if(S.drawer)setDrawer(false);
+});
+document.addEventListener('click',function(e){
+  if(!S.panel)return;
+  if($('panel').contains(e.target)||$('bell').contains(e.target))return;
+  closePanel();
+});
+window.addEventListener('resize',function(){
+  if(S.panel)placePanel();
+  if(window.innerWidth>1023)$('pScrim').classList.remove('on');
+  lock();
+});
+window.addEventListener('scroll',function(){if(S.panel&&window.innerWidth>1023)placePanel();},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.session)me(true);});
+window.addEventListener('focus',function(){if(S.session)me(false);});
+setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)me(false);},45000);
+
+/* ---------------- boot ---------------- */
+function step(name,f){try{f();}catch(e){try{console.error('[terms:'+name+']',e);}catch(x){}}}
+step('session',readSession);
+step('bell',paintBell);
+step('enter',paintEnter);
+step('toc',buildToc);
+step('drawer',paintDrawer);
+step('region',function(){
+  var r=LS.g(REG_KEY);
+  S.region=(r==='uk'||r==='us'||r==='ca')?r:'all';
+  applyRegion();
+});
+step('search',applySearch);
+step('spy',spy);
+step('reveals',reveals);
+step('top',topState);
+step('anchor',function(){
+  var m=/^#(t\d+)$/.exec(location.hash);
+  if(!m)return;
+  var el=document.getElementById(m[1]);
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});markActive(m[1]);},140);
+});
+camps().catch(function(){});
+if(S.session)me(true).catch(function(){});
+})();
+</script>
 </body>
 </html>
