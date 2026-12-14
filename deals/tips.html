@@ -1,113 +1,1075 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Deal Hunting Tips & How It Works | StackDeals</title>
-  <meta name="description" content="Learn how to stack Amazon coupons and promo codes, why deals expire fast, and how StackDeals verifies every find." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };</script>
-  <style> body { font-family: 'Inter', sans-serif; background-color: #f8fafc; } </style>
-</head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Deal Hunting Tips | StackDeals Finds</title>
+<meta name="description" content="How to stack Amazon coupons and promo codes, what to do when a code will not apply, why deals expire fast, and how every StackDeals find is verified.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StackDeals">
+<meta property="og:title" content="Deal Hunting 101 — StackDeals Finds">
+<meta property="og:description" content="Stack coupons and codes, rescue a code that will not apply, and understand how every find is verified.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   STACKDEALS · DEAL HUNTING TIPS — ONE FILE.
+   No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
+   ========================================================================== */
+:root{
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
+  --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
+  --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
+  --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
+  --r50:#fef2f2;--r200:#fecaca;--r600:#dc2626;--r800:#991b1b;
+  --ro50:#fff1f2;--ro300:#fda4af;--ro600:#e11d48;--ro700:#be123c;
+  --v50:#f5f3ff;--v200:#ddd6fe;--v600:#7c3aed;--v700:#6d28d9;--fu600:#c026d3;--i600:#4f46e5;--c700:#0e7490;
+  --t-micro:10px;--t-meta:11px;--t-small:12px;--t-body:13.5px;--t-title:14px;--t-sub:16px;--t-head:20px;--t-price:20px;
+  --nav:64px;--max:1280px;--read:760px;
+  --shx:0 1px 2px rgba(15,23,42,.06);--shs:0 1px 2px 0 rgba(0,0,0,.05);
+  --shm:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --shc:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.09);
+  --shch:0 6px 28px rgba(15,23,42,.16);
+  --shp:0 12px 40px -8px rgba(15,23,42,.24),0 2px 8px rgba(15,23,42,.08);
+  --shmo:0 25px 50px -12px rgba(0,0,0,.25);--shu:0 -8px 28px -14px rgba(15,23,42,.28);
+  --ez:cubic-bezier(.2,.8,.3,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji"}
+body{margin:0;background:var(--s50);color:var(--s800);font-size:var(--t-title);line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:var(--b600);text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none;border:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--b600);outline-offset:2px;border-radius:6px}
+.hide{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:var(--s300) var(--s100)}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--s100);border-radius:999px}
+::-webkit-scrollbar-thumb{background:var(--s300);border-radius:999px;border:2px solid var(--s100)}
+::-webkit-scrollbar-thumb:hover{background:var(--b600)}
+.noscroll::-webkit-scrollbar{display:none}
+.noscroll{-ms-overflow-style:none;scrollbar-width:none}
 
-  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
-    <span>🎁 <strong>$250 Amazon Gift Card Giveaway</strong> (7 Main Winners + 3 VIP Referrer Winners)</span>
-    <a href="https://getstackdeals.xyz" class="bg-amber-500 text-slate-900 font-bold px-4 py-1.5 rounded-full hover:bg-amber-400 transition-colors text-xs shadow-sm">Enter Free &amp; Get Referral Link →</a>
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--s200);box-shadow:var(--shx)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:var(--nav);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--s900);flex:0 1 auto;min-width:0}
+.mark{width:32px;height:32px;background:var(--b600);border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:18px;line-height:1;flex:0 0 auto;box-shadow:var(--shm)}
+.word{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.025em;color:var(--s900);white-space:nowrap;line-height:1.1}
+.word i{font-style:normal;color:var(--b600)}
+.word em{font-style:normal;font-size:.7em;font-weight:500;color:var(--s400);letter-spacing:0}
+.links{display:flex;align-items:center;justify-content:center;gap:24px;flex:1 1 auto;font-size:var(--t-title);font-weight:600;min-width:0}
+.links a{color:var(--s600);transition:color .15s;position:relative;padding:4px 0;white-space:nowrap}
+.links a:hover{color:var(--b600)}
+.links a.on{color:var(--b600)}
+.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:var(--b600);border-radius:2px}
+.right{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);
+  font-size:var(--t-small);font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;flex:0 0 auto;transition:background .15s,border-color .15s}
+.pill:hover{background:var(--a100);border-color:var(--a300)}
+.pill b{font-variant-numeric:tabular-nums;font-size:var(--t-body);font-weight:900}
+.bell{position:relative;width:36px;height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  border-radius:999px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);transition:background .15s,border-color .15s,transform .15s}
+.bell:hover{background:var(--a100);border-color:var(--a300)}
+.bell:active{transform:scale(.94)}
+.bell.on{background:var(--a500);border-color:var(--a500);color:#fff}
+.bell svg{width:18px;height:18px}
+.bell-n{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;background:var(--ro600);color:#fff;
+  font-size:9px;font-weight:800;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;line-height:1}
+.bell.ring svg{animation:ring .7s ease;transform-origin:50% 12%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.burger{width:36px;height:36px;flex:0 0 auto;display:none;align-items:center;justify-content:center;border-radius:8px;color:var(--s700);transition:background .15s,color .15s}
+.burger:hover{background:var(--s100);color:var(--b600)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:.2s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.on span{background:transparent}
+.burger.on span::before{top:0;transform:rotate(45deg)}
+.burger.on span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:75;background:#fff;border-bottom:1px solid var(--s200);
+  box-shadow:var(--shp);max-height:calc(100vh - var(--nav));overflow-y:auto;transform:translateY(-12px);opacity:0;
+  pointer-events:none;transition:.2s var(--ez)}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.drawer-in{padding:4px 0 10px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 18px;
+  color:var(--s900);font-size:var(--t-title);font-weight:600;border-bottom:1px solid var(--s100);transition:background .15s}
+.dl:hover{background:var(--s50)}
+.dl:last-child{border-bottom:none}
+.dl .ar{color:var(--s300);font-size:var(--t-title);flex:0 0 auto}
+.dl .n{font-size:var(--t-meta);font-weight:800;color:var(--a700);flex:0 0 auto}
+.dh{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);padding:14px 18px 6px}
+.dsoon{font-size:9px;font-weight:800;text-transform:uppercase;color:var(--s400);border:1px solid var(--s200);padding:1px 6px;border-radius:999px}
+.dfoot{padding:12px 18px 4px}
+.dout{font-size:var(--t-body);font-weight:700;color:var(--s500);text-decoration:underline}
+.dout:hover{color:var(--s900)}
+
+/* ---------- notification panel ---------- */
+.panel{position:fixed;z-index:102;width:400px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--s200);
+  border-radius:12px;box-shadow:var(--shp);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.98);
+  transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s var(--ez)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel.sheetmode{left:0;right:0;bottom:0;top:auto!important;width:100%;max-width:none;border-radius:20px 20px 0 0;border-bottom:none;
+  transform:translateY(102%);opacity:1;transform-origin:bottom center;padding-bottom:env(safe-area-inset-bottom,0px);
+  box-shadow:var(--shu);transition:transform .3s var(--ez)}
+.panel.sheetmode.on{transform:none}
+.grip{display:none;width:40px;height:4px;border-radius:999px;background:var(--s300);margin:9px auto 2px}
+.panel.sheetmode .grip{display:block}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--s200)}
+.pt{flex:1;font-size:var(--t-sub);font-weight:800;letter-spacing:-.01em;color:var(--s900)}
+.pmark{padding:4px 8px;border-radius:6px;font-size:var(--t-meta);font-weight:700;color:var(--b600)}
+.pmark:hover{background:var(--b50)}
+.px{display:none;width:28px;height:28px;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;align-items:center;justify-content:center}
+.panel.sheetmode .px{display:flex}
+.pb{max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain}
+.nrow{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--s100);position:relative;transition:background .15s}
+.nrow:last-child{border-bottom:none}
+.nrow:hover{background:var(--s50)}
+.nrow.unread{background:var(--b50)}
+.nrow.unread:hover{background:var(--b100)}
+.nrow.unread::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:999px;background:var(--b600)}
+.nic{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.nic.amber{background:var(--a50);border:1px solid var(--a200)}
+.nic.green{background:var(--e50);border:1px solid var(--e200)}
+.nic.blue{background:var(--b50);border:1px solid var(--b200)}
+.nic.rose{background:var(--ro50);border:1px solid var(--ro300)}
+.nic.violet{background:var(--v50);border:1px solid var(--v200)}
+.ng{flex:1;min-width:0}
+.ngt{font-size:var(--t-body);color:var(--s800);line-height:1.45;font-weight:500}
+.nmeta{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.nmeta time{font-size:var(--t-meta);color:var(--s400);font-weight:600}
+.cid{font-size:var(--t-micro);font-weight:800;color:var(--b800);background:var(--b50);border:1px solid var(--b200);padding:1px 7px;
+  border-radius:999px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pempty{padding:34px 24px;text-align:center}
+.pempty .big{font-size:30px;display:block;margin-bottom:9px;opacity:.8}
+.pempty h4{font-size:var(--t-title);font-weight:800;margin-bottom:5px;color:var(--s900)}
+.pempty p{font-size:var(--t-small);color:var(--s500);line-height:1.5}
+.pf{padding:10px 16px;border-top:1px solid var(--s200);background:var(--s50);text-align:center}
+.pf a{font-size:var(--t-small);font-weight:700}
+.pscrim{position:fixed;inset:0;z-index:101;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.pscrim.on{opacity:1;pointer-events:auto}
+
+/* ---------- sheets ---------- */
+.sscrim{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
+.sscrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:101;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:var(--shu);
+  transform:translateY(102%);pointer-events:none;transition:transform .3s var(--ez);
+  padding-bottom:env(safe-area-inset-bottom,0px);max-height:92vh;overflow-y:auto}
+.sheet.on{transform:none;pointer-events:auto}
+.sheet .grip{display:block;margin:8px auto 2px}
+.sh{display:flex;align-items:flex-start;gap:12px;padding:6px 18px 11px;border-bottom:1px solid var(--s200)}
+.sh h3{flex:1;font-size:var(--t-sub);font-weight:800;color:var(--s900);line-height:1.35}
+.sx{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--s200);border-radius:6px;background:var(--s50);color:var(--s500);
+  font-size:var(--t-title);line-height:1;display:flex;align-items:center;justify-content:center}
+.sx:hover{background:var(--s100);color:var(--s900)}
+.sb{padding:14px 18px 18px}
+@media(min-width:640px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(94vw,448px);border-radius:12px;border:1px solid var(--s200);
+    box-shadow:var(--shmo);transform:translate(-50%,-46%) scale(.97);opacity:0;max-height:88vh;pointer-events:none;
+    transition:transform .2s var(--ez),opacity .2s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sheet .grip{display:none}
+  .sh{padding:16px 20px 11px}.sb{padding:15px 20px 20px}
+}
+
+/* ---------- primitives ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;
+  font-size:var(--t-body);font-weight:700;color:#fff;background:var(--b600);transition:background .15s,transform .15s}
+.btn:hover{background:var(--b700)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--s300);cursor:not-allowed;transform:none}
+.btn.full{width:100%}.btn.sm{padding:8px 13px;font-size:var(--t-small)}
+.btn.warm{background:var(--a500);color:var(--s900)}.btn.warm:hover{background:var(--a400)}
+.btn.ghost{background:#fff;color:var(--s600);border:1px solid var(--s300)}
+.btn.ghost:hover{background:var(--s100);color:var(--s900)}
+.spin{width:30px;height:30px;border-radius:999px;border:4px solid var(--s200);border-top-color:var(--b600);animation:sp 1s linear infinite;margin:0 auto 14px}
+.spin.sm{width:15px;height:15px;border-width:2px;margin:0}
+.spin.light{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- page ---------- */
+.main{flex:1 0 auto;width:100%;max-width:var(--max);margin:0 auto;padding:20px 24px 40px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:24px;color:#fff;
+  background:linear-gradient(135deg,#1e40af 0%,#2563eb 46%,#0e7490 100%);box-shadow:var(--shc);margin-bottom:16px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(92% 80% at 88% -18%,rgba(255,255,255,.3),transparent 58%),radial-gradient(72% 70% at 2% 118%,rgba(245,158,11,.32),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;
+  background-image:radial-gradient(rgba(255,255,255,.95) 1px,transparent 1px);background-size:16px 16px}
+.hero-k{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:9px}
+.hero-k i{width:7px;height:7px;border-radius:999px;background:#6ee7b7;box-shadow:0 0 8px #6ee7b7;flex:0 0 auto}
+.hero h1{font-size:clamp(21px,4.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-shadow:0 1px 10px rgba(0,0,0,.22)}
+.hero p{font-size:var(--t-body);color:rgba(255,255,255,.94);margin-top:9px;max-width:64ch;line-height:1.6}
+.hero-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);font-size:var(--t-meta);font-weight:700;backdrop-filter:blur(4px)}
+
+.regionbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rb-lbl{font-size:var(--t-micro);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--s400);flex:0 0 auto}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--s200);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--shs);flex:0 0 auto}
+.seg button{padding:6px 12px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);transition:all .15s;white-space:nowrap}
+.seg button:hover{background:var(--s100);color:var(--s900)}
+.seg button.on{background:var(--s900);color:#fff}
+.rb-note{font-size:var(--t-meta);color:var(--s500);font-weight:600}
+
+.tocrail{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:14px}
+.tocchip{padding:6px 13px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);background:#fff;
+  border:1px solid var(--s200);white-space:nowrap;flex:0 0 auto;transition:all .18s}
+.tocchip:hover{background:var(--s100);border-color:var(--s300)}
+.tocchip.on{background:var(--b600);border-color:var(--b600);color:#fff}
+
+.split{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(var(--nav) + 16px);background:#fff;border:1px solid var(--s200);border-radius:12px;
+  padding:14px;box-shadow:var(--shc)}
+.toc-h{font-size:var(--t-micro);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--s400);margin-bottom:9px}
+.toc a{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;font-size:var(--t-body);font-weight:600;
+  color:var(--s600);transition:background .15s,color .15s}
+.toc a:hover{background:var(--s50);color:var(--s900)}
+.toc a.on{background:var(--b50);color:var(--b800)}
+.toc a i{width:20px;height:20px;border-radius:6px;background:var(--s100);color:var(--s500);display:flex;align-items:center;
+  justify-content:center;font-size:var(--t-micro);font-weight:800;font-style:normal;flex:0 0 auto;transition:background .15s,color .15s}
+.toc a.on i{background:var(--b600);color:#fff}
+.toc-f{margin-top:12px;padding-top:12px;border-top:1px dashed var(--s200)}
+
+.doc{min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec{background:#fff;border:1px solid #dbe2ea;border-radius:12px;padding:20px;box-shadow:var(--shc);scroll-margin-top:calc(var(--nav) + 18px)}
+.sec-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.sec-n{width:30px;height:30px;border-radius:9px;background:var(--s900);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:var(--t-small);font-weight:800;flex:0 0 auto}
+.sec-h h2{font-size:var(--t-sub);font-weight:800;letter-spacing:-.015em;color:var(--s900);line-height:1.3}
+.sec-h p{font-size:var(--t-meta);color:var(--s500);margin-top:3px;font-weight:600}
+.sec > p{font-size:var(--t-body);color:var(--s600);line-height:1.7}
+.sec > p + p{margin-top:10px}
+.sec strong{color:var(--s900)}
+
+.tips{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.tip{display:flex;gap:11px;padding:12px;border:1px solid var(--s200);border-radius:10px;background:var(--s50)}
+.tip-ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto;
+  background:#fff;border:1px solid var(--s200)}
+.tip-b{min-width:0;flex:1 1 auto}
+.tip-b h3{font-size:var(--t-title);font-weight:700;color:var(--s900);margin-bottom:3px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tip-b p{font-size:var(--t-small);color:var(--s600);line-height:1.6}
+.reg{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c700);
+  background:#ecfeff;border:1px solid #a5f3fc;padding:1px 6px;border-radius:999px;flex:0 0 auto}
+
+.callout{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border-radius:10px;font-size:var(--t-body);line-height:1.6;margin-top:12px}
+.callout .ic{font-size:16px;flex:0 0 auto;line-height:1.3}
+.callout.warn{background:var(--a50);border:1px solid var(--a200);color:var(--a800)}
+.callout.info{background:var(--b50);border:1px solid var(--b200);color:var(--b800)}
+.callout.ok{background:var(--e50);border:1px solid var(--e200);color:var(--e800)}
+.callout strong{color:inherit}
+
+.rescue{border-color:var(--a300);background:linear-gradient(160deg,#fffbeb,#fff 60%)}
+.rescue .sec-n{background:var(--a500);color:var(--s900)}
+.rsc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rsc-bar{flex:1 1 140px;min-width:120px;height:8px;border-radius:999px;background:var(--a100);overflow:hidden;border:1px solid var(--a200)}
+.rsc-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--a500),var(--a400));transition:width .3s var(--ez)}
+.rsc-count{font-size:var(--t-meta);font-weight:800;color:var(--a800);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.checks{display:flex;flex-direction:column;gap:9px}
+.chk{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--a200);border-radius:10px;background:#fff;
+  cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.chk:hover{background:var(--a50)}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--a300);background:#fff;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .15s,border-color .15s}
+.chk .box svg{width:12px;height:12px;color:#fff;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.chk.done{background:var(--e50);border-color:var(--e200)}
+.chk.done .box{background:var(--e600);border-color:var(--e600)}
+.chk.done .box svg{opacity:1;transform:none}
+.chk-b{min-width:0;flex:1 1 auto}
+.chk-b b{display:block;font-size:var(--t-title);font-weight:700;color:var(--s900);margin-bottom:2px}
+.chk-b span{font-size:var(--t-small);color:var(--s600);line-height:1.55}
+.chk.done .chk-b b{color:var(--e800)}
+.rsc-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px dashed var(--a200)}
+.rsc-msg{font-size:var(--t-meta);font-weight:700;color:var(--e800);flex:1 1 auto;min-width:0}
+
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.tr{background:var(--s50);border:1px solid var(--s200);border-radius:10px;padding:12px;text-align:center}
+.tr .ic{font-size:18px;display:block;margin-bottom:6px}
+.tr b{display:block;font-size:var(--t-small);font-weight:800;color:var(--s900);margin-bottom:3px}
+.tr span{font-size:var(--t-meta);color:var(--s500);line-height:1.45;display:block}
+
+.cta{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;padding:22px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#b45309 0%,#f59e0b 55%,#fbbf24 100%);box-shadow:var(--shc)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(80% 70% at 88% -20%,rgba(255,255,255,.34),transparent 60%)}
+.cta h2{font-size:var(--t-head);font-weight:800;letter-spacing:-.02em;color:#3a2500}
+.cta p{font-size:var(--t-body);color:#4a2f00;margin-top:7px;max-width:56ch;margin-left:auto;margin-right:auto;line-height:1.6}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.cta .btn{background:var(--s900);color:#fff}
+.cta .btn:hover{background:#000}
+.cta .btn.ghost{background:rgba(255,255,255,.86);color:#3a2500;border-color:rgba(58,37,0,.2)}
+.cta .btn.ghost:hover{background:#fff;color:#3a2500}
+
+.empty{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:34px 20px;text-align:center;color:var(--s500);box-shadow:var(--shc)}
+.empty h4{font-size:var(--t-sub);font-weight:700;color:var(--s700);margin-bottom:6px}
+.empty p{font-size:var(--t-body);margin-bottom:14px}
+
+.reveal{opacity:0;transform:translateY(16px)}
+.reveal.seen{opacity:1;transform:none;transition:opacity .5s var(--ez),transform .5s var(--ez)}
+
+/* ---------- toasts + top + footer ---------- */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
+  box-shadow:var(--shp);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.toast.in{opacity:1;transform:none}
+.toast.ok{background:var(--e700)}.toast.err{background:#b91c1c}.toast.gold{background:var(--a700)}
+.top{position:fixed;right:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;background:var(--s900);color:#fff;border:1px solid var(--s700);box-shadow:var(--shp);opacity:0;
+  transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s var(--ez),transform .25s var(--ez),background .15s}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top:hover{background:var(--b600);border-color:var(--b500)}
+.top:active{transform:scale(.94)}
+.top svg{width:19px;height:19px}
+.foot{border-top:1px solid var(--s200);background:#fff;padding:30px 24px;margin-top:auto}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:var(--t-small);font-weight:600}
+.fnav a{color:var(--s500)}.fnav a:hover{color:var(--b600)}
+.fnote{color:var(--s400);font-size:var(--t-meta);text-align:center;max-width:672px;line-height:1.6}
+
+/* ---------- responsive ---------- */
+@media(max-width:1023px){
+  .links{display:none}.burger{display:flex}.nav-in{gap:10px}
+  .split{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1024px){.tocrail{display:none}}
+@media(max-width:639px){
+  :root{--t-micro:10px;--t-meta:11px;--t-small:11.5px;--t-body:13px;--t-title:14px;--t-sub:15px;--t-head:17px;--t-price:19px}
+  .main{padding:16px 14px 28px}
+  .nav-in{padding:0 12px;gap:8px}
+  .brand{gap:6px}.mark{width:28px;height:28px;font-size:16px;border-radius:7px}
+  .right{gap:6px}.pill{padding:6px 11px;gap:4px}
+  .bell,.burger{width:33px;height:33px}.bell svg{width:17px;height:17px}
+  .hero{padding:18px 16px;border-radius:12px}
+  .hero h1{font-size:21px}
+  .sec{padding:16px}
+  .sec-n{width:27px;height:27px;border-radius:8px}
+  .tip{padding:11px}
+  .chk{padding:11px}
+  .cta{padding:18px 16px}
+  .cta-row .btn{flex:1 1 auto;min-width:0}
+  .foot{padding:24px 14px}
+  .top{right:14px;bottom:14px;width:41px;height:41px}
+}
+@media(max-width:400px){
+  .nav-in{padding:0 10px;gap:6px}
+  .brand{gap:5px}.mark{width:25px;height:25px;font-size:14px;border-radius:6px}
+  .word{font-size:15px}
+  .right{gap:4px}.pill{padding:5px 9px;font-size:var(--t-meta);gap:0}.pill .gift{display:none}
+  .bell,.burger{width:31px;height:31px}.bell svg{width:16px;height:16px}
+  .burger span,.burger span::before,.burger span::after{width:16px}
+  .seg button{padding:5px 10px;font-size:var(--t-meta)}
+  .rb-lbl{display:none}
+  .trust{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .spin{animation-duration:1s!important;animation-iteration-count:infinite!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/deals/" class="brand">
+      <span class="mark">S</span>
+      <span class="word">Stack<i>Deals</i> <em>Finds</em></span>
+    </a>
+    <nav class="links">
+      <a href="/deals/">Hot Deals</a>
+      <a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a>
+      <a href="/deals/tips.html" class="on">Deal Tips</a>
+      <a href="/contest-rules.html">Rules</a>
+    </nav>
+    <div class="right">
+      <a class="pill" id="enter" href="/giveaway.html"><span class="gift">🎁</span> Enter Free</a>
+      <button class="bell" id="bell" aria-label="Notifications"></button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"><div class="drawer-in" id="drawerIn"></div></div>
+
+<main class="main">
+
+  <section class="hero">
+    <span class="hero-k"><i></i> Field guide</span>
+    <h1>Deal Hunting 101</h1>
+    <p>How to stack coupons and codes, what to do when a code refuses to apply, why the good ones vanish fast — and how every find on this site earns its place.</p>
+    <div class="hero-chips">
+      <span class="hchip">✓ Hand-verified before publishing</span>
+      <span class="hchip">✓ Community-flagged when it dies</span>
+      <span class="hchip">✓ Free giveaways, no purchase</span>
+    </div>
+  </section>
+
+  <div class="regionbar">
+    <span class="rb-lbl">Show tips for</span>
+    <div class="seg" id="regSeg">
+      <button data-reg="all" class="on">All regions</button>
+      <button data-reg="us">US only</button>
+      <button data-reg="int">UK &amp; CA</button>
+    </div>
+    <span class="rb-note" id="regNote">Shipping thresholds and programmes differ by country.</span>
   </div>
 
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="https://deals.getstackdeals.xyz" class="flex items-center gap-2 shrink-0">
-        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-extrabold text-lg shadow-md">S</div>
-        <span class="text-xl font-extrabold tracking-tight text-slate-900">Stack<span class="text-blue-600">Deals</span></span>
-      </a>
-      <a href="index.html" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">← Back to Deals</a>
-    </div>
-  </header>
+  <div class="tocrail noscroll" id="tocRail"></div>
 
-  <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
-    <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Deal Hunting 101</h1>
-    <p class="text-slate-500 mb-8">Everything you need to snag the best Amazon prices, stack discounts, and understand how our community keeps deals accurate.</p>
-
-    <div class="space-y-6">
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-          <span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">1</span>
-          How to "Stack" Discounts on Amazon
-        </h2>
-        <p class="text-slate-600 text-sm leading-relaxed">The best deals combine offers. Look for a <strong>Promo Code</strong> (typed at checkout) AND a <strong>Clip Coupon</strong> (a small checkbox on the product page). Our cards tell you when both exist. Clip the coupon first, then enter the promo code at checkout — the discounts usually stack.</p>
+  <div class="split">
+    <aside class="toc" id="toc">
+      <p class="toc-h">On this page</p>
+      <nav id="tocNav"></nav>
+      <div class="toc-f">
+        <a class="btn ghost sm full" href="/deals/">← Back to today's deals</a>
       </div>
+    </aside>
 
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-          <span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2</span>
-          Why Do Deals Expire So Fast?
-        </h2>
-        <p class="text-slate-600 text-sm leading-relaxed">Many promo codes are <strong>limited-quantity</strong> codes from the seller. Once enough shoppers redeem them, Amazon disables the code automatically — even before the stated expiry. That's why we say: if you love a find, grab it early.</p>
-      </div>
+    <div class="doc" id="doc">
 
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-          <span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">3</span>
-          How to Report a Dead Deal
-        </h2>
-        <p class="text-slate-600 text-sm leading-relaxed">If a price jumped or a code says "invalid", tap the <strong>⚠ report icon</strong> on the card. Deals show a warning badge after the first report and are <strong>automatically hidden after 3 reports</strong>. You're not just complaining — you're protecting thousands of fellow shoppers.</p>
-      </div>
-
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-          <span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">4</span>
-          Minimum Spend &amp; "Add-on" Requirements
-        </h2>
-        <p class="text-slate-600 text-sm leading-relaxed">Some deep discounts require a minimum cart total (e.g., "$25 minimum spend") or apply only to specific sizes/colors. We flag these in the deal's note line whenever the source mentions them. Always double-check your cart subtotal before checkout.</p>
-      </div>
-
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-          <span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">5</span>
-          Sanity-Check Prices with History Tools
-        </h2>
-        <p class="text-slate-600 text-sm leading-relaxed">"50% off" only matters if the original price is real. Free price-history tools like <strong>CamelCamelCamel</strong> show an item's actual Amazon price over time. When we badge a find as an <strong>All-Time Low</strong>, that's the kind of verification behind it.</p>
-      </div>
-
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-          <span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">6</span>
-          How StackDeals Verifies Every Find
-        </h2>
-        <p class="text-slate-600 text-sm leading-relaxed mb-3">No bots blindly republishing junk. Every deal on this page passes a human check before it goes live:</p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-semibold text-slate-600">
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">🔎 Sourced from trusted deal editors</div>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">👤 Hand-verified price &amp; code</div>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">✅ Published with clean Amazon link</div>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">🛡️ Community-flagged if it dies</div>
+      <section class="sec reveal" id="s1" data-title="Before you add to cart">
+        <div class="sec-h">
+          <span class="sec-n">1</span>
+          <div><h2>Before you add to cart</h2><p>Two minutes of checking saves the whole order.</p></div>
         </div>
+        <p>Most disappointment happens before checkout, not during it. A code that looks broken is usually a code applied to the wrong thing.</p>
+        <div class="tips">
+          <div class="tip">
+            <span class="tip-ic">🎨</span>
+            <div class="tip-b">
+              <h3>Check the exact variation</h3>
+              <p>Promo codes frequently cover one specific size, colour or style. Switching the dropdown after you found the deal can silently break the code. Match the variation shown on the deal card first.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-ic">🏷️</span>
+            <div class="tip-b">
+              <h3>Look at “Other sellers”</h3>
+              <p>The default Buy Box winner is not always cheapest. Open the other-sellers list — a lower base price or free non-Prime shipping sometimes hides there. Check the seller's rating before committing.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-ic">📉</span>
+            <div class="tip-b">
+              <h3>Verify the “was” price is real</h3>
+              <p>Fifty percent off only means something if the original price was genuine. Free price-history tools such as CamelCamelCamel and Keepa show the actual curve. When we badge a find <strong>3-Month Low</strong>, that is the check behind it.</p>
+            </div>
+          </div>
+          <div class="tip" data-reg="us">
+            <span class="tip-ic">🗂️</span>
+            <div class="tip-b">
+              <h3>Browse Amazon's quieter deal hubs <span class="reg">US</span></h3>
+              <p>Amazon Coupons, Amazon Outlet, Amazon Haul and the “Lowest in 365 days” filter all carry finds that never reach the front page. Worth a pass before you settle.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="s2" data-title="Stacking discounts">
+        <div class="sec-h">
+          <span class="sec-n">2</span>
+          <div><h2>Stacking discounts</h2><p>The order you do things in changes the total.</p></div>
+        </div>
+        <p>The strongest deals combine offers. Our cards tell you when a promo code <em>and</em> a clip coupon both exist — that combination is where the real savings live.</p>
+        <div class="tips">
+          <div class="tip">
+            <span class="tip-ic">✂️</span>
+            <div class="tip-b">
+              <h3>Clip the coupon before adding to cart</h3>
+              <p>On-page coupons are not automatic. Tick the small <strong>Clip Coupon</strong> box on the product page first, then add to cart, then enter the promo code at checkout. In that order they usually stack.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-ic">🔁</span>
+            <div class="tip-b">
+              <h3>Subscribe &amp; Save stacks too</h3>
+              <p>On eligible everyday items, Subscribe &amp; Save adds a further discount on top of a sale price and a clipped coupon. Deliveries can be skipped or cancelled after the first one ships.</p>
+            </div>
+          </div>
+          <div class="tip" data-reg="us">
+            <span class="tip-ic">📦</span>
+            <div class="tip-b">
+              <h3>Five subscriptions unlock the top tier <span class="reg">US</span></h3>
+              <p>Scheduling five or more subscriptions for the same monthly delivery date lifts the recurring discount from the standard tier to the maximum. Align the dates in your subscription settings.</p>
+            </div>
+          </div>
+          <div class="tip" data-reg="us">
+            <span class="tip-ic">🚚</span>
+            <div class="tip-b">
+              <h3>No-Rush shipping and filler items <span class="reg">US</span></h3>
+              <p>Choosing slower shipping often returns a small digital credit. Without Prime, a sub-$1 pantry staple can lift the cart over the free-shipping minimum — check the current threshold in your cart, it changes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout info"><span class="ic">ℹ️</span><div>Stacking is allowed but not guaranteed. Sellers can exclude combinations. If the total does not move, remove one offer and re-apply the other to see which one the item actually accepts.</div></div>
+      </section>
+
+      <section class="sec rescue reveal" id="s3" data-title="Code won't apply?">
+        <div class="sec-h">
+          <span class="sec-n">3</span>
+          <div><h2>Code won't apply? Work down this list</h2><p>Tick each one. These fix the large majority of “invalid code” reports.</p></div>
+        </div>
+        <div class="rsc-top">
+          <span class="rsc-bar"><span class="rsc-fill" id="rscFill"></span></span>
+          <span class="rsc-count" id="rscCount">0 of 6 tried</span>
+        </div>
+        <div class="checks" id="checks">
+          <label class="chk" data-k="browser">
+            <input type="checkbox">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chk-b"><b>Use a browser, not the Amazon app</b><span>Codes glitch inside the app far more often. Copy the code and finish checkout in Safari, Chrome or on a desktop.</span></span>
+          </label>
+          <label class="chk" data-k="clipped">
+            <input type="checkbox">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chk-b"><b>Clip the on-page coupon first</b><span>If the deal also has a clip coupon, it must be ticked on the product page before the item goes in your cart.</span></span>
+          </label>
+          <label class="chk" data-k="variant">
+            <input type="checkbox">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chk-b"><b>Confirm the size, colour and style</b><span>The code may only cover one variation. Change the dropdown to the exact one the deal listed.</span></span>
+          </label>
+          <label class="chk" data-k="reload">
+            <input type="checkbox">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chk-b"><b>Press Apply, then reload checkout</b><span>Paste into “Gift Cards &amp; Promotional Codes”, press Apply, then refresh the page. The discount often only appears in the Order Summary after a reload.</span></span>
+          </label>
+          <label class="chk" data-k="single">
+            <input type="checkbox">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chk-b"><b>Remember most codes cover one unit</b><span>Buying three of the same item usually discounts only the first. That is expected, not a broken code.</span></span>
+          </label>
+          <label class="chk" data-k="confirm">
+            <input type="checkbox">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="chk-b"><b>Confirm “Promotion Applied” before you buy</b><span>Codes can run out of redemptions mid-checkout. Check the line is present in the final summary, not just the field.</span></span>
+          </label>
+        </div>
+        <div class="rsc-foot">
+          <span class="rsc-msg" id="rscMsg">Work through them in order — the first two fix most cases.</span>
+          <button class="btn ghost sm" id="rscReset">Reset checklist</button>
+        </div>
+        <div class="callout warn"><span class="ic">⚠️</span><div><strong>Still dead after all six?</strong> It has almost certainly run out of redemptions. Flag it with the report icon on the deal card so nobody else wastes a checkout.</div></div>
+      </section>
+
+      <section class="sec reveal" id="s4" data-title="Why deals die fast">
+        <div class="sec-h">
+          <span class="sec-n">4</span>
+          <div><h2>Why deals expire so fast</h2><p>It is usually redemptions, not the calendar.</p></div>
+        </div>
+        <p>Many promo codes are <strong>limited-quantity seller codes</strong>. Once enough shoppers redeem them, Amazon disables the code automatically — often well before the stated expiry date. A code can work for one person and fail for the next within the same minute.</p>
+        <p>That is why our advice is simple: if you love a find, grab it early. It is also why the community flag matters more than any expiry date we can print.</p>
+        <div class="callout warn"><span class="ic">⏳</span><div>Deals marked <strong>Ends today</strong> or showing a ⚠ report count are the ones most likely to vanish while you deliberate.</div></div>
+      </section>
+
+      <section class="sec reveal" id="s5" data-title="Minimum spend & add-ons">
+        <div class="sec-h">
+          <span class="sec-n">5</span>
+          <div><h2>Minimum spend &amp; add-on requirements</h2><p>The small print that changes your total.</p></div>
+        </div>
+        <p>Some deep discounts need a minimum cart total, or apply only to certain sizes or colours. Others are add-on items that cannot ship alone. We flag these in the deal's note line whenever the source mentions them.</p>
+        <div class="tips">
+          <div class="tip">
+            <span class="tip-ic">🧾</span>
+            <div class="tip-b">
+              <h3>Check the subtotal, not the item price</h3>
+              <p>A minimum-spend code reads the cart subtotal before tax and shipping. One cheap item elsewhere in the cart can be the difference between applying and failing.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <span class="tip-ic">📎</span>
+            <div class="tip-b">
+              <h3>Add-on items need a qualifying order</h3>
+              <p>If an item is labelled an add-on, it only ships alongside a larger qualifying order. The code may be fine — the cart is what is short.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="s6" data-title="How we verify">
+        <div class="sec-h">
+          <span class="sec-n">6</span>
+          <div><h2>How StackDeals verifies every find</h2><p>No bot blindly republishing junk.</p></div>
+        </div>
+        <p>Every deal on the hub passes a human check before it goes live, and stays under community watch afterwards.</p>
+        <div class="trust">
+          <div class="tr"><span class="ic">🔎</span><b>Sourced</b><span>From editors with a track record</span></div>
+          <div class="tr"><span class="ic">👤</span><b>Hand-checked</b><span>Price and code confirmed live</span></div>
+          <div class="tr"><span class="ic">✅</span><b>Published clean</b><span>Direct Amazon link, no redirects</span></div>
+          <div class="tr"><span class="ic">🛡️</span><b>Watched</b><span>Flagged and hidden when it dies</span></div>
+        </div>
+        <div class="callout ok"><span class="ic">🤝</span><div>As an Amazon Associate we earn from qualifying purchases at no extra cost to you. That never changes which finds get published — a dead deal earns nothing.</div></div>
+      </section>
+
+      <section class="sec reveal" id="s7" data-title="Reporting a dead deal">
+        <div class="sec-h">
+          <span class="sec-n">7</span>
+          <div><h2>Reporting a dead deal</h2><p>You are protecting the next shopper, not complaining.</p></div>
+        </div>
+        <p>If a price jumped or a code says invalid, tap the <strong>⚠ report icon</strong> on the deal card. Choose a reason, add a note if you have one, and submit — it takes fifteen seconds and never requires an account.</p>
+        <div class="tips">
+          <div class="tip">
+            <span class="tip-ic">1️⃣</span>
+            <div class="tip-b"><h3>First report</h3><p>The card shows a warning count so everyone can see it may be gone.</p></div>
+          </div>
+          <div class="tip">
+            <span class="tip-ic">3️⃣</span>
+            <div class="tip-b"><h3>Third report</h3><p>The deal is hidden from the feed automatically. Three independent shoppers is our threshold for “this is really dead”.</p></div>
+          </div>
+          <div class="tip">
+            <span class="tip-ic">✉️</span>
+            <div class="tip-b"><h3>Optional: leave your email</h3><p>Tick the box and we will tell you when it is fixed, plus the best finds each week. Unticked by default, unsubscribe any time.</p></div>
+          </div>
+        </div>
+        <div class="callout info"><span class="ic">↩️</span><div>False alarms happen. If a report is dismissed, the deal is restored to the feed and its warning count resets.</div></div>
+      </section>
+
+      <div class="empty hide" id="regEmpty">
+        <h4>No region-specific tips hidden here</h4>
+        <p>Every tip on this page applies to your selected region. Switch back to see the US-only programmes.</p>
+        <button class="btn ghost" id="regBack">Show all regions</button>
       </div>
-    </div>
 
-    <div class="mt-10 p-6 bg-amber-50 border border-amber-200 rounded-xl text-center">
-      <h3 class="text-lg font-bold text-amber-900 mb-2">Love these finds? Win while you shop.</h3>
-      <p class="text-amber-800 text-sm mb-4">Enter the $250 Amazon Gift Card Giveaway — 7 main winners + 3 VIP referrer winners.</p>
-      <a href="https://getstackdeals.xyz" class="inline-block bg-amber-500 text-slate-900 font-bold px-6 py-2.5 rounded-full hover:bg-amber-400 transition-colors shadow-sm">Enter Giveaway Now →</a>
-    </div>
-  </main>
+      <section class="cta reveal">
+        <h2>Ready to put it to work?</h2>
+        <p id="ctaText">Today's verified finds are waiting — and there is a free giveaway you can enter while you shop.</p>
+        <div class="cta-row">
+          <a class="btn" href="/deals/">Browse today's deals</a>
+          <a class="btn ghost" id="ctaEnter" href="/giveaway.html">Enter free giveaway</a>
+        </div>
+      </section>
 
-  <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
-    <div class="max-w-4xl mx-auto px-4 flex flex-col items-center gap-3">
-      <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-500">
-        <a href="index.html" class="hover:text-blue-600">Deals</a>
-        <a href="https://getstackdeals.xyz" class="hover:text-blue-600">Giveaways</a>
-        <a href="https://offers.getstackdeals.xyz" class="hover:text-blue-600">Bonus Wall</a>
-        <a href="https://getstackdeals.xyz/contest-rules.html" class="hover:text-blue-600">Rules</a>
-        <a href="https://getstackdeals.xyz/privacy.html" class="hover:text-blue-600">Privacy</a>
-      </nav>
-      <p class="text-slate-400 text-xs text-center">© 2026 StackDeals. Prices &amp; promo codes change rapidly. We may earn from qualifying purchases at no extra cost to you.</p>
     </div>
-  </footer>
+  </div>
+</main>
 
+<footer class="foot">
+  <div class="foot-in">
+    <nav class="fnav">
+      <a href="/">Home</a><a href="/deals/">Hot Deals</a><a href="/giveaway.html">Giveaways</a>
+      <a href="/offerwall/">Bonus Tasks</a><a href="/contest-rules.html">Official Rules</a>
+      <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a>
+    </nav>
+    <p class="fnote">© 2026 StackDeals. Prices, promo codes and programme terms change rapidly on Amazon and vary by country. As an Amazon Associate we earn from qualifying purchases at no extra cost to you.</p>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="pscrim" id="pScrim"></div>
+<div class="panel" id="panel" role="dialog" aria-label="Notifications">
+  <div class="grip"></div>
+  <div class="ph">
+    <span class="pt">Notifications</span>
+    <button class="pmark" id="pMark">Mark all read</button>
+    <button class="px" id="pX" aria-label="Close">✕</button>
+  </div>
+  <div class="pb" id="pB"></div>
+  <div class="pf"><a href="/giveaway.html">View my entries →</a></div>
+</div>
+
+<div class="sscrim" id="sScrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <div class="sh"><h3 id="shT">Details</h3><button class="sx" id="sX" aria-label="Close">✕</button></div>
+  <div class="sb" id="sB"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var MAIN='/api',TIMEOUT=12000;
+var NT={offer_credit:{i:'⚡',c:'amber'},referral_offer:{i:'🎉',c:'green'},referral_verify:{i:'🤝',c:'green'},
+ winner:{i:'🏆',c:'amber'},welcome:{i:'🎟️',c:'blue'},countdown:{i:'⏳',c:'rose'},
+ streak_reminder:{i:'🔥',c:'amber'},reward_unlocked:{i:'🎁',c:'violet'},signin:{i:'👋',c:'blue'}};
+var BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+var CHK_KEY='sd_tips_checks',REG_KEY='sd_tips_region';
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function n(v){var x=Number(v);return isFinite(x)?x:0;}
+function fmt(v){return n(v).toLocaleString();}
+function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function each(l,f){Array.prototype.forEach.call(l||[],f);}
+var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
+var SS={g:function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{sessionStorage.setItem(k,v);}catch(e){}},d:function(k){try{sessionStorage.removeItem(k);}catch(e){}}};
+
+async function api(p,o){
+  var opts={},k;for(k in(o||{})){if(Object.prototype.hasOwnProperty.call(o,k))opts[k]=o[k];}
+  var ctl=null,tm=null;
+  if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort();}catch(e){}},TIMEOUT);}
+  var r;
+  try{r=await fetch(MAIN+p,opts);}
+  catch(e){if(tm)clearTimeout(tm);return{ok:false,error:'Cannot reach the server.',_net:true};}
+  if(tm)clearTimeout(tm);
+  var tx='';try{tx=await r.text();}catch(e){}
+  try{var d=JSON.parse(tx);if(d&&typeof d==='object')return d;return{ok:false,error:'Unexpected response ('+r.status+')'};}
+  catch(e){return{ok:false,error:'Server error ('+r.status+')'};}
+}
+
+var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,notifs:null,
+ loadN:false,loadMe:false,lastMe:0,region:'all',checks:{},
+ drawer:false,panel:false,sheet:false,focus:null,title:document.title,secObs:null};
+
+function toast(m,k,ms){
+  var h=$('toasts');if(!h)return;
+  var e=document.createElement('div');e.className='toast'+(k?' '+k:'');e.textContent=String(m);
+  h.appendChild(e);requestAnimationFrame(function(){e.classList.add('in');});
+  setTimeout(function(){e.classList.remove('in');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},260);},Math.max(1700,n(ms)||3200));
+  while(h.children.length>3)h.removeChild(h.firstChild);
+}
+function lock(){document.body.style.overflow=(S.drawer||S.sheet||(S.panel&&window.innerWidth<=1023))?'hidden':'';}
+function openSheet(ti,html,mount){
+  S.focus=document.activeElement;
+  $('shT').textContent=ti;$('sB').innerHTML=html;
+  $('sScrim').classList.add('on');$('sheet').classList.add('on');S.sheet=true;lock();
+  if(typeof mount==='function'){try{mount($('sB'));}catch(e){}}
+  setTimeout(function(){var f=$('sheet').querySelector('input,select,textarea,button:not(.sx),a[href]');
+    if(f)f.focus();else $('sX').focus();},60);
+}
+function closeSheet(){
+  if(!S.sheet)return;
+  $('sheet').classList.remove('on');$('sScrim').classList.remove('on');S.sheet=false;lock();
+  if(S.focus&&S.focus.focus){try{S.focus.focus();}catch(e){}}
+}
+$('sX').onclick=closeSheet;$('sScrim').onclick=closeSheet;
+$('sheet').addEventListener('keydown',function(e){
+  if(e.key!=='Tab')return;
+  var f=$('sheet').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea');
+  if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+});
+
+/* ---------------- session + chrome ---------------- */
+function readSession(){
+  try{
+    var p=new URLSearchParams(location.search),s=p.get('session');
+    if(s){LS.s('sd_session',s);p.delete('session');var q=p.toString();
+      history.replaceState({},document.title,location.pathname+(q?'?'+q:'')+location.hash);}
+    var r=p.get('ref');if(r&&/^[a-zA-Z0-9_-]{3,20}$/.test(r))LS.s('sd_ref',r);
+  }catch(e){}
+  S.session=LS.g('sd_session')||null;
+}
+function badge(v){
+  var x=Math.max(0,n(v));
+  document.title=x>0?'('+x+') '+S.title:S.title;
+  try{if(x>0&&navigator.setAppBadge)navigator.setAppBadge(x).catch(function(){});
+    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});}catch(e){}
+}
+function paintBell(){var b=$('bell');if(b)b.innerHTML=BELL+(S.unread>0?'<span class="bell-n">'+n(S.unread)+'</span>':'');}
+function enterHref(){return S.primary?'/giveaway.html?id='+encodeURIComponent(S.primary.id):'/giveaway.html';}
+function paintEnter(){
+  var p=$('enter');if(!p)return;
+  var val=S.pts!=null?S.pts:(S.me?n(S.me.points):null);
+  p.innerHTML=val!=null?'<span class="gift">🎟️</span> <b>'+fmt(val)+'</b>':'<span class="gift">🎁</span> Enter Free';
+  p.href=enterHref();
+  var c=$('ctaEnter');if(c)c.href=enterHref();
+}
+async function me(force){
+  if(!S.session||S.loadMe)return;
+  if(!force&&Date.now()-S.lastMe<4000)return;
+  S.loadMe=true;
+  var r=await api('/me?session='+encodeURIComponent(S.session));
+  S.loadMe=false;S.lastMe=Date.now();
+  if(r&&r._net)return;
+  if(!r||!r.ok||!r.me){LS.d('sd_session');S.session=null;S.me=null;S.unread=0;badge(0);closePanel();paintBell();paintEnter();paintDrawer();return;}
+  var prev=S.pts;
+  S.me=r.me;S.unread=n(r.unread_notifications);
+  S.pts=r.campaign_points!=null?n(r.campaign_points):n(r.me.points);
+  badge(S.unread);paintBell();paintEnter();paintDrawer();
+  if(prev!=null&&S.pts>prev){
+    toast('+'+fmt(S.pts-prev)+' entries confirmed 🎉','gold');
+    var b=$('bell');if(b){b.classList.add('ring');setTimeout(function(){b.classList.remove('ring');},760);}
+  }
+}
+async function camps(){
+  var r=await api('/campaigns');
+  if(r&&r.ok&&Array.isArray(r.campaigns)){S.camps=r.campaigns;S.primary=r.campaigns[0]||null;}
+  paintEnter();paintDrawer();
+  var c=S.primary,tx=$('ctaText');
+  if(c&&tx)tx.textContent="Today's verified finds are waiting — and "+c.title+' is open for free entries right now.';
+}
+function paintDrawer(){
+  var b=$('drawerIn');if(!b)return;
+  var h='';
+  h+='<a class="dl" href="/deals/">Hot Deals<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/giveaway.html">Giveaways<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/offerwall/">Bonus Tasks<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/deals/tips.html">Deal Tips<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/contest-rules.html">Rules<span class="ar">›</span></a>';
+  h+='<div class="dh">On this page</div>';
+  each(document.querySelectorAll('.sec'),function(s){
+    h+='<a class="dl" href="#'+s.id+'">'+esc(s.dataset.title||s.id)+'<span class="ar">›</span></a>';
+  });
+  h+='<div class="dh">More from StackDeals</div>';
+  h+='<span class="dl">Facebook Group<span class="dsoon">Soon</span></span>';
+  h+='<a class="dl" href="/contact.html">Contact Support<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/privacy.html">Privacy Policy<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/terms.html">Terms of Service<span class="ar">›</span></a>';
+  if(S.session){
+    h+='<div class="dh">Your account</div>';
+    h+='<button class="dl" id="dIn">Notifications<span class="n">'+(S.unread>0?S.unread+' new':'All read')+'</span></button>';
+    h+='<a class="dl" href="/giveaway.html">My entries<span class="n">'+fmt(S.pts!=null?S.pts:0)+'</span></a>';
+    h+='<div class="dfoot"><button class="dout" id="dOut">Sign out</button></div>';
+  }
+  b.innerHTML=h;
+  var i=$('dIn');if(i)i.onclick=function(){setDrawer(false);setTimeout(openPanel,200);};
+  var o=$('dOut');if(o)o.onclick=function(){setDrawer(false);LS.d('sd_session');S.session=null;S.me=null;S.unread=0;S.pts=null;badge(0);closePanel();paintBell();paintEnter();paintDrawer();toast('Signed out.','ok');};
+  each(b.querySelectorAll('a'),function(a){a.onclick=function(){setDrawer(false);};});
+}
+function setDrawer(o){
+  S.drawer=!!o;
+  $('drawer').classList.toggle('on',S.drawer);
+  $('scrim').classList.toggle('on',S.drawer);
+  $('burger').classList.toggle('on',S.drawer);
+  $('burger').setAttribute('aria-expanded',String(S.drawer));
+  lock();if(S.drawer){closePanel();paintDrawer();}
+}
+$('burger').onclick=function(){setDrawer(!S.drawer);};
+$('scrim').onclick=function(){setDrawer(false);};
+
+function placePanel(){
+  var p=$('panel');
+  if(window.innerWidth<=1023){p.classList.add('sheetmode');p.style.top='';p.style.right='';return;}
+  p.classList.remove('sheetmode');
+  var r=$('bell').getBoundingClientRect();
+  p.style.top=Math.round(r.bottom+10)+'px';
+  p.style.right=Math.max(12,Math.round(window.innerWidth-r.right))+'px';
+}
+async function openPanel(){
+  if(!S.session){
+    openSheet('Stay in the loop',
+      '<p style="font-size:var(--t-body);color:var(--s600);line-height:1.6;margin-bottom:14px">Enter a giveaway to track your entries, get credit alerts and hear the moment you win.</p>'+
+      '<a class="btn warm full" href="'+esc(enterHref())+'">🎁 Enter Free →</a>'+
+      '<p style="font-size:var(--t-meta);color:var(--s500);text-align:center;margin-top:10px">No purchase necessary. 18+, US / UK / CA.</p>');
+    return;
+  }
+  placePanel();S.panel=true;$('panel').classList.add('on');
+  if(window.innerWidth<=1023)$('pScrim').classList.add('on');
+  $('bell').classList.add('on');lock();
+  if(!S.notifs)$('pB').innerHTML='<div class="pempty"><div class="spin"></div></div>';
+  if(S.loadN)return;
+  S.loadN=true;
+  var r=await api('/notifications?session='+encodeURIComponent(S.session));
+  S.loadN=false;
+  if(!S.panel)return;
+  if(!r||!r.ok){$('pB').innerHTML='<div class="pempty"><span class="big">📡</span><h4>Could not load</h4><p>'+esc((r&&r.error)||'Check your connection.')+'</p></div>';return;}
+  S.notifs=r.notifications||[];paintNotifs();
+  if(S.unread>0)markAll(true);
+}
+function paintNotifs(){
+  var l=S.notifs||[];
+  if(!l.length){$('pB').innerHTML='<div class="pempty"><span class="big">🔔</span><h4>All quiet for now</h4><p>Check in daily or finish a bonus task and your updates will land here.</p></div>';return;}
+  $('pB').innerHTML=l.map(function(x){
+    var m=NT[x.type]||{i:'🔔',c:'blue'},c='';
+    if(x.campaign_id){var hit=S.camps.filter(function(y){return y.id===x.campaign_id;})[0];
+      c='<span class="cid">'+esc(hit?hit.title:x.campaign_id)+'</span>';}
+    return '<div class="nrow'+(n(x.read)===0?' unread':'')+'"><div class="nic '+m.c+'">'+m.i+'</div>'+
+      '<div class="ng"><p class="ngt">'+esc(x.message)+'</p><div class="nmeta"><time>'+ago(x.created_at)+'</time>'+c+'</div></div></div>';
+  }).join('');
+}
+async function markAll(quiet){
+  if(!S.session)return;
+  await api('/notifications/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:S.session})});
+  S.unread=0;badge(0);
+  if(S.notifs)S.notifs=S.notifs.map(function(x){x.read=1;return x;});
+  paintNotifs();paintBell();paintDrawer();
+  if(!quiet)toast('All caught up','ok');
+}
+function closePanel(){
+  if(!S.panel)return;
+  $('panel').classList.remove('on');$('pScrim').classList.remove('on');S.panel=false;
+  $('bell').classList.remove('on');lock();
+}
+$('bell').onclick=function(e){e.stopPropagation();if(S.panel)closePanel();else openPanel();};
+$('pX').onclick=closePanel;$('pScrim').onclick=closePanel;
+$('pMark').onclick=function(){markAll(false);};
+
+/* ---------------- contents + scroll spy ---------------- */
+function buildToc(){
+  var secs=document.querySelectorAll('.sec'),navHtml='',railHtml='';
+  each(secs,function(s,i){
+    var t=s.dataset.title||('Section '+(i+1));
+    navHtml+='<a href="#'+s.id+'" data-t="'+s.id+'"><i>'+(i+1)+'</i><span>'+esc(t)+'</span></a>';
+    railHtml+='<a class="tocchip" href="#'+s.id+'" data-t="'+s.id+'">'+esc(t)+'</a>';
+  });
+  $('tocNav').innerHTML=navHtml;
+  $('tocRail').innerHTML=railHtml;
+}
+function markActive(id){
+  each(document.querySelectorAll('[data-t]'),function(a){a.classList.toggle('on',a.dataset.t===id);});
+  var chip=document.querySelector('.tocchip.on');
+  if(chip&&chip.scrollIntoView)chip.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+function spy(){
+  if(!window.IntersectionObserver)return;
+  if(S.secObs)S.secObs.disconnect();
+  S.secObs=new IntersectionObserver(function(en){
+    var best=null;
+    en.forEach(function(e){if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e;});
+    if(best)markActive(best.target.id);
+  },{rootMargin:'-80px 0px -55% 0px',threshold:[0,.25,.6]});
+  each(document.querySelectorAll('.sec'),function(s){S.secObs.observe(s);});
+}
+
+/* ---------------- region filter ---------------- */
+function applyRegion(){
+  var hidden=0,total=0;
+  each(document.querySelectorAll('.tip[data-reg]'),function(el){
+    total++;
+    var r=el.dataset.reg,show=true;
+    if(S.region==='us')show=(r==='us');
+    else if(S.region==='int')show=(r!=='us');
+    el.classList.toggle('hide',!show);
+    if(!show)hidden++;
+  });
+  each($('regSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.reg===S.region);});
+  var note=$('regNote');
+  if(S.region==='us')note.textContent='Showing everything, including US-only programmes.';
+  else if(S.region==='int')note.textContent='US-only programmes hidden. Core stacking advice applies everywhere.';
+  else note.textContent='Shipping thresholds and programmes differ by country.';
+  $('regEmpty').classList.toggle('hide',!(S.region==='int'&&hidden>0&&hidden===total));
+}
+each($('regSeg').querySelectorAll('button'),function(b){
+  b.onclick=function(){
+    S.region=b.dataset.reg;LS.s(REG_KEY,S.region);applyRegion();
+    toast(S.region==='all'?'Showing all regions':S.region==='us'?'Showing US tips':'Showing UK & CA tips','ok');
+  };
+});
+$('regBack').onclick=function(){S.region='all';LS.s(REG_KEY,'all');applyRegion();};
+
+/* ---------------- rescue checklist ---------------- */
+function loadChecks(){
+  try{S.checks=JSON.parse(SS.g(CHK_KEY)||'{}')||{};}catch(e){S.checks={};}
+  each(document.querySelectorAll('.chk'),function(l){
+    var on=!!S.checks[l.dataset.k];
+    l.classList.toggle('done',on);
+    var i=l.querySelector('input');if(i)i.checked=on;
+  });
+  paintChecks();
+}
+function paintChecks(){
+  var all=document.querySelectorAll('.chk'),done=0;
+  each(all,function(l){if(l.classList.contains('done'))done++;});
+  var total=all.length||6;
+  $('rscFill').style.width=Math.round(done/total*100)+'%';
+  $('rscCount').textContent=done+' of '+total+' tried';
+  var m=$('rscMsg');
+  if(done===0)m.textContent='Work through them in order — the first two fix most cases.';
+  else if(done<total)m.textContent=(total-done)+' left. Keep going before you flag it.';
+  else m.textContent='All six tried. If it still fails, the code has run out — report it.';
+  m.style.color=done===total?'var(--a800)':'var(--e800)';
+}
+each(document.querySelectorAll('.chk'),function(l){
+  var input=l.querySelector('input');
+  input.addEventListener('change',function(){
+    var on=input.checked;
+    l.classList.toggle('done',on);
+    if(on)S.checks[l.dataset.k]=1;else delete S.checks[l.dataset.k];
+    SS.s(CHK_KEY,JSON.stringify(S.checks));
+    paintChecks();
+    var all=document.querySelectorAll('.chk'),done=0;
+    each(all,function(x){if(x.classList.contains('done'))done++;});
+    if(done===all.length)toast('All six tried — time to flag the deal.','gold');
+  });
+});
+$('rscReset').onclick=function(){
+  S.checks={};SS.d(CHK_KEY);
+  each(document.querySelectorAll('.chk'),function(l){
+    l.classList.remove('done');
+    var i=l.querySelector('input');if(i)i.checked=false;
+  });
+  paintChecks();toast('Checklist reset.','ok');
+};
+
+/* ---------------- reveals + back to top ---------------- */
+function reveals(){
+  var els=document.querySelectorAll('.reveal');
+  if(!window.IntersectionObserver){each(els,function(e){e.classList.add('seen');});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});
+  },{threshold:.06});
+  each(els,function(e,i){e.style.transitionDelay=(Math.min(i,5)*45)+'ms';io.observe(e);});
+}
+var tb=$('top');
+function topState(){tb.classList.toggle('on',window.scrollY>420);}
+tb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+window.addEventListener('scroll',topState,{passive:true});
+
+/* ---------------- global listeners ---------------- */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(S.sheet){closeSheet();return;}
+  if(S.panel){closePanel();return;}
+  if(S.drawer)setDrawer(false);
+});
+document.addEventListener('click',function(e){
+  if(!S.panel)return;
+  if($('panel').contains(e.target)||$('bell').contains(e.target))return;
+  closePanel();
+});
+window.addEventListener('resize',function(){
+  if(S.panel)placePanel();
+  if(window.innerWidth>1023)$('pScrim').classList.remove('on');
+  lock();
+});
+window.addEventListener('scroll',function(){if(S.panel&&window.innerWidth>1023)placePanel();},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.session)me(true);});
+window.addEventListener('focus',function(){if(S.session)me(false);});
+setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)me(false);},45000);
+
+/* ---------------- boot ---------------- */
+function step(name,f){try{f();}catch(e){try{console.error('[tips:'+name+']',e);}catch(x){}}}
+step('session',readSession);
+step('bell',paintBell);
+step('enter',paintEnter);
+step('toc',buildToc);
+step('drawer',paintDrawer);
+step('region',function(){
+  var r=LS.g(REG_KEY);
+  S.region=(r==='us'||r==='int')?r:'all';
+  applyRegion();
+});
+step('checks',loadChecks);
+step('spy',spy);
+step('reveals',reveals);
+step('top',topState);
+step('anchor',function(){
+  var m=/^#(s\d+)$/.exec(location.hash);
+  if(!m)return;
+  var el=document.getElementById(m[1]);
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});markActive(m[1]);},120);
+});
+camps().catch(function(){});
+if(S.session)me(true).catch(function(){});
+})();
+</script>
 </body>
 </html>
