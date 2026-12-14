@@ -453,6 +453,9 @@ var DEVICES=['ios','android','desktop'];
 var P=new URLSearchParams(location.search);
 var uid=P.get('uid')||'',cid=P.get('cid')||'',t=P.get('t')||'',sig=P.get('sig')||'';
 var DEBUG=P.get('debug')==='1';
+/* Arriving from the desktop QR: this is a NEW device. Any stored manual
+   override belongs to the machine that showed the code, not this one. */
+var FROM_QR=P.get('qr')==='1';
 
 var NT={offer_credit:{i:'⚡',c:'amber'},referral_offer:{i:'🎉',c:'green'},referral_verify:{i:'🤝',c:'green'},
  winner:{i:'🏆',c:'amber'},welcome:{i:'🎟️',c:'blue'},countdown:{i:'⏳',c:'rose'},
@@ -486,10 +489,6 @@ async function jf(url,o){
 
 /* ======================================================================
    DEVICE — the client is authoritative about its own hardware.
-   The server can only see a UA string; in-app webviews (Facebook, Instagram)
-   and iPad desktop-mode both defeat that. userAgentData, maxTouchPoints and
-   pointer media queries are observable here and nowhere else, so a confident
-   client reading is never overwritten by the server's guess.
    ====================================================================== */
 function coarse(){
   try{ return window.matchMedia('(pointer: coarse)').matches; }catch(e){ return false; }
@@ -512,29 +511,22 @@ function autoDevice(){
   var ud=navigator.userAgentData;
   var plat=platformStr();
 
-  /* 1 — explicit mobile flag from Client Hints: strongest signal available */
   if(ud&&ud.mobile===true){
     if(/ios|ipados|iphone|ipad/.test(plat))return'ios';
     if(/android/.test(plat))return'android';
     return /iphone|ipad|ipod/.test(l)?'ios':'android';
   }
-  /* 2 — unambiguous UA tokens */
   if(/iphone|ipod/.test(l))return'ios';
   if(/ipad/.test(l))return'ios';
   if(/android/.test(l))return'android';
-  /* 3 — iPadOS 13+ requesting the desktop site: Mac UA plus real touch */
   if(/macintosh/.test(l)&&touch>1)return'ios';
   if(/mac/.test(plat)&&touch>1&&coarse())return'ios';
-  /* 4 — touch + coarse pointer on a non-desktop platform. Catches webviews
-         whose UA carries no "mobile" token at all. */
   if(touch>0&&(coarse()||anyCoarse())&&!isDesktopPlatform()){
     return /iphone|ipad|ipod|macintosh/.test(l)?'ios':'android';
   }
-  /* 5 — narrow viewport plus touch, still not a desktop platform */
   if(touch>0&&Math.min(window.innerWidth||9999,window.innerHeight||9999)<=820&&!isDesktopPlatform()){
     return /iphone|ipad|ipod|macintosh/.test(l)?'ios':'android';
   }
-  /* 6 — Client Hints says mobile but platform was unrecognised */
   if(ud&&ud.mobile===true)return'android';
   return'desktop';
 }
@@ -545,8 +537,6 @@ function devState(){
 }
 function devLabel(d){return d==='ios'?'iPhone / iPad':d==='android'?'Android':'Desktop';}
 function estTime(d){return d==='desktop'?'~60 sec':'~90 sec';}
-/* dev/devsrc are an inventory preference, never an auth claim — deliberately
-   outside the signature, so changing them cannot grant another account. */
 function qs(){
   var d=devState();
   return 'uid='+encodeURIComponent(uid)+(cid?'&cid='+encodeURIComponent(cid):'')+
@@ -614,6 +604,18 @@ function readSession(){
     if(s){LS.s('sd_session',s);p.delete('session');}
   }catch(e){}
   S.session=LS.g('sd_session')||null;
+}
+/* Handoff from the desktop QR: drop any inherited device override and clean
+   the marker out of the address bar so a later refresh behaves normally. */
+function applyQrHandoff(){
+  if(!FROM_QR)return;
+  LS.d('sd_ow_dev');
+  try{
+    var p=new URLSearchParams(location.search);
+    p.delete('qr');p.delete('dev');p.delete('devsrc');
+    var q=p.toString();
+    history.replaceState({},document.title,location.pathname+(q?'?'+q:'')+location.hash);
+  }catch(e){}
 }
 function badge(v){
   var x=Math.max(0,n(v));
@@ -751,8 +753,6 @@ function paintSeg(){
   var ov=LS.g('sd_ow_dev'),act=(ov&&DEVICES.indexOf(ov)>=0)?ov:'auto';
   each($('devSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.dev===act);});
 }
-/* Only shown when the server's inventory guess disagrees with what this device
-   actually is — so the label never lies about the tasks being listed. */
 function paintDevNote(){
   var el=$('devNote');if(!el)return;
   var mismatch=S.srvDevice&&DEVICES.indexOf(S.srvDevice)>=0&&S.srvDevice!==S.device;
@@ -783,12 +783,21 @@ function wireOffers(){
     });
   });
 }
+/* QR carries identity only — uid, cid, t, sig — plus qr=1 so the receiving
+   device resets to Auto. No dev, devsrc, debug or session is ever encoded. */
+function qrUrl(){
+  var p=new URLSearchParams();
+  p.set('uid',uid);
+  if(cid)p.set('cid',cid);
+  p.set('t',t);
+  p.set('sig',sig);
+  p.set('qr','1');
+  return location.origin+location.pathname+'?'+p.toString();
+}
 function showQr(){
   if(S.device!=='desktop'){$('qr').classList.add('hide');return;}
   try{
-    var u=new URL(location.href);
-    u.searchParams.delete('dev');u.searchParams.delete('devsrc');u.searchParams.delete('debug');
-    $('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=176x176&data='+encodeURIComponent(u.toString());
+    $('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=176x176&data='+encodeURIComponent(qrUrl());
     $('qr').classList.remove('hide');
   }catch(e){$('qr').classList.add('hide');}
 }
@@ -804,8 +813,6 @@ async function loadOffers(){
     alertBox('<b>This URL is not the bonus-tasks API.</b> <code>'+esc(OW)+'</code> answered “Not found.” for <code>/api/offers</code>. Point the page at the offerwall worker.','err','🧭');
     return;
   }
-  /* The server's device is advisory only. This page knows its own hardware
-     better than a UA string can tell the worker, so it is never overwritten. */
   S.srvDevice=(d.device&&DEVICES.indexOf(d.device)>=0)?d.device:null;
   if(d.campaign){S.camp=d.campaign;paintEnter();paintDrawer();}
   if(d.daily_cap!=null)S.cap=n(d.daily_cap);
@@ -815,7 +822,7 @@ async function loadOffers(){
   if(DEBUG&&d.device_debug){
     $('diag').classList.remove('hide');
     $('diag').innerHTML='<b>Device diagnostics — client vs worker</b>'+
-      esc(JSON.stringify({client:{device:S.device,source:S.devSource,touch:n(navigator.maxTouchPoints),
+      esc(JSON.stringify({client:{device:S.device,source:S.devSource,fromQr:FROM_QR,touch:n(navigator.maxTouchPoints),
         coarse:coarse(),platform:platformStr(),ua:(navigator.userAgent||'').slice(0,180)},worker:d.device_debug},null,2));
   }
   if(d.handoff_legacy){
@@ -882,8 +889,6 @@ function rotate(){
   S.tick++;
 }
 
-/* Re-read the hardware signals. Some in-app webviews only settle their UA and
-   viewport after first paint, and a QR-opened tab can rotate immediately. */
 function syncDevice(force){
   var d=devState(),changed=d.device!==S.device||d.source!==S.devSource;
   S.device=d.device;S.devSource=d.source;
@@ -970,6 +975,7 @@ window.addEventListener('resize',function(){
 window.addEventListener('scroll',function(){if(S.panel&&window.innerWidth>1023)placePanel();},{passive:true});
 
 function step(name,f){try{f();}catch(e){try{console.error('[bonus:'+name+']',e);}catch(x){}}}
+step('qr-handoff',applyQrHandoff);
 step('session',readSession);
 step('bell',paintBell);
 step('enter',paintEnter);
@@ -986,7 +992,6 @@ if(!uid||!t||!sig){
   $('ticker').textContent='Sign in on the contest page to start earning.';
 }else{
   loadOffers();loadStatus();
-  /* Second read once the webview has settled, and again after first paint. */
   setTimeout(function(){syncDevice(false);},400);
   window.addEventListener('load',function(){setTimeout(function(){syncDevice(false);},250);},{once:true});
 }
