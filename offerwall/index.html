@@ -16,7 +16,7 @@
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
   --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
-  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5bd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
   --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
   --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
   --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
@@ -230,13 +230,16 @@ button{cursor:pointer;background:none;border:none}
 .bchip b{font-variant-numeric:tabular-nums;font-weight:900}
 .bchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .tb-lbl{font-size:var(--t-micro);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--s400);flex:0 0 auto}
 .seg{display:inline-flex;background:#fff;border:1px solid var(--s200);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--shs);flex:0 0 auto}
 .seg button{padding:6px 12px;border-radius:999px;font-size:var(--t-small);font-weight:700;color:var(--s600);transition:all .15s;white-space:nowrap}
 .seg button:hover{background:var(--s100);color:var(--s900)}
 .seg button.on{background:var(--s900);color:#fff}
 .tb-sp{flex:1 1 auto}
+.devnote{display:flex;align-items:flex-start;gap:8px;background:var(--a50);border:1px solid var(--a200);color:var(--a800);
+  border-radius:10px;padding:9px 12px;font-size:var(--t-meta);line-height:1.5;margin-bottom:12px;font-weight:600}
+.devnote .ic{flex:0 0 auto;font-size:13px;line-height:1.35}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
 .offer{background:#fff;border:1px solid #dbe2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:11px;
@@ -383,6 +386,8 @@ button{cursor:pointer;background:none;border:none}
     <button class="btn ghost sm" id="refresh">↻ Refresh tasks</button>
   </div>
 
+  <div class="devnote hide" id="devNote"><span class="ic">⚠️</span><span id="devNoteTx"></span></div>
+
   <div id="alerts"></div>
   <div class="grid" id="grid"></div>
 
@@ -439,7 +444,6 @@ button{cursor:pointer;background:none;border:none}
 
 /* ======================================================================
    CONFIG — OW must point at the OFFERWALL worker, not the main API.
-   If it answers "Not found." the page says so instead of showing nothing.
    ====================================================================== */
 var OW='https://api.getstackdeals.xyz';
 var MAIN='/api';
@@ -463,6 +467,7 @@ function http(u){return /^https?:\/\//i.test(String(u||''));}
 function img(u){return http(u)?String(u):'';}
 function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
 function each(l,f){Array.prototype.forEach.call(l||[],f);}
+function debounce(f,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){f.apply(c,a);},ms);};}
 var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
 
 async function jf(url,o){
@@ -479,19 +484,58 @@ async function jf(url,o){
   catch(e){return{ok:false,error:'Server error ('+r.status+')'};}
 }
 
-/* ---------------- device: client hint beats server UA sniffing ---------------- */
+/* ======================================================================
+   DEVICE — the client is authoritative about its own hardware.
+   The server can only see a UA string; in-app webviews (Facebook, Instagram)
+   and iPad desktop-mode both defeat that. userAgentData, maxTouchPoints and
+   pointer media queries are observable here and nowhere else, so a confident
+   client reading is never overwritten by the server's guess.
+   ====================================================================== */
+function coarse(){
+  try{ return window.matchMedia('(pointer: coarse)').matches; }catch(e){ return false; }
+}
+function anyCoarse(){
+  try{ return window.matchMedia('(any-pointer: coarse)').matches; }catch(e){ return false; }
+}
+function platformStr(){
+  var ud=navigator.userAgentData;
+  var p=(ud&&ud.platform)||navigator.platform||'';
+  return String(p).toLowerCase();
+}
+function isDesktopPlatform(){
+  var p=platformStr();
+  return /win|mac|linux|cros/.test(p) && !/iphone|ipad|ipod|ios|android/.test(p);
+}
 function autoDevice(){
-  var ua=navigator.userAgent||'',l=ua.toLowerCase(),touch=n(navigator.maxTouchPoints),ud=navigator.userAgentData;
+  var ua=navigator.userAgent||'',l=ua.toLowerCase();
+  var touch=n(navigator.maxTouchPoints);
+  var ud=navigator.userAgentData;
+  var plat=platformStr();
+
+  /* 1 — explicit mobile flag from Client Hints: strongest signal available */
   if(ud&&ud.mobile===true){
-    var p=String(ud.platform||'').toLowerCase();
-    if(/ios|ipados/.test(p))return'ios';
-    if(/android/.test(p))return'android';
+    if(/ios|ipados|iphone|ipad/.test(plat))return'ios';
+    if(/android/.test(plat))return'android';
+    return /iphone|ipad|ipod/.test(l)?'ios':'android';
   }
-  if(/iphone|ipad|ipod/.test(l))return'ios';
+  /* 2 — unambiguous UA tokens */
+  if(/iphone|ipod/.test(l))return'ios';
+  if(/ipad/.test(l))return'ios';
   if(/android/.test(l))return'android';
+  /* 3 — iPadOS 13+ requesting the desktop site: Mac UA plus real touch */
   if(/macintosh/.test(l)&&touch>1)return'ios';
+  if(/mac/.test(plat)&&touch>1&&coarse())return'ios';
+  /* 4 — touch + coarse pointer on a non-desktop platform. Catches webviews
+         whose UA carries no "mobile" token at all. */
+  if(touch>0&&(coarse()||anyCoarse())&&!isDesktopPlatform()){
+    return /iphone|ipad|ipod|macintosh/.test(l)?'ios':'android';
+  }
+  /* 5 — narrow viewport plus touch, still not a desktop platform */
+  if(touch>0&&Math.min(window.innerWidth||9999,window.innerHeight||9999)<=820&&!isDesktopPlatform()){
+    return /iphone|ipad|ipod|macintosh/.test(l)?'ios':'android';
+  }
+  /* 6 — Client Hints says mobile but platform was unrecognised */
   if(ud&&ud.mobile===true)return'android';
-  if(touch>0&&/mobile/.test(l))return /iphone|ipad|ipod|macintosh/.test(l)?'ios':'android';
   return'desktop';
 }
 function devState(){
@@ -500,6 +544,7 @@ function devState(){
   return{device:autoDevice(),source:'auto'};
 }
 function devLabel(d){return d==='ios'?'iPhone / iPad':d==='android'?'Android':'Desktop';}
+function estTime(d){return d==='desktop'?'~60 sec':'~90 sec';}
 /* dev/devsrc are an inventory preference, never an auth claim — deliberately
    outside the signature, so changing them cannot grant another account. */
 function qs(){
@@ -512,7 +557,7 @@ function owApi(p){return jf(OW+p+(p.indexOf('?')>=0?'&':'?')+qs());}
 function mApi(p,o){return jf(MAIN+p,o);}
 
 var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,camp:null,
- device:'desktop',cap:10,done:0,offers:[],notifs:null,
+ device:'desktop',devSource:'auto',srvDevice:null,cap:10,done:0,offers:[],notifs:null,
  loadO:false,loadS:false,loadN:false,loadMe:false,lastO:0,lastS:0,lastMe:0,fastUntil:0,
  ticker:[],tick:0,dead:false,drawer:false,panel:false,sheet:false,focus:null,title:document.title};
 
@@ -699,13 +744,22 @@ $('pMark').onclick=function(){markAll(false);};
 function paintChips(){
   $('cPts').textContent=S.pts!=null?fmt(S.pts):'…';
   $('cLeft').textContent=Math.max(0,n(S.cap)-n(S.done))+' of '+n(S.cap);
-  var d=devState();
-  $('cDev').textContent=devLabel(S.device)+(d.source==='manual'?' (set)':'');
+  $('cDev').textContent=devLabel(S.device)+(S.devSource==='manual'?' (set)':'');
   if(S.camp){$('cCamp').textContent=S.camp.title;$('cCampWrap').classList.remove('hide');}
 }
 function paintSeg(){
   var ov=LS.g('sd_ow_dev'),act=(ov&&DEVICES.indexOf(ov)>=0)?ov:'auto';
   each($('devSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.dev===act);});
+}
+/* Only shown when the server's inventory guess disagrees with what this device
+   actually is — so the label never lies about the tasks being listed. */
+function paintDevNote(){
+  var el=$('devNote');if(!el)return;
+  var mismatch=S.srvDevice&&DEVICES.indexOf(S.srvDevice)>=0&&S.srvDevice!==S.device;
+  if(!mismatch||S.devSource==='manual'){el.classList.add('hide');return;}
+  $('devNoteTx').textContent='Showing '+devLabel(S.srvDevice)+' tasks on a '+devLabel(S.device)+
+    ' device. Tap '+devLabel(S.device)+' above to load the right ones.';
+  el.classList.remove('hide');
 }
 function offerCard(o){
   var ic=img(o.icon);
@@ -713,7 +767,7 @@ function offerCard(o){
              :'<div class="o-ph">🎁</div>';
   return '<article class="offer">'+
     '<div class="o-top">'+icon+'<div style="min-width:0">'+
-      '<span class="o-net">'+esc(o.network)+' · '+esc(o.est_time||'~90 sec')+'</span>'+
+      '<span class="o-net">'+esc(o.network)+' · '+esc(estTime(S.device))+'</span>'+
       '<h3>'+esc(o.title)+'</h3></div></div>'+
     '<p class="o-desc">'+esc(o.description||'Complete the quick action to unlock entries.')+'</p>'+
     '<div class="o-foot"><span class="o-pts">+'+n(o.points)+' entries</span>'+
@@ -750,15 +804,19 @@ async function loadOffers(){
     alertBox('<b>This URL is not the bonus-tasks API.</b> <code>'+esc(OW)+'</code> answered “Not found.” for <code>/api/offers</code>. Point the page at the offerwall worker.','err','🧭');
     return;
   }
-  if(d.device){S.device=d.device;}
+  /* The server's device is advisory only. This page knows its own hardware
+     better than a UA string can tell the worker, so it is never overwritten. */
+  S.srvDevice=(d.device&&DEVICES.indexOf(d.device)>=0)?d.device:null;
   if(d.campaign){S.camp=d.campaign;paintEnter();paintDrawer();}
   if(d.daily_cap!=null)S.cap=n(d.daily_cap);
   if(d.offers_today!=null)S.done=n(d.offers_today);
-  paintChips();
+  paintChips();paintDevNote();
 
   if(DEBUG&&d.device_debug){
     $('diag').classList.remove('hide');
-    $('diag').innerHTML='<b>Device diagnostics — what the worker received</b>'+esc(JSON.stringify(d.device_debug,null,2));
+    $('diag').innerHTML='<b>Device diagnostics — client vs worker</b>'+
+      esc(JSON.stringify({client:{device:S.device,source:S.devSource,touch:n(navigator.maxTouchPoints),
+        coarse:coarse(),platform:platformStr(),ua:(navigator.userAgent||'').slice(0,180)},worker:d.device_debug},null,2));
   }
   if(d.handoff_legacy){
     alertBox('This session link predates the upgrade, so tasks are credited to <b>'+esc((d.camp&&d.camp.title)||'the open contest')+'</b>. Reopen the wall from your contest page to lock it to one giveaway.','info','ℹ️');
@@ -824,6 +882,22 @@ function rotate(){
   S.tick++;
 }
 
+/* Re-read the hardware signals. Some in-app webviews only settle their UA and
+   viewport after first paint, and a QR-opened tab can rotate immediately. */
+function syncDevice(force){
+  var d=devState(),changed=d.device!==S.device||d.source!==S.devSource;
+  S.device=d.device;S.devSource=d.source;
+  paintSeg();paintChips();paintDevNote();
+  if(changed||force){
+    S.offers=[];S.lastO=0;S.dead=false;
+    if(uid&&t&&sig)loadOffers();else showQr();
+  }else{
+    if(S.offers.length){$('grid').innerHTML=S.offers.map(offerCard).join('');wireOffers();}
+    showQr();
+  }
+}
+var syncSoon=debounce(function(){syncDevice(false);},220);
+
 $('grid').addEventListener('click',function(e){
   var b=e.target.closest('button[data-url]');if(!b)return;
   var u=b.dataset.url;
@@ -841,13 +915,12 @@ each($('devSeg').querySelectorAll('button'),function(b){
   b.onclick=function(){
     var v=b.dataset.dev;
     if(v==='auto')LS.d('sd_ow_dev');else LS.s('sd_ow_dev',v);
-    paintSeg();
-    S.device=devState().device;S.offers=[];S.lastO=0;S.dead=false;
-    paintChips();loadOffers();
+    S.srvDevice=null;
+    syncDevice(true);
     toast(v==='auto'?'Device detection back on auto.':'Showing '+devLabel(v)+' tasks.','ok');
   };
 });
-$('refresh').onclick=function(){S.dead=false;S.offers=[];loadOffers();loadStatus();};
+$('refresh').onclick=function(){S.dead=false;S.offers=[];S.srvDevice=null;syncDevice(true);loadStatus();};
 
 var tb=$('top');
 function topState(){tb.classList.toggle('on',window.scrollY>420);}
@@ -865,9 +938,18 @@ function loops(){
   setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)me(false);},45000);
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState!=='visible'||S.dead)return;
-    loadStatus();loadOffers();if(S.session)me(true);
+    syncDevice(false);loadStatus();loadOffers();if(S.session)me(true);
   });
   window.addEventListener('focus',function(){if(!S.dead)loadStatus();if(S.session)me(false);});
+  window.addEventListener('resize',syncSoon);
+  window.addEventListener('orientationchange',function(){setTimeout(function(){syncDevice(false);},320);});
+  if(window.matchMedia){
+    try{
+      var mq=window.matchMedia('(pointer: coarse)');
+      if(mq.addEventListener)mq.addEventListener('change',syncSoon);
+      else if(mq.addListener)mq.addListener(syncSoon);
+    }catch(e){}
+  }
 }
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
@@ -892,8 +974,7 @@ step('session',readSession);
 step('bell',paintBell);
 step('enter',paintEnter);
 step('drawer',paintDrawer);
-step('seg',paintSeg);
-step('chips',function(){S.device=devState().device;paintChips();});
+step('device',function(){var d=devState();S.device=d.device;S.devSource=d.source;paintSeg();paintChips();});
 step('top',topState);
 step('loops',loops);
 
@@ -905,6 +986,9 @@ if(!uid||!t||!sig){
   $('ticker').textContent='Sign in on the contest page to start earning.';
 }else{
   loadOffers();loadStatus();
+  /* Second read once the webview has settled, and again after first paint. */
+  setTimeout(function(){syncDevice(false);},400);
+  window.addEventListener('load',function(){setTimeout(function(){syncDevice(false);},250);},{once:true});
 }
 camps().catch(function(){});
 if(S.session)me(true).catch(function(){});
