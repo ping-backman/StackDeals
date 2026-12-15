@@ -16,15 +16,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.2 — ONE FILE.
+   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.3 — ONE FILE.
    No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
-   v3.2: explicit per-contest join state, stub scoped to its own contest only,
-   and a My entries panel fed by /api/my-entries.
+   Pairs with worker v3.2: explicit per-contest join, verified join results,
+   stub scoped to its own contest, My entries panel from /api/my-entries.
    ========================================================================== */
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
   --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
-  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5bd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
   --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
   --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
   --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
@@ -125,7 +125,7 @@ button{cursor:pointer;background:none;border:none}
 .dout{font-size:var(--t-body);font-weight:700;color:var(--s500);text-decoration:underline}
 .dout:hover{color:var(--s900)}
 
-/* ---------- anchored panels (notifications + my entries) ---------- */
+/* ---------- anchored panels ---------- */
 .panel{position:fixed;z-index:102;width:400px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--s200);
   border-radius:12px;box-shadow:var(--shp);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.98);
   transform-origin:top right;pointer-events:none;transition:opacity .2s,transform .2s var(--ez)}
@@ -362,7 +362,7 @@ button{cursor:pointer;background:none;border:none}
   display:flex;align-items:center;justify-content:center;font-size:13px;object-fit:cover}
 .signed .g{min-width:0;flex:1 1 auto}
 .signed b{display:block;font-size:var(--t-small);font-weight:800;color:var(--s900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.signed small{display:block;font-size:var(--t-micro);color:var(--s500);font-weight:600}
+.signed small{display:block;font-size:var(--t-micro);color:var(--s500);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .g-wrap{position:relative;min-height:44px}
 .g-btn{display:flex;justify-content:center;min-height:44px}
 .g-busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.94);border-radius:999px;font-size:var(--t-small);font-weight:800;color:var(--s500)}
@@ -707,11 +707,12 @@ var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}
 
 async function api(p,o){
   var opts={},k;for(k in(o||{})){if(Object.prototype.hasOwnProperty.call(o,k))opts[k]=o[k];}
-  var ctl=null,tm=null;
-  if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort();}catch(e){}},14000);}
+  var ctl=null,tm=null,aborted=false;
+  if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){aborted=true;try{ctl.abort();}catch(e){}},14000);}
   var r;
   try{r=await fetch(API+p,opts);}
-  catch(e){if(tm)clearTimeout(tm);return{ok:false,error:'Cannot reach the server. Check your connection and try again.',_net:true};}
+  catch(e){if(tm)clearTimeout(tm);return{ok:false,_net:true,
+    error:aborted?'The server took too long to reply. Please try again.':'Cannot reach the server. Check your connection and try again.'};}
   if(tm)clearTimeout(tm);
   var tx='';try{tx=await r.text();}catch(e){}
   try{var d=JSON.parse(tx);if(d&&typeof d==='object'){d._status=r.status;return d;}return{ok:false,error:'Unexpected response ('+r.status+')',_status:r.status};}
@@ -746,7 +747,7 @@ function sanitize(html){
 }
 
 var S={campaign:null,list:[],primary:null,cover:'',live:false,offset:0,
- session:LS.g('sd_session'),view:'loading',me:null,today:null,rates:null,joined:false,
+ session:LS.g('sd_session'),view:'loading',me:null,today:null,rates:null,joined:false,joining:false,
  flags:{offerwall:true,google_auth:false},referrals:{total:0,qualified:0},unread:0,
  points:null,offersHere:0,tsId:null,auth:null,pendingCred:null,gBusy:false,
  pending:null,verifyError:null,notifs:null,entries:null,lastFetch:0,fastUntil:0,refreshing:false,
@@ -811,7 +812,7 @@ function paintPill(){
 function paintDrawer(){
   var b=$('drawerIn');if(!b)return;
   var h='';
-  h+='<button class="dl" id="dJump">Enter this giveaway<span class="n">Free</span></button>';
+  h+='<button class="dl" id="dJump">'+(S.session&&S.joined?'Back to my stub':'Enter this giveaway')+'<span class="n">Free</span></button>';
   h+='<a class="dl" href="/">Home<span class="ar">›</span></a>';
   h+='<a class="dl" href="/deals/">Hot Deals<span class="ar">›</span></a>';
   h+='<a class="dl" href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group<span class="ar">↗</span></a>';
@@ -1101,6 +1102,7 @@ function viewJoin(){
       '<label class="check"><input type="checkbox" id="joinNews"><span>Email me the best deals &amp; giveaway news. <strong>Optional</strong> — unsubscribe any time.</span></label>'+
     '</div>'+
     '<button class="btn warm full" data-act="join" id="joinBtn">Join this contest — free</button>'+
+    '<button class="btn ghost full" data-act="recheck" style="margin-top:8px">Check my status</button>'+
     '<div class="sfoot"><span class="muted">🔒 One account, separate contest balances</span><button class="link-btn" data-act="signout">Sign out</button></div>'+
     legalBlock()+'</div>';
   tick();
@@ -1338,7 +1340,8 @@ async function submitEmail(){
   var res=await api('/signup',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({email:email,rules:true,consent:!!(c&&c.checked),ref:refCode(),campaign_id:cid(),'cf-turnstile-response':token})});
   if(res&&res.ok&&res.session){
-    LS.s('sd_session',res.session);S.session=res.session;S.verifyError=null;S.celebrate=true;
+    LS.s('sd_session',res.session);S.session=res.session;S.verifyError=null;
+    S.celebrate=res.joined===true&&!/welcome back/i.test(String(res.message||''));
     await loadDashboard();return;
   }
   if(res&&res.ok){
@@ -1378,20 +1381,31 @@ async function loadDashboard(){
   setStatus(S.live,S.live?'Live giveaway':'Entries closed');
 }
 async function refresh(){
-  if(!S.session||S.view!=='dashboard'||S.refreshing)return;
+  if(!S.session||S.refreshing)return;
+  if(S.view!=='dashboard'&&S.view!=='join')return;
   S.refreshing=true;
-  var prev=bal();
+  var prev=bal(),wasJoined=S.joined,wasView=S.view;
   var res=await api('/me?session='+encodeURIComponent(S.session)+'&campaign_id='+encodeURIComponent(cid()));
   S.refreshing=false;
   if(!res||!res.ok||!res.me){if(res&&res._net)return;signOut(false);return;}
   applyMe(res);
-  if(S.live&&!S.joined){S.view='join';renderEntry();return;}
+  if(S.live&&!S.joined){
+    if(wasView!=='join'){S.view='join';renderEntry();}
+    return;
+  }
+  if(wasView==='join'){
+    S.view='dashboard';S.celebrate=!wasJoined;renderEntry();
+    paintBell();paintPill();paintDrawer();badge(S.unread);
+    setStatus(S.live,S.live?'Live giveaway':'Entries closed');
+    if(S.epanel)loadEntries();
+    return;
+  }
   patch(prev);badge(S.unread);
   if(S.epanel)loadEntries();
 }
 function signOut(notify){
   LS.d('sd_session');
-  S.session=null;S.me=null;S.today=null;S.notifs=null;S.entries=null;S.points=null;S.offersHere=0;S.unread=0;S.auth=null;S.joined=false;
+  S.session=null;S.me=null;S.today=null;S.notifs=null;S.entries=null;S.points=null;S.offersHere=0;S.unread=0;S.auth=null;S.joined=false;S.joining=false;
   badge(0);closePanel();closeEntries();
   try{if(window.google&&window.google.accounts&&window.google.accounts.id)window.google.accounts.id.disableAutoSelect();}catch(e){}
   S.view=S.live?'signup':'closed';renderEntry();
@@ -1402,23 +1416,34 @@ function signOut(notify){
 
 /* ---------- actions ---------- */
 async function doJoin(btn){
-  if(!btn)return;
+  if(!btn||S.joining)return;
   var r=q('#joinRules'),c=q('#joinNews');
   if(!r||!r.checked){
     setMsg('Please accept the Official Rules and Privacy Policy to join this contest.','warn');
     try{r.focus();}catch(e){}
     return;
   }
+  var label=btn.textContent;
+  S.joining=true;
   btn.disabled=true;btn.innerHTML='<span class="spin sm light"></span>';clearMsg();
   var res=await api('/join',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({session:S.session,campaign_id:cid(),rules:true,consent:!!(c&&c.checked),ref:refCode()})});
-  if(res&&res.ok){
-    S.points=n(res.campaign_points);S.joined=true;S.celebrate=true;S.entries=null;
+  S.joining=false;
+  if(res&&res.ok&&res.joined===true&&(!res.campaign_id||res.campaign_id===cid())){
+    S.points=n(res.campaign_points);S.joined=true;S.entries=null;
+    S.celebrate=res.newly_joined!==false;
     await loadDashboard();
-    toast('You\'re in this contest!','ok');
+    if(S.view==='dashboard')toast(res.newly_joined===false?'Welcome back to this contest.':'You\'re in this contest!','ok');
     return;
   }
-  btn.disabled=false;btn.textContent='Join this contest — free';
+  btn.disabled=false;btn.textContent=label;
+  if(res&&res.ok){
+    setMsg('That contest could not be joined. Tap "Check my status" below, or reload the page.','err');
+    return;
+  }
+  var st=n(res&&res._status);
+  if(st===401){setMsg('Your session expired. Sign out and sign in again to join this contest.','err');return;}
+  if(st===429){setMsg((res&&res.error)||'Too many attempts. Please wait a few minutes and try again.','err');return;}
   setMsg((res&&res.error)||'Could not join right now. Please try again.','err');
 }
 async function doCheckin(btn){
@@ -1648,16 +1673,20 @@ async function boot(){
   if(!S.loops){
     S.loops=true;
     S.poll=setInterval(function(){
-      if(S.view!=='dashboard'||document.visibilityState==='hidden')return;
+      if(document.visibilityState==='hidden'||!S.session)return;
       var now=Date.now(),fast=now<S.fastUntil;
-      if(fast?(now-S.lastFetch>=8000):(now-S.lastFetch>=45000))refresh();
+      if(S.view==='dashboard'){
+        if(fast?(now-S.lastFetch>=8000):(now-S.lastFetch>=45000))refresh();
+      }else if(S.view==='join'){
+        if(now-S.lastFetch>=30000)refresh();
+      }
     },4000);
     document.addEventListener('visibilitychange',function(){
       if(document.visibilityState!=='visible')return;
-      if(S.session&&S.view==='dashboard')refresh();
+      if(S.session&&(S.view==='dashboard'||S.view==='join'))refresh();
       if(S.epanel)loadEntries();
     });
-    window.addEventListener('focus',function(){if(S.session&&S.view==='dashboard')refresh();});
+    window.addEventListener('focus',function(){if(S.session&&(S.view==='dashboard'||S.view==='join'))refresh();});
     document.addEventListener('keydown',function(e){
       if(e.key!=='Escape')return;
       if(S.sheet){closeSheet();return;}
