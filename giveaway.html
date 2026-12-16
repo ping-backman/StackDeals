@@ -16,9 +16,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.4 — ONE FILE.
+   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.5 — ONE FILE.
    No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
-   v3.4: wall card "Go to my tasks" opens bonus page via /api/offerwall-link.
+   Pairs with worker v3.2: explicit per-contest join, verified join results,
+   stub scoped to its own contest, My entries panel from /api/my-entries.
    ========================================================================== */
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
@@ -568,7 +569,7 @@ button{cursor:pointer;background:none;border:none}
       <div class="card prize reveal" id="prize">
         <h2><span class="ic">🎁</span>Grand prize</h2>
         <p class="prize-n" id="pName">Prize</p>
-        <p class="prize-note"><b id="pWinners">1</b> winner(s) drawn by transparent weighted random selection. More entries boost your chances — never guarantee a win.</p>
+        <p class="prize-note"><b id="pWinners">1</b> winner(s) drawn by transparent weighted random selection. More entries improve your odds — never guarantee a win.</p>
         <div class="serial"><span id="pSerial">SD-0000</span><div class="barcode"></div></div>
       </div>
 
@@ -814,7 +815,7 @@ function paintDrawer(){
   var h='';
   h+='<button class="dl" id="dJump">'+(S.session&&S.joined?'Back to my stub':'Enter this giveaway')+'<span class="n">Free</span></button>';
   h+='<a class="dl" href="/">Home<span class="ar">›</span></a>';
-  h+='<a class="dl" href="/deals/">Hot Deals<span class="ar">›</span></a>';
+  h+='<a class="dl" href="/deals/">Amazon Deals<span class="ar">›</span></a>';
   h+='<a class="dl" href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group<span class="ar">↗</span></a>';
   h+='<a class="dl" href="/bonus/">Bonus Tasks<span class="ar">›</span></a>';
   h+='<a class="dl" href="/deals/tips.html">Deal Tips<span class="ar">›</span></a>';
@@ -913,7 +914,6 @@ async function markAll(quiet){
   if(!quiet)toast('All caught up','ok');
 }
 function closePanel(){
-  closeEntries();
   if(!S.panel)return;
   $('panel').classList.remove('on');$('pScrim').classList.remove('on');S.panel=false;
   $('bell').classList.remove('on');lock();
@@ -1028,7 +1028,9 @@ function tick(){
     hide('cd');show('cdShut');
     if(stub)stub.textContent='Draw closed';
     if(bs)bs.textContent='Entries closed';
+    S.live=false;
     setStatus(false,'Entries closed');
+    if(S.view!=='closed'){S.view='closed';renderEntry();}
     if(S.clock){clearInterval(S.clock);S.clock=null;}
     return;
   }
@@ -1406,7 +1408,8 @@ async function refresh(){
 }
 function signOut(notify){
   LS.d('sd_session');
-  S.session=null;S.me=null;S.today=null;S.notifs=null;S.entries=null;S.points=null;S.offersHere=0;S.unread=0;S.auth=null;S.joined=false;S.joining=false;
+  S.session=null;S.me=null;S.today=null;S.notifs=null;S.entries=null;S.points=null;S.offersHere=0;
+  S.unread=0;S.auth=null;S.rates=null;S.joined=false;S.joining=false;
   badge(0);closePanel();closeEntries();
   try{if(window.google&&window.google.accounts&&window.google.accounts.id)window.google.accounts.id.disableAutoSelect();}catch(e){}
   S.view=S.live?'signup':'closed';renderEntry();
@@ -1471,11 +1474,13 @@ async function doCheckin(btn){
 }
 /**
  * Opens the bonus tasks page for the current contest.
- * Accepts any button element — used by both the stub's "Earn entries" and
- * the wall card's "Go to my tasks". Re-enables the calling button on completion.
+ * Shared by the stub's "Earn entries" and the wall card's "Go to my tasks".
+ * Signed-out visitors are routed to the entry stub instead of hitting a 401.
+ * Re-enables whichever button was passed in.
  */
 async function doWall(btn){
   if(!btn)return;
+  if(!S.session){focusEntry();return;}
   var label=btn.textContent;
   btn.disabled=true;btn.textContent='Opening…';
   var res=await api('/offerwall-link?session='+encodeURIComponent(S.session)+'&campaign_id='+encodeURIComponent(cid()));
