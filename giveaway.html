@@ -16,15 +16,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.3 — ONE FILE.
+   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.4 — ONE FILE.
    No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
-   Pairs with worker v3.2: explicit per-contest join, verified join results,
-   stub scoped to its own contest, My entries panel from /api/my-entries.
+   v3.4: wall card "Go to my tasks" opens bonus page via /api/offerwall-link.
    ========================================================================== */
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
   --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
-  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5bd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
   --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
   --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
   --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
@@ -914,6 +913,7 @@ async function markAll(quiet){
   if(!quiet)toast('All caught up','ok');
 }
 function closePanel(){
+  closeEntries();
   if(!S.panel)return;
   $('panel').classList.remove('on');$('pScrim').classList.remove('on');S.panel=false;
   $('bell').classList.remove('on');lock();
@@ -1469,6 +1469,11 @@ async function doCheckin(btn){
     if(/join this contest first/i.test(msg)){S.joined=false;S.view='join';renderEntry();}
   }
 }
+/**
+ * Opens the bonus tasks page for the current contest.
+ * Accepts any button element — used by both the stub's "Earn entries" and
+ * the wall card's "Go to my tasks". Re-enables the calling button on completion.
+ */
 async function doWall(btn){
   if(!btn)return;
   var label=btn.textContent;
@@ -1477,15 +1482,14 @@ async function doWall(btn){
   if(res&&res.ok&&res.url&&isHttp(res.url)){
     var w=window.open(res.url,'_blank','noopener');
     S.fastUntil=Date.now()+180000;S.lastFetch=0;
-    toast(w?'Complete a task — your entries update here automatically.':'Allow pop-ups, then tap Earn entries again.',w?'ok':'err',4200);
+    toast(w?'Complete a task — your entries update here automatically.':'Allow pop-ups, then tap the button again.',w?'ok':'err',4200);
   }else{
     var m=String((res&&res.error)||'Could not open the bonus wall. Try again.');
     toast(m,'err');
     if(/paused/i.test(m)){S.flags.offerwall=false;patch(bal());}
     if(/join this contest first/i.test(m)){S.joined=false;S.view='join';renderEntry();}
   }
-  var live=q('#wallBtn');
-  if(live){live.disabled=false;live.textContent=label;}
+  btn.disabled=false;btn.textContent=label;
 }
 async function doShare(){
   var me=S.me||{},r=R();
@@ -1555,7 +1559,7 @@ function renderWallCard(on){
   $('wallSlot').innerHTML='<div class="card wall-card reveal"><h2><span class="ic">⚡</span>Bonus tasks</h2>'+
     '<p>Short tasks, usually 60–90 seconds, matched to your device. They credit automatically to <b>this contest</b> and your entry count updates in the stub without a refresh. Exact values and your remaining daily allowance are shown there.</p>'+
     '<button class="btn warm" id="wallJump">Go to my tasks →</button></div>';
-  var b=$('wallJump');if(b)b.onclick=focusEntry;
+  var b=$('wallJump');if(b)b.onclick=function(){doWall(b);};
 }
 function notice(kind,html){
   $('noticeSlot').innerHTML='<div class="notice '+kind+'"><span class="ic">'+(kind==='closed'?'⛔':kind==='info'?'ℹ️':'⚠️')+'</span><div>'+html+'</div></div>';
