@@ -11,12 +11,12 @@
 <style>
 /* ==========================================================================
    STACKDEALS BONUS TASKS — ONE FILE. No external CSS/JS. No CDN. No webfont.
-   Chrome identical to Deals + Home. Card geometry shared with the Deals hub.
+   Chrome identical to Deals + Home + Giveaway. Card geometry shared.
    ========================================================================== */
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
   --s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
-  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5bd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
+  --b50:#eff6ff;--b100:#dbeafe;--b200:#bfdbfe;--b300:#93c5fd;--b500:#3b82f6;--b600:#2563eb;--b700:#1d4ed8;--b800:#1e40af;
   --a50:#fffbeb;--a100:#fef3c7;--a200:#fde68a;--a300:#fcd34d;--a400:#fbbf24;--a500:#f59e0b;--a700:#b45309;--a800:#92400e;
   --e50:#ecfdf5;--e200:#a7f3d0;--e600:#059669;--e700:#047857;--e800:#065f46;
   --g50:#f0fdf4;--g200:#bbf7d0;--g600:#16a34a;--g800:#166534;
@@ -333,6 +333,8 @@ button{cursor:pointer;background:none;border:none}
   .seg button{padding:6px 10px}
   .foot{padding:24px 14px}
   .top{right:14px;bottom:14px;width:41px;height:41px}
+  .ebot{flex-wrap:wrap}
+  .ebot .btn{flex:1 1 100%}
 }
 @media(max-width:400px){
   .nav-in{padding:0 10px;gap:6px}
@@ -385,7 +387,7 @@ button{cursor:pointer;background:none;border:none}
   <section class="band" id="band">
     <span class="band-k"><i></i> Optional · never required to enter</span>
     <h1>Earn bonus entries. Boost your chances to win!</h1>
-    <p>Short tasks matched to your device. Entries credit automatically to your giveaway entries balance.</p>
+    <p>Short tasks matched to your device. Entries credit automatically to your giveaway entries balance, for verified and valid task completions only. Invalid, misleading, or incomplete task completions will have the corresponding entries deducted.</p>
     <div class="band-chips">
       <span class="bchip">🎟️ This contest: <b id="cPts">…</b></span>
       <span class="bchip">⚡ Left today: <b id="cLeft">…</b></span>
@@ -431,14 +433,14 @@ button{cursor:pointer;background:none;border:none}
       <a href="/giveaway.html">Giveaways</a>
       <a href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group</a>
       <a href="/bonus/">Bonus Tasks</a>
-      <a href="/deals/tips.html">Deal Tips</a>
+      <a href="/deals/tips.html">Deal Hunting Tips</a>
       <a href="/contest-rules.html">Official Rules</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact Us</a>
     </nav>
-    <p class="fnote">Tasks are optional and never required to enter the giveaway. Free entry routes are always available. No purchase necessary. Void where prohibited. Completing a task means you accept that network's terms. Entries credited for verified and valid task completions only. Invalid, misleading, or incomplete task completions will have the corresponding entries deducted</p>
-    </div>
+    <p class="fnote">Tasks are optional and never required to enter the giveaway. Free entry routes are always available. No purchase necessary. Void where prohibited. Completing a task means you accept that network's terms.</p>
+  </div>
 </footer>
 
 <button class="top" id="top" aria-label="Back to top">
@@ -499,7 +501,9 @@ var FROM_QR=P.get('qr')==='1';
 
 var NT={offer_credit:{i:'⚡',c:'amber'},referral_offer:{i:'🎉',c:'green'},referral_verify:{i:'🤝',c:'green'},
  winner:{i:'🏆',c:'amber'},welcome:{i:'🎟️',c:'blue'},countdown:{i:'⏳',c:'rose'},
- streak_reminder:{i:'🔥',c:'amber'},reward_unlocked:{i:'🎁',c:'violet'},signin:{i:'👋',c:'blue'}};
+ streak_reminder:{i:'🔥',c:'amber'},reward_unlocked:{i:'🎁',c:'violet'},signin:{i:'👋',c:'blue'},
+ checkin_reminder:{i:'✅',c:'green'},contest_opening:{i:'🎟️',c:'blue'},contest_closing:{i:'⏳',c:'rose'},
+ claim_reminder:{i:'🏆',c:'amber'},deal_alert:{i:'🔥',c:'amber'},broadcast:{i:'📣',c:'blue'},system:{i:'ℹ️',c:'blue'}};
 var BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
 var TICKET='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 5v14"/></svg>';
 
@@ -509,10 +513,11 @@ function n(v){var x=Number(v);return isFinite(x)?x:0;}
 function fmt(v){return n(v).toLocaleString();}
 function http(u){return /^https?:\/\//i.test(String(u||''));}
 function img(u){return http(u)?String(u):'';}
+function safeLink(u){var s=String(u==null?'':u).trim();return http(s)?s:(/^\/[^/]/.test(s)||s==='/'?s:'');}
 function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function leftText(ts){var l=n(ts)-(Math.floor(Date.now()/1000)+n(S.offset));if(l<=0)return'closed';var d=Math.floor(l/86400);if(d>=1)return d+'d left';var h=Math.floor(l/3600);return h>=1?h+'h left':Math.max(1,Math.floor(l/60))+'m left';}
 function each(l,f){Array.prototype.forEach.call(l||[],f);}
 function debounce(f,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){f.apply(c,a);},ms);};}
-function leftText(ts){var l=n(ts)-Math.floor(Date.now()/1000);if(l<=0)return'closed';var d=Math.floor(l/86400);if(d>=1)return d+'d left';var h=Math.floor(l/3600);return h>=1?h+'h left':Math.max(1,Math.floor(l/60))+'m left';}
 var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
 
 async function jf(url,o){
@@ -521,12 +526,12 @@ async function jf(url,o){
   if(typeof AbortController!=='undefined'){ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){aborted=true;try{ctl.abort();}catch(e){}},TIMEOUT);}
   var r;
   try{r=await fetch(url,opts);}
-  catch(e){if(tm)clearTimeout(tm);var ab=ctl&&ctl.signal&&ctl.signal.aborted;
-    return{ok:false,error:ab?'The server took too long to respond.':'Cannot reach the server. Check your connection.',_net:true};}
+  catch(e){if(tm)clearTimeout(tm);
+    return{ok:false,error:aborted?'The server took too long to respond. Please try again.':'Cannot reach the server. Check your connection.',_net:true};}
   if(tm)clearTimeout(tm);
   var tx='';try{tx=await r.text();}catch(e){}
-  try{var d=JSON.parse(tx);if(d&&typeof d==='object')return d;return{ok:false,error:'Unexpected response ('+r.status+')'};}
-  catch(e){return{ok:false,error:'Server error ('+r.status+')'};}
+  try{var d=JSON.parse(tx);if(d&&typeof d==='object'){d._status=r.status;return d;}return{ok:false,error:'Unexpected response ('+r.status+')',_status:r.status};}
+  catch(e){return{ok:false,error:'Server error ('+r.status+')',_status:r.status};}
 }
 
 /* ======================================================================
@@ -588,7 +593,7 @@ function qs(){
 function owApi(p){return jf(OW+p+(p.indexOf('?')>=0?'&':'?')+qs());}
 function mApi(p,o){return jf(MAIN+p,o);}
 
-var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,camp:null,
+var S={session:null,me:null,unread:0,pts:null,camps:[],primary:null,camp:null,offset:0,
  device:'desktop',devSource:'auto',srvDevice:null,cap:10,done:0,offers:[],notifs:null,entries:null,
  loadO:false,loadS:false,loadN:false,loadE:false,loadMe:false,lastO:0,lastS:0,lastMe:0,fastUntil:0,
  ticker:[],tick:0,dead:false,drawer:false,panel:false,epanel:false,sheet:false,focus:null,title:document.title};
@@ -669,13 +674,7 @@ function paintBell(){var b=$('bell');if(b)b.innerHTML=BELL+(S.unread>0?'<span cl
 function paintPill(){
   var p=$('entryPill');if(!p)return;
   if(S.session&&S.me){p.innerHTML=TICKET+'<span>My entries</span>';p.setAttribute('aria-label','My entries across live contests');}
-  else{p.innerHTML='<span class="gift">🎁</span><span>Enter Free</span>';p.setAttribute('aria-label','Enter this giveaway free');}
-}
-function paintEnter(){
-  var p=$('enter');if(!p)return;
-  var val=S.pts!=null?S.pts:(S.me?n(S.me.points):null);
-  p.innerHTML=val!=null?'<span class="gift">🎟️</span> <b>'+fmt(val)+'</b>':'<span class="gift">🎁</span> Enter Free';
-  p.href=backUrl();
+  else{p.innerHTML='<span class="gift">🎁</span><span>Enter Free</span>';p.setAttribute('aria-label','Enter a giveaway free');}
 }
 async function me(force){
   if(!S.session||S.loadMe)return;
@@ -684,27 +683,34 @@ async function me(force){
   var r=await mApi('/me?session='+encodeURIComponent(S.session)+(cid?'&campaign_id='+encodeURIComponent(cid):''));
   S.loadMe=false;S.lastMe=Date.now();
   if(r&&r._net)return;
-  if(!r||!r.ok||!r.me){LS.d('sd_session');S.session=null;S.me=null;S.unread=0;badge(0);closePanel();closeEntries();paintBell();paintPill();paintEnter();paintDrawer();return;}
+  if(!r||!r.ok||!r.me){LS.d('sd_session');S.session=null;S.me=null;S.unread=0;S.entries=null;badge(0);closePanel();closeEntries();paintBell();paintPill();paintDrawer();return;}
   S.me=r.me;S.unread=n(r.unread_notifications);
   if(S.pts==null)S.pts=r.campaign_points!=null?n(r.campaign_points):n(r.me.points);
-  badge(S.unread);paintBell();paintPill();paintEnter();paintDrawer();
+  badge(S.unread);paintBell();paintPill();paintDrawer();paintChips();
+  if(S.epanel)loadEntries();
 }
 async function camps(){
   var r=await mApi('/campaigns');
-  if(r&&r.ok&&Array.isArray(r.campaigns)){S.camps=r.campaigns;S.primary=r.campaigns[0]||null;}
-  paintDrawer();paintEnter();
+  if(r&&r.ok&&Array.isArray(r.campaigns)){
+    S.camps=r.campaigns;S.primary=r.campaigns[0]||null;
+    if(n(r.now))S.offset=n(r.now)-Math.floor(Date.now()/1000);
+  }
+  paintDrawer();paintPill();
+  if(S.epanel)loadEntries();
 }
 function paintDrawer(){
   var b=$('drawerIn');if(!b)return;
   var h='';
+  h+='<a class="dl" href="/">Home<span class="ar">›</span></a>';
   h+='<a class="dl" href="/deals/">Amazon Deals<span class="ar">›</span></a>';
   h+='<a class="dl" href="/giveaway.html">Giveaways<span class="ar">›</span></a>';
   h+='<a class="dl" href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group<span class="ar">↗</span></a>';
   h+='<a class="dl" href="/bonus/">Bonus Tasks<span class="ar">›</span></a>';
   h+='<a class="dl" href="/deals/tips.html">Deal Tips<span class="ar">›</span></a>';
   h+='<a class="dl" href="/contest-rules.html">Rules<span class="ar">›</span></a>';
-  h+='<div class="dh">More from StackDeals</div>';
+  h+='<div class="dh">This contest</div>';
   h+='<a class="dl" href="'+esc(backUrl())+'">Back to my contest<span class="ar">›</span></a>';
+  h+='<div class="dh">More from StackDeals</div>';
   h+='<a class="dl" href="/deals/tips.html">Deal Shopping Tips<span class="ar">›</span></a>';
   h+='<a class="dl" href="/contact.html">Contact Support<span class="ar">›</span></a>';
   h+='<a class="dl" href="/privacy.html">Privacy Policy<span class="ar">›</span></a>';
@@ -713,13 +719,13 @@ function paintDrawer(){
     h+='<div class="dh">Your account</div>';
     h+='<button class="dl" id="dEntries">My entries<span class="ar">›</span></button>';
     h+='<button class="dl" id="dIn">Notifications<span class="n">'+(S.unread>0?S.unread+' new':'All read')+'</span></button>';
-    h+='<a class="dl" href="'+esc(backUrl())+'">My entries<span class="n">'+fmt(S.pts!=null?S.pts:0)+'</span></a>';
+    h+='<a class="dl" href="'+esc(backUrl())+'">This contest balance<span class="n">'+fmt(S.pts!=null?S.pts:0)+'</span></a>';
     h+='<div class="dfoot"><button class="dout" id="dOut">Sign out</button></div>';
   }
   b.innerHTML=h;
   var en=$('dEntries');if(en)en.onclick=function(){setDrawer(false);setTimeout(openEntries,200);};
   var i=$('dIn');if(i)i.onclick=function(){setDrawer(false);setTimeout(openPanel,200);};
-  var o=$('dOut');if(o)o.onclick=function(){setDrawer(false);LS.d('sd_session');S.session=null;S.me=null;S.unread=0;badge(0);closePanel();closeEntries();paintBell();paintPill();paintEnter();paintDrawer();toast('Signed out.','ok');};
+  var o=$('dOut');if(o)o.onclick=function(){setDrawer(false);LS.d('sd_session');S.session=null;S.me=null;S.unread=0;S.entries=null;badge(0);closePanel();closeEntries();paintBell();paintPill();paintDrawer();toast('Signed out.','ok');};
   each(b.querySelectorAll('a'),function(a){a.onclick=function(){setDrawer(false);};});
 }
 function setDrawer(o){
@@ -806,16 +812,10 @@ $('pB').addEventListener('click',function(e){
   if(/^https?:\/\//i.test(link))window.open(link,'_blank','noopener');
   else location.href=link;
 });
-function safeLink(u){
-  var s=String(u==null?'':u).trim();
-  if(/^https?:\/\//i.test(s))return s;
-  if(/^\/[^/]/.test(s)||s==='/')return s;
-  return '';
-}
 
 /* ---------------- my entries panel ---------------- */
 async function openEntries(){
-  if(!S.session){location.href='/giveaway.html';return;}
+  if(!S.session){location.href=backUrl();return;}
   closePanel();
   placeAnchored($('ePanel'),$('entryPill'));
   S.epanel=true;$('ePanel').classList.add('on');
@@ -834,6 +834,7 @@ async function loadEntries(){
     $('eB').innerHTML='<div class="pempty"><span class="big">📡</span><h4>Could not load</h4><p>'+esc((r&&r.error)||'Check your connection.')+'</p></div>';
     return;
   }
+  if(n(r.now))S.offset=n(r.now)-Math.floor(Date.now()/1000);
   S.entries=r.contests||[];
   paintEntries();
 }
@@ -863,7 +864,7 @@ function closeEntries(){
 }
 $('entryPill').onclick=function(e){
   e.stopPropagation();
-  if(!S.session){location.href='/giveaway.html';return;}
+  if(!S.session){location.href=backUrl();return;}
   if(S.epanel)closeEntries();else openEntries();
 };
 $('eX').onclick=closeEntries;$('eScrim').onclick=closeEntries;
@@ -889,7 +890,7 @@ function paintChips(){
   $('cLeft').textContent=Math.max(0,n(S.cap)-n(S.done))+' of '+n(S.cap);
   $('cDev').textContent=devLabel(S.device)+(S.devSource==='manual'?' (set)':'');
   if(S.camp){$('cCamp').textContent=S.camp.title;$('cCampWrap').classList.remove('hide');}
-  var bl=$('backLink'); if(bl) bl.href=backUrl();
+  var bl=$('backLink');if(bl)bl.href=backUrl();
 }
 function paintSeg(){
   var ov=LS.g('sd_ow_dev'),act=(ov&&DEVICES.indexOf(ov)>=0)?ov:'auto';
@@ -956,7 +957,7 @@ async function loadOffers(){
     return;
   }
   S.srvDevice=(d.device&&DEVICES.indexOf(d.device)>=0)?d.device:null;
-  if(d.campaign){S.camp=d.campaign;paintEnter();paintDrawer();}
+  if(d.campaign){S.camp=d.campaign;paintDrawer();}
   if(d.daily_cap!=null)S.cap=n(d.daily_cap);
   if(d.offers_today!=null)S.done=n(d.offers_today);
   paintChips();paintDevNote();
@@ -1005,15 +1006,16 @@ async function loadStatus(){
   var d=await owApi('/api/status');
   S.loadS=false;S.lastS=Date.now();
   if(!d||d.handoff_invalid)return;
-  if(d.campaign&&!S.camp){S.camp=d.campaign;paintEnter();paintDrawer();}
+  if(d.campaign&&!S.camp){S.camp=d.campaign;paintDrawer();}
   var prev=S.pts;
   var val=d.campaign_points!=null?n(d.campaign_points):(d.user_points!=null?n(d.user_points):null);
   if(val!=null){
-    S.pts=val;paintChips();paintEnter();paintDrawer();
+    S.pts=val;paintChips();paintDrawer();
     if(prev!=null&&val>prev){
       toast('+'+fmt(val-prev)+' entries confirmed 🎉','gold');
       var b=$('bell');if(b){b.classList.add('ring');setTimeout(function(){b.classList.remove('ring');},760);}
       if(S.session)me(true);
+      if(S.epanel)loadEntries();
     }
   }
   if(d.recent_activity&&d.recent_activity.length){
@@ -1084,8 +1086,9 @@ function loops(){
   setInterval(rotate,5000);
   setInterval(function(){if(document.visibilityState!=='hidden'&&S.session)me(false);},45000);
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState!=='visible'||S.dead)return;
-    syncDevice(false);loadStatus();loadOffers();if(S.session)me(true);
+    if(document.visibilityState!=='visible')return;
+    if(!S.dead){syncDevice(false);loadStatus();loadOffers();}
+    if(S.session)me(true);
     if(S.epanel)loadEntries();
   });
   window.addEventListener('focus',function(){if(!S.dead)loadStatus();if(S.session)me(false);});
@@ -1127,7 +1130,6 @@ step('qr-handoff',applyQrHandoff);
 step('session',readSession);
 step('bell',paintBell);
 step('pill',paintPill);
-step('enter',paintEnter);
 step('drawer',paintDrawer);
 step('device',function(){var d=devState();S.device=d.device;S.devSource=d.source;paintSeg();paintChips();});
 step('top',topState);
