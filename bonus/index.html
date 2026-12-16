@@ -343,9 +343,11 @@ button{cursor:pointer;background:none;border:none}
       <span class="word">Stack<i>Deals</i> <em>Bonus Tasks</em></span>
     </a>
     <nav class="links">
+      <a href="/" class="on">Home</a>
       <a href="/deals/">Hot Deals</a>
       <a href="/giveaway.html">Giveaways</a>
-      <a href="/bonus/" class="on">Bonus Tasks</a>
+      <a href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group</a>
+      <a href="/bonus/">Bonus Tasks</a>
       <a href="/deals/tips.html">Deal Tips</a>
       <a href="/contest-rules.html">Rules</a>
     </nav>
@@ -364,8 +366,9 @@ button{cursor:pointer;background:none;border:none}
 
   <section class="band" id="band">
     <span class="band-k"><i></i> Optional · never required to enter</span>
-    <h1>Stack bonus entries</h1>
-    <p>Short tasks matched to your device. Entries credit automatically to your giveaway balance — no codes to paste, nothing to claim.</p>
+    <h1>Earn bonus entries. Boost your chances to win!</h1>
+    <p>Short tasks matched to your device. Entries credit automatically to your giveaway entries balance.</p>
+    <p>Entries credit for verified and valid task completions only. Invalid, misleading, or incomplete task completions will have the corresponding entries deducted.</p>
     <div class="band-chips">
       <span class="bchip">🎟️ This contest: <b id="cPts">…</b></span>
       <span class="bchip">⚡ Left today: <b id="cLeft">…</b></span>
@@ -383,6 +386,7 @@ button{cursor:pointer;background:none;border:none}
       <button data-dev="desktop">Desktop</button>
     </div>
     <span class="tb-sp"></span>
+    <a class="btn ghost sm" id="backLink" href="/giveaway.html">← Back to giveaway</a>
     <button class="btn ghost sm" id="refresh">↻ Refresh tasks</button>
   </div>
 
@@ -392,7 +396,7 @@ button{cursor:pointer;background:none;border:none}
   <div class="grid" id="grid"></div>
 
   <section class="qr hide" id="qr">
-    <h2>📱 Want mobile app-install bonuses too?</h2>
+    <h2>📱 Want mobile tasks instead?</h2>
     <p>Scan this with your iPhone or Android to unlock mobile-only tasks on the same giveaway account. Entries from both devices stack into one balance.</p>
     <img id="qrImg" width="176" height="176" alt="QR code to open these bonus tasks on your phone">
   </section>
@@ -405,9 +409,16 @@ button{cursor:pointer;background:none;border:none}
 <footer class="foot">
   <div class="foot-in">
     <nav class="fnav">
-      <a href="/">Home</a><a href="/deals/">Hot Deals</a><a href="/giveaway.html">Giveaways</a>
-      <a href="/deals/tips.html">Deal Hunting Tips</a><a href="/contest-rules.html">Official Rules</a>
-      <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/deals/">Hot Deals</a>
+      <a href="/giveaway.html">Giveaways</a>
+      <a href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group</a>
+      <a href="/bonus/">Bonus Tasks</a>
+      <a href="/deals/tips.html">Deal Hunting Tips</a>
+      <a href="/contest-rules.html">Official Rules</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/contact.html">Contact Us</a>
     </nav>
     <p class="fnote">Tasks are optional and never required to enter the giveaway. Free entry routes are always available. No purchase necessary. Void where prohibited. Completing a task means you accept that network's terms.</p>
   </div>
@@ -748,6 +759,7 @@ function paintChips(){
   $('cLeft').textContent=Math.max(0,n(S.cap)-n(S.done))+' of '+n(S.cap);
   $('cDev').textContent=devLabel(S.device)+(S.devSource==='manual'?' (set)':'');
   if(S.camp){$('cCamp').textContent=S.camp.title;$('cCampWrap').classList.remove('hide');}
+  var bl=$('backLink'); if(bl) bl.href=backUrl(); 
 }
 function paintSeg(){
   var ov=LS.g('sd_ow_dev'),act=(ov&&DEVICES.indexOf(ov)>=0)?ov:'auto';
