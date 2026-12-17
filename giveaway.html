@@ -754,7 +754,7 @@ var S={campaign:null,list:[],primary:null,cover:'',live:false,offset:0,
  pending:null,verifyError:null,notifs:null,entries:null,lastFetch:0,fastUntil:0,refreshing:false,
  celebrate:false,clock:null,poll:null,loops:false,entryVisible:false,
  drawer:false,panel:false,epanel:false,sheet:false,focus:null,title:document.title,loadN:false,loadE:false,entryIO:null};
-var DEF={checkin:5,signup:1,referral_verify:10,referral_offer:90,streak_bonus:50,streak_days:3};
+var DEF={checkin:5,signup:1,referral_verify:10,referral_offer:90,streak_bonus:100,streak_days:3};
 function R(){return S.rates||DEF;}
 function cid(){return S.campaign?S.campaign.id:(requestedId||'');}
 function refCode(){return P.get('ref')||LS.g('sd_ref')||'';}
@@ -1156,7 +1156,7 @@ function viewDashboard(){
     '<p class="muted" style="margin-bottom:8px">+'+n(r.referral_verify)+' entries when a friend joins this contest · +'+n(r.referral_offer)+' more when they finish their first task.</p>'+
     '<div class="ref"><input type="text" id="refLink" value="'+esc(url)+'" readonly aria-label="Your referral link">'+
     '<button class="btn" data-act="copy">Copy</button><button class="btn ghost" data-act="share">Share</button></div>'+
-    '<h4>Ways to earn here</h4><div class="tasks">'+
+    '<h4>Ways to gain more entries here</h4><div class="tasks">'+
       '<div class="task"><div class="task-i"><b>Daily check-in</b><small>One per contest per day · resets 00:00 UTC</small></div>'+
       '<span id="checkinSlot" data-state="'+(today.checked_in?'done':'open')+'">'+(today.checked_in?'<span class="tag done">Claimed ✓</span>':'<button class="btn ok" data-act="checkin">+'+n(r.checkin)+'</button>')+'</span></div>'+
       '<div class="task"><div class="task-i"><b>Bonus tasks</b><small id="offersDesc">'+offersText(left,cap,on)+'</small></div><span id="wallSlot2">'+wallBtn(left,on)+'</span></div>'+
