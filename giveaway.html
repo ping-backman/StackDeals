@@ -401,6 +401,7 @@ button{cursor:pointer;background:none;border:none}
 .legal-links{display:flex;justify-content:center;gap:12px;margin-top:6px;font-size:var(--t-micro);font-weight:800}
 .legal-links a{color:var(--s500)}
 .legal-links a:hover{color:var(--b600)}
+.legal-tm{margin-top:9px;font-size:var(--t-micro);color:var(--s400);line-height:1.55;text-align:center}   
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:fall 1500ms var(--ez) forwards}
 @keyframes fall{0%{opacity:1;transform:translate3d(0,-20px,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}
@@ -419,6 +420,14 @@ button{cursor:pointer;background:none;border:none}
 .bar-t{display:block;font-size:var(--t-body);font-weight:800;line-height:1.25;color:var(--s900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-s{font-size:var(--t-meta);font-weight:600;color:var(--s500);font-variant-numeric:tabular-nums}
 .bar .btn{flex:0 0 auto;border-radius:999px}
+
+/* ---------- universal legal band ---------- */
+.legal-band{padding:0 24px 30px}
+.legal-band-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.legal-note{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px 18px;
+  box-shadow:var(--shs);font-size:var(--t-small);color:var(--s500);line-height:1.65;text-align:center}
+.legal-note strong{color:var(--s700)}
+@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}   
 
 /* ---------- toasts + top + footer ---------- */
 .toasts{position:fixed;left:50%;bottom:calc(var(--bar) + 14px);transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
@@ -614,9 +623,11 @@ button{cursor:pointer;background:none;border:none}
   </div>
 </main>
    
-<section class="sec">
+<section class="legal-band">
+  <div class="legal-band-in">
     <p class="legal-note"><strong>No Purchase Necessary to enter or win our contests. Void where prohibited. Open only to legal residents of the US, UK and CA, 18+.</strong></p>
     <p class="legal-note">All product names, logos, brands, and trademarks are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement, sponsorship or affiliation. StackDeals is an independent platform and is not affiliated with, endorsed by, or sponsored by Amazon, Facebook, or any of the brands, merchants, advertisers, affiliate networks, or prize providers whose offers or products are featured here.</p>
+  </div>
 </section>
    
 <footer class="foot">
@@ -1059,7 +1070,8 @@ function band(inner){return '<div class="sband">'+inner+'</div><div class="snotc
 function cardChip(){return '<span class="schip"><span aria-hidden="true">⏳</span><span id="cardCd">—</span></span>';}
 function legalBlock(){
   return '<div class="legal"><div class="legal-row"><span>🔒 No purchase necessary</span><em>·</em><span>Void where prohibited</span><em>·</em><span>18+ US / UK / CA</span></div>'+
-    '<div class="legal-links"><a href="/contest-rules.html" target="_blank" rel="noopener">Official Rules</a><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/contact.html" target="_blank" rel="noopener">Support</a></div></div>';
+    '<div class="legal-links"><a href="/contest-rules.html" target="_blank" rel="noopener">Official Rules</a><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/contact.html" target="_blank" rel="noopener">Support</a></div>'+
+    '<p class="legal-tm">This promotion is in no way sponsored, endorsed, administered by, or associated with Amazon, Facebook or any prize provider. All third-party trademarks, logos and brand names belong to their respective owners and are used for prize identification purposes only.</p></div>';
 }
 function renderEntry(){
   clearTs();entry.innerHTML='';
