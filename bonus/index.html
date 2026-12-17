@@ -242,6 +242,7 @@ button{cursor:pointer;background:none;border:none}
 .band-k i{width:7px;height:7px;border-radius:999px;background:#6ee7b7;box-shadow:0 0 8px #6ee7b7;flex:0 0 auto}
 .band h1{font-size:clamp(20px,4.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.14;text-shadow:0 1px 10px rgba(0,0,0,.22)}
 .band p{font-size:var(--t-body);color:rgba(255,255,255,.94);margin-top:8px;max-width:62ch;line-height:1.55}
+.band-note{font-size:var(--t-meta);color:rgba(255,255,255,.82);margin-top:7px;max-width:62ch;line-height:1.5;font-weight:600}   
 .band-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
 .bchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);
   border:1px solid rgba(255,255,255,.32);font-size:var(--t-meta);font-weight:700;backdrop-filter:blur(4px);max-width:100%}
@@ -387,7 +388,8 @@ button{cursor:pointer;background:none;border:none}
   <section class="band" id="band">
     <span class="band-k"><i></i> Optional · never required to enter</span>
     <h1>Earn bonus entries. Boost your chances to win!</h1>
-    <p>Short tasks matched to your device. Entries credit automatically to your giveaway entries balance, for verified and valid task completions only. Invalid, misleading, or incomplete task completions will have the corresponding entries deducted.</p>
+    <p>Short tasks matched to your device. Entries credit automatically to this contest's balance — nothing to paste, nothing to claim.</p>
+    <p class="band-note">Entries are credited for verified completions. Incomplete, duplicated, automated or misleading completions have their entries deducted.</p>
     <div class="band-chips">
       <span class="bchip">🎟️ This contest: <b id="cPts">…</b></span>
       <span class="bchip">⚡ Left today: <b id="cLeft">…</b></span>
@@ -439,7 +441,7 @@ button{cursor:pointer;background:none;border:none}
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact Us</a>
     </nav>
-    <p class="fnote">Tasks are optional and never required to enter the giveaway. Free entry routes are always available. No purchase necessary. Void where prohibited. Completing a task means you accept that network's terms.</p>
+    <p class="fnote">Bonus Tasks are optional and never required to enter or win the giveaway. Other entry routes are always available. No purchase necessary. Void where prohibited. Completing a task means you accept that network's terms.</p>
   </div>
 </footer>
 
@@ -969,16 +971,16 @@ async function loadOffers(){
         coarse:coarse(),platform:platformStr(),ua:(navigator.userAgent||'').slice(0,180)},worker:d.device_debug},null,2));
   }
   if(d.handoff_legacy){
-    alertBox('This session link predates the upgrade, so tasks are credited to <b>'+esc((d.camp&&d.camp.title)||'the open contest')+'</b>. Reopen the wall from your contest page to lock it to one giveaway.','info','ℹ️');
+    alertBox('This session link predates the upgrade, so tasks are credited to <b>'+esc((d.camp&&d.camp.title)||'the open contest')+'</b>. Reopen Bonus Tasks from your entry card in the contest page so we know which giveaway to credit your entries...','info','ℹ️');
   }
   if(d.handoff_invalid){
     S.dead=true;$('grid').innerHTML='';$('qr').classList.add('hide');
-    alertBox('<b>Your session link expired or is invalid.</b> Reopen the bonus wall from your <a href="'+esc(backUrl())+'">contest page</a> for a fresh link.','err','🔑');
+    alertBox('<b>Your session link expired or is invalid.</b> Reopen the Bonus Tasks from your entry card in the <a href="'+esc(backUrl())+'">contest page</a> for a fresh link.','err','🔑');
     return;
   }
   if(d.paused){
     $('grid').innerHTML='';$('qr').classList.add('hide');
-    alertBox('<b>Bonus tasks are temporarily paused.</b> Your entries are safe — check back soon.','warn','⏸');
+    alertBox('<b>Bonus Tasks are temporarily paused.</b> Your entries are safe — check back soon.','warn','⏸');
     return;
   }
   if(d.blocked){
@@ -1138,9 +1140,9 @@ step('loops',loops);
 if(!uid||!t||!sig){
   S.dead=true;
   $('grid').innerHTML='';
-  alertBox('<b>No session found.</b> Open the bonus wall from your contest page so it links to your account. <a href="/giveaway.html">Go to my giveaway →</a>','err','🔑');
+  alertBox('<b>No session found.</b> Open the Bonus Tasks page from your entry card in the contest page so it links to your account. <a href="/giveaway.html">Go to my giveaway →</a>','err','🔑');
   $('cPts').textContent='0';$('cLeft').textContent='0';
-  $('ticker').textContent='Sign in on the contest page to start earning.';
+  $('ticker').textContent='Sign in on the contest page to start earning more entries.';
 }else{
   loadOffers();loadStatus();
   setTimeout(function(){syncDevice(false);},400);
