@@ -16,10 +16,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   STACKDEALS · GIVEAWAY + ENTRY STUB — v3.5 — ONE FILE.
+   STACKDEALS · GIVEAWAY + ENTRY card — v3.5 — ONE FILE.
    No external CSS/JS. No CDN. No webfont. Chrome identical to Deals + Home.
    Pairs with worker v3.2: explicit per-contest join, verified join results,
-   stub scoped to its own contest, My entries panel from /api/my-entries.
+   card scoped to its own contest, My entries panel from /api/my-entries.
    ========================================================================== */
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
@@ -39,7 +39,7 @@
   --shch:0 6px 28px rgba(15,23,42,.16);
   --shp:0 12px 40px -8px rgba(15,23,42,.24),0 2px 8px rgba(15,23,42,.08);
   --shmo:0 25px 50px -12px rgba(0,0,0,.25);--shu:0 -8px 28px -14px rgba(15,23,42,.28);
-  --stub:0 20px 44px -22px rgba(30,64,175,.42);
+  --card:0 20px 44px -22px rgba(30,64,175,.42);
   --scrim-cover:linear-gradient(135deg,rgba(30,64,175,.88),rgba(37,99,235,.82) 50%,rgba(14,116,144,.88));
   --ez:cubic-bezier(.2,.8,.3,1);
 }
@@ -315,9 +315,9 @@ button{cursor:pointer;background:none;border:none}
 .notice.info{background:var(--b50);border:1px solid var(--b200);color:var(--b800)}
 .notice a{color:inherit;text-decoration:underline;font-weight:800}
 
-/* ---------- entry stub ---------- */
-#entry{position:relative;background:#fff;border:1px solid #dbe2ea;border-radius:18px;overflow:hidden;box-shadow:var(--stub);transition:box-shadow .3s}
-#entry.flash{box-shadow:0 0 0 4px rgba(37,99,235,.24),var(--stub)}
+/* ---------- entry card ---------- */
+#entry{position:relative;background:#fff;border:1px solid #dbe2ea;border-radius:18px;overflow:hidden;box-shadow:var(--card);transition:box-shadow .3s}
+#entry.flash{box-shadow:0 0 0 4px rgba(37,99,235,.24),var(--card)}
 .sband{position:relative;padding:18px 20px 20px;color:#fff;isolation:isolate;
   background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 54%,#0e7490 100%);background-size:cover;background-position:center}
 .sband::before{content:"";position:absolute;inset:0;z-index:-1;
@@ -569,7 +569,7 @@ button{cursor:pointer;background:none;border:none}
       <div class="card prize reveal" id="prize">
         <h2><span class="ic">🎁</span>Grand prize</h2>
         <p class="prize-n" id="pName">Prize</p>
-        <p class="prize-note"><b id="pWinners">1</b> winner(s) drawn by transparent weighted random selection. More entries improve your odds — never guarantee a win.</p>
+        <p class="prize-note"><b id="pWinners">1</b> winner(s) drawn by transparent weighted random selection. More entries boost your chances — never guarantee a win.</p>
         <div class="serial"><span id="pSerial">SD-0000</span><div class="barcode"></div></div>
       </div>
 
@@ -579,9 +579,9 @@ button{cursor:pointer;background:none;border:none}
         <h2><span class="ic">📜</span>How to enter &amp; win</h2>
         <div id="instructions">
           <ol class="steps">
-            <li><strong>Enter free.</strong> Use the entry stub — Google in one tap, or email and confirm. That locks in your base entry for this contest.</li>
+            <li><strong>Enter free.</strong> Use the entry card — Google in one tap, or email and confirm. That locks in your base entry for this contest.</li>
             <li><strong>Check in daily.</strong> One tap a day adds a bonus. Each contest has its own daily check-in.</li>
-            <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value in the stub is live and belongs to this contest.</li>
+            <li><strong>Stack more.</strong> Finish short bonus tasks or invite friends. Every value on the card is live and belongs to this contest.</li>
             <li><strong>Draw.</strong> Winners are drawn when the timer hits zero and emailed claim instructions.</li>
           </ol>
         </div>
@@ -593,7 +593,7 @@ button{cursor:pointer;background:none;border:none}
         <h2><span class="ic">⚖️</span>Fair play</h2>
         <ul class="fair">
           <li>One account per person. Duplicate or automated entries are removed.</li>
-          <li>Every contest keeps its own entry balance — points earned here never leak into another draw.</li>
+          <li>Every contest keeps its own entry balance — entries earned here never count towards another draw.</li>
           <li>A per-person cap is applied at the draw so no single player can dominate the odds.</li>
           <li>Bonus tasks are optional and free. Nothing here requires a purchase.</li>
           <li>Full terms in the <a href="/contest-rules.html">Official Rules</a> and <a href="/privacy.html">Privacy Policy</a>.</li>
@@ -602,7 +602,7 @@ button{cursor:pointer;background:none;border:none}
     </div>
 
     <aside class="side">
-      <p class="side-lbl" id="sideLabel">Your entry stub</p>
+      <p class="side-lbl" id="sideLabel">Your entry card</p>
       <div id="entry"><div class="sk"><i class="tall"></i><i style="width:70%"></i><i style="width:46%"></i><i style="height:42px;border-radius:11px"></i></div></div>
     </aside>
   </div>
@@ -813,7 +813,7 @@ function paintPill(){
 function paintDrawer(){
   var b=$('drawerIn');if(!b)return;
   var h='';
-  h+='<button class="dl" id="dJump">'+(S.session&&S.joined?'Back to my stub':'Enter this giveaway')+'<span class="n">Free</span></button>';
+  h+='<button class="dl" id="dJump">'+(S.session&&S.joined?'Back to my card':'Enter this giveaway')+'<span class="n">Free</span></button>';
   h+='<a class="dl" href="/">Home<span class="ar">›</span></a>';
   h+='<a class="dl" href="/deals/">Amazon Deals<span class="ar">›</span></a>';
   h+='<a class="dl" href="https://www.facebook.com/groups/stackdeals" target="_blank" rel="noopener">Facebook Group<span class="ar">↗</span></a>';
@@ -1023,10 +1023,10 @@ function setStatus(live,text){
 function tick(){
   var c=S.campaign;if(!c||!c.ends_at)return;
   var left=n(c.ends_at)-(Math.floor(Date.now()/1000)+S.offset);
-  var stub=q('#stubCd'),bs=$('barS');
+  var card=q('#cardCd'),bs=$('barS');
   if(left<=0){
     hide('cd');show('cdShut');
-    if(stub)stub.textContent='Draw closed';
+    if(stub)stub.textContent='Entries closed';
     if(bs)bs.textContent='Entries closed';
     S.live=false;
     setStatus(false,'Entries closed');
@@ -1040,18 +1040,18 @@ function tick(){
   $('cdM').textContent=String(m).padStart(2,'0');
   $('cdS').textContent=String(s).padStart(2,'0');
   var txt=d>0?d+'d '+h+'h '+m+'m left':(h>0?h+'h '+m+'m '+s+'s left':m+'m '+s+'s left');
-  if(stub)stub.textContent=txt;
+  if(card)card.textContent=txt;
   if(bs)bs.textContent=txt;
 }
 
-/* ---------- entry stub ---------- */
+/* ---------- entry card ---------- */
 var entry=$('entry');
 function clearTs(){
   if(S.tsId!=null&&window.turnstile&&window.turnstile.remove){try{window.turnstile.remove(S.tsId);}catch(e){}}
   S.tsId=null;
 }
 function band(inner){return '<div class="sband">'+inner+'</div><div class="snotch"><i></i><i></i></div>';}
-function stubChip(){return '<span class="schip"><span aria-hidden="true">⏳</span><span id="stubCd">—</span></span>';}
+function cardChip(){return '<span class="schip"><span aria-hidden="true">⏳</span><span id="cardCd">—</span></span>';}
 function legalBlock(){
   return '<div class="legal"><div class="legal-row"><span>🔒 No purchase necessary</span><em>·</em><span>Void where prohibited</span><em>·</em><span>18+ US / UK / CA</span></div>'+
     '<div class="legal-links"><a href="/contest-rules.html" target="_blank" rel="noopener">Official Rules</a><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="/contact.html" target="_blank" rel="noopener">Support</a></div></div>';
@@ -1069,7 +1069,7 @@ function renderEntry(){
 function viewSignup(){
   var c=S.campaign||{};
   entry.innerHTML=band('<div class="skick"><i></i>Free entry</div><h3>'+esc(c.title||'Enter the giveaway')+'</h3>'+
-    '<p class="ssub">'+esc(c.prize||'Stack entries every day.')+'</p>'+stubChip())+
+    '<p class="ssub">'+esc(c.prize||'Stack entries every day.')+'</p>'+cardChip())+
     '<div class="sbody"><div id="msg" class="msg hide"></div>'+
     (S.verifyError?'<div class="msg warn">'+esc(S.verifyError)+'</div>':'')+
     '<form id="signupForm" novalidate>'+
@@ -1096,7 +1096,7 @@ function viewJoin(){
   var av=safeImg(me.avatar);
   var avHtml=av?'<img class="av" src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<div class="av">🎟️</div>';
   entry.innerHTML=band('<div class="skick"><i></i>One step to join</div><h3>'+esc(c.title||'Join this contest')+'</h3>'+
-    '<p class="ssub">'+esc(c.prize||'Free to enter.')+'</p>'+stubChip())+
+    '<p class="ssub">'+esc(c.prize||'Free to enter.')+'</p>'+cardChip())+
     '<div class="sbody"><div id="msg" class="msg hide"></div>'+
     '<div class="signed">'+avHtml+'<span class="g"><b>'+esc(me.name||'Signed in')+'</b><small>'+esc(me.email||'')+'</small></span></div>'+
     '<p>You already have a StackDeals account. Accept the rules to join <strong>this</strong> contest and claim your +'+n(r.signup)+' base entry.</p>'+
@@ -1123,7 +1123,7 @@ function viewPending(){
 function viewClosed(){
   var alt=S.primary&&S.campaign&&S.primary.id!==S.campaign.id?S.primary:null;
   entry.innerHTML=band('<div class="skick off"><i></i>Closed</div><h3>🔒 Entries closed</h3><p class="ssub">'+esc(S.campaign?S.campaign.title:'This giveaway')+'</p>')+
-    '<div class="sbody"><p>This giveaway is no longer accepting entries. Winners are contacted by email.</p>'+
+    '<div class="sbody"><p>Entries have closed. Winners have been emailed. If you do not hear from us, you were not drawn this time.</p>'+
     (alt?'<a class="btn full" href="'+esc(linkFor(alt.id))+'">Enter '+esc(alt.title)+'</a>':'<a class="btn full" href="/">See what is live</a>')+
     legalBlock()+'</div>';
 }
@@ -1147,7 +1147,7 @@ function viewDashboard(){
   entry.innerHTML=band('<div class="who">'+avHtml+'<div style="min-width:0">'+
     '<h3>'+(first?'You\'re in, '+esc(first):'You\'re entered!')+'</h3>'+
     '<p class="ssub" style="margin-top:3px">'+esc(c.title||'Active giveaway')+'</p></div></div>'+
-    '<div class="hnum"><b id="points">'+fmt(bal())+'</b><small>Entries here</small></div>'+stubChip())+
+    '<div class="hnum"><b id="points">'+fmt(bal())+'</b><small>Entries here</small></div>'+cardChip())+
     '<div class="sbody">'+
     '<button class="pill-btn'+(S.unread>0?'':' hide')+'" data-act="bell" id="unreadPill"><span id="unreadTx">'+(S.unread>0?'🔔 '+n(S.unread)+' new update'+(n(S.unread)===1?'':'s'):'')+'</span><span aria-hidden="true">›</span></button>'+
     '<div class="mini"><div class="mini-c"><b id="friends">'+fmt(refs.total)+'</b><small>Friends here</small></div>'+
@@ -1157,7 +1157,7 @@ function viewDashboard(){
     '<div class="ref"><input type="text" id="refLink" value="'+esc(url)+'" readonly aria-label="Your referral link">'+
     '<button class="btn" data-act="copy">Copy</button><button class="btn ghost" data-act="share">Share</button></div>'+
     '<h4>Ways to earn here</h4><div class="tasks">'+
-      '<div class="task"><div class="task-i"><b>Daily check-in</b><small>One per contest, every day</small></div>'+
+      '<div class="task"><div class="task-i"><b>Daily check-in</b><small>One per contest per day · resets 00:00 UTC</small></div>'+
       '<span id="checkinSlot" data-state="'+(today.checked_in?'done':'open')+'">'+(today.checked_in?'<span class="tag done">Claimed ✓</span>':'<button class="btn ok" data-act="checkin">+'+n(r.checkin)+'</button>')+'</span></div>'+
       '<div class="task"><div class="task-i"><b>Bonus tasks</b><small id="offersDesc">'+offersText(left,cap,on)+'</small></div><span id="wallSlot2">'+wallBtn(left,on)+'</span></div>'+
       '<div class="task"><div class="task-i"><b>Streak bonus</b><small>Complete a task '+n(r.streak_days)+' days running for +'+n(r.streak_bonus)+' entries</small></div><span class="tag off">Auto</span></div>'+
@@ -1446,7 +1446,7 @@ async function doJoin(btn){
     return;
   }
   var st=n(res&&res._status);
-  if(st===401){setMsg('Your session expired. Sign out and sign in again to join this contest.','err');return;}
+  if(st===401){setMsg('Your session expired. Sign in again to join this contest.','err');return;}
   if(st===429){setMsg((res&&res.error)||'Too many attempts. Please wait a few minutes and try again.','err');return;}
   setMsg((res&&res.error)||'Could not join right now. Please try again.','err');
 }
@@ -1474,8 +1474,8 @@ async function doCheckin(btn){
 }
 /**
  * Opens the bonus tasks page for the current contest.
- * Shared by the stub's "Earn entries" and the wall card's "Go to my tasks".
- * Signed-out visitors are routed to the entry stub instead of hitting a 401.
+ * Shared by the card's "Earn entries" and the wall card's "Go to my tasks".
+ * Signed-out visitors are routed to the entry card instead of hitting a 401.
  * Re-enables whichever button was passed in.
  */
 async function doWall(btn){
@@ -1489,7 +1489,7 @@ async function doWall(btn){
     S.fastUntil=Date.now()+180000;S.lastFetch=0;
     toast(w?'Complete a task — your entries update here automatically.':'Allow pop-ups, then tap the button again.',w?'ok':'err',4200);
   }else{
-    var m=String((res&&res.error)||'Could not open the bonus wall. Try again.');
+    var m=String((res&&res.error)||'Could not open the bonus tasks. Try again.');
     toast(m,'err');
     if(/paused/i.test(m)){S.flags.offerwall=false;patch(bal());}
     if(/join this contest first/i.test(m)){S.joined=false;S.view='join';renderEntry();}
@@ -1557,12 +1557,12 @@ function renderActions(raw){
   if(!rows.length)return;
   $('actionsSlot').innerHTML='<div class="card act-card reveal"><h2><span class="ic">🎯</span>Bonus actions</h2>'+
     rows.map(function(a){return '<div class="act-row"><span>'+esc(a.title)+'</span><a class="btn sm" href="'+esc(safeLink(a.link))+'" target="_blank" rel="noopener noreferrer">Open →</a></div>';}).join('')+
-    '<p style="font-size:var(--t-meta);color:var(--g800);margin-top:11px">Optional extras. Your entries are tracked in the entry stub.</p></div>';
+    '<p style="font-size:var(--t-meta);color:var(--g800);margin-top:11px">Optional extras. Your entries are tracked in your entry card.</p></div>';
 }
 function renderWallCard(on){
   if(!on)return;
   $('wallSlot').innerHTML='<div class="card wall-card reveal"><h2><span class="ic">⚡</span>Bonus tasks</h2>'+
-    '<p>Short tasks, usually 60–90 seconds, matched to your device. They credit automatically to <b>this contest</b> and your entry count updates in the stub without a refresh. Exact values and your remaining daily allowance are shown there.</p>'+
+    '<p>Short tasks, usually 60–90 seconds, matched to your device. They credit automatically to <b>this contest</b> and your entry count updates on the entry card without a refresh. Exact values and your remaining daily allowance are shown too.</p>'+
     '<button class="btn warm" id="wallJump">Go to my tasks →</button></div>';
   var b=$('wallJump');if(b)b.onclick=function(){doWall(b);};
 }
@@ -1665,7 +1665,7 @@ async function boot(){
     S.view='closed';
   }else{
     setStatus(true,'Live giveaway');
-    $('sideLabel').textContent='Your entry stub';
+    $('sideLabel').textContent='Your entry card';
     if(S.list.length>1)notice('info','<b>'+S.list.length+' giveaways are running.</b> Each keeps its own entry balance, daily check-in and draw. Switch any time using the chips above — nothing you earn here is shared with another contest.');
     S.view=S.session?'loading':'signup';
   }
