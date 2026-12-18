@@ -339,6 +339,14 @@ button{cursor:pointer;background:none;border:none}
 .reveal{opacity:0;transform:translateY(16px)}
 .reveal.seen{opacity:1;transform:none;transition:opacity .5s var(--ez),transform .5s var(--ez)}
 
+ /* ---------- universal legal band ---------- */
+.legal-band{padding:0 24px 30px}
+.legal-band-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.legal-note{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px 18px;
+  box-shadow:var(--shs);font-size:var(--t-small);color:var(--s500);line-height:1.65;text-align:center}
+.legal-note strong{color:var(--s700)}
+@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}  
+
 /* ---------- toasts + top + footer ---------- */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
 .toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
@@ -438,7 +446,7 @@ button{cursor:pointer;background:none;border:none}
   <section class="hero">
     <span class="hero-k"><i></i> Field guide</span>
     <h1>Deal Hunting 101</h1>
-    <p>How to stack coupons and codes, what to do when a code refuses to apply, why the good ones vanish fast — and how every find on this site earns its place.</p>
+    <p>How to stack coupons and codes, what to do when a code fails to apply, why the good ones vanish fast — and how every find on this site earns its place.</p>
     <div class="hero-chips">
       <span class="hchip">✓ Hand-verified before publishing</span>
       <span class="hchip">✓ Community-flagged when it dies</span>
@@ -450,8 +458,8 @@ button{cursor:pointer;background:none;border:none}
     <span class="rb-lbl">Show tips for</span>
     <div class="seg" id="regSeg">
       <button data-reg="all" class="on">All regions</button>
-      <button data-reg="us">US only</button>
-      <button data-reg="int">UK &amp; CA</button>
+      <button data-reg="us">United States</button>
+      <button data-reg="int">UK &amp; Canada</button>
     </div>
     <span class="rb-note" id="regNote">Shipping thresholds and programmes differ by country.</span>
   </div>
@@ -633,7 +641,7 @@ button{cursor:pointer;background:none;border:none}
           <span class="sec-n">6</span>
           <div><h2>How StackDeals verifies every find</h2><p>No bot blindly republishing junk.</p></div>
         </div>
-        <p>Every deal on the hub passes a human check before it goes live, and stays under community watch afterwards.</p>
+        <p>Every find on the dealhub is verified before publishing, and stays under community watch afterwards.</p>
         <div class="trust">
           <div class="tr"><span class="ic">🔎</span><b>Sourced</b><span>From editors with a track record</span></div>
           <div class="tr"><span class="ic">👤</span><b>Hand-checked</b><span>Price and code confirmed live</span></div>
@@ -668,7 +676,7 @@ button{cursor:pointer;background:none;border:none}
 
       <div class="empty hide" id="regEmpty">
         <h4>No region-specific tips hidden here</h4>
-        <p>Every tip on this page applies to your selected region. Switch back to see the US-only programmes.</p>
+        <p>Every tip on this page applies to your selected region. Switch back to see the United States programmes.</p>
         <button class="btn ghost" id="regBack">Show all regions</button>
       </div>
 
@@ -684,6 +692,12 @@ button{cursor:pointer;background:none;border:none}
     </div>
   </div>
 </main>
+<section class="legal-band">
+  <div class="legal-band-in">
+    <p class="legal-note"><strong>No Purchase Necessary to enter or win our contests. Void where prohibited. Open only to legal residents of the US, UK and CA, 18+.</strong></p>
+    <p class="legal-note">All product names, logos, brands, and trademarks are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement, sponsorship or affiliation. StackDeals is an independent platform and is not affiliated with, endorsed by, or sponsored by Amazon, Facebook, or any of the brands, merchants, advertisers, affiliate networks, or prize providers whose offers or products are featured here.</p>
+  </div>
+</section>   
 
 <footer class="foot">
   <div class="foot-in">
@@ -1092,15 +1106,15 @@ function applyRegion(){
   });
   each($('regSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.reg===S.region);});
   var note=$('regNote');
-  if(S.region==='us')note.textContent='Showing everything, including US-only programmes.';
-  else if(S.region==='int')note.textContent='US-only programmes hidden. Core stacking advice applies everywhere.';
+  if(S.region==='us')note.textContent='Showing everything, including United States programmes.';
+  else if(S.region==='int')note.textContent='United States programmes hidden. Core stacking advice applies everywhere.';
   else note.textContent='Shipping thresholds and programmes differ by country.';
   $('regEmpty').classList.toggle('hide',!(S.region==='int'&&hidden>0&&hidden===total));
 }
 each($('regSeg').querySelectorAll('button'),function(b){
   b.onclick=function(){
     S.region=b.dataset.reg;LS.s(REG_KEY,S.region);applyRegion();
-    toast(S.region==='all'?'Showing all regions':S.region==='us'?'Showing US tips':'Showing UK & CA tips','ok');
+    toast(S.region==='all'?'Showing all regions':S.region==='us'?'Showing United States tips':'Showing UK & Canada tips','ok');
   };
 });
 $('regBack').onclick=function(){S.region='all';LS.s(REG_KEY,'all');applyRegion();};
