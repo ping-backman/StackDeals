@@ -323,6 +323,14 @@ button{cursor:pointer;background:none;border:none}
 .reveal{opacity:0;transform:translateY(14px)}
 .reveal.seen{opacity:1;transform:none;transition:opacity .45s var(--ez),transform .45s var(--ez)}
 
+/* ---------- universal legal band ---------- */
+.legal-band{padding:0 24px 30px}
+.legal-band-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.legal-note{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px 18px;
+  box-shadow:var(--shs);font-size:var(--t-small);color:var(--s500);line-height:1.65;text-align:center}
+.legal-note strong{color:var(--s700)}
+@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}   
+
 /* ---------- toasts + top + footer ---------- */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
 .toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
@@ -487,7 +495,7 @@ button{cursor:pointer;background:none;border:none}
 
       <section class="sec reveal" id="r2" data-title="Eligibility">
         <div class="sec-h"><span class="sec-n">2</span><h2>Eligibility</h2><button class="copy" data-copy="r2" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
-        <p>Entry is open only to legal residents of the <strong>United States</strong>, the <strong>United Kingdom</strong> and <strong>Canada</strong> who are <strong>18 years of age or older</strong> at the time of entry.</p>
+        <p>Entry is open only to legal residents of the <strong>United States</strong>, the <strong>United Kingdom</strong> and <strong>Canada</strong> who are <strong>18 or older</strong> at the time of entry.</p>
         <ul>
           <li>Employees, contractors and affiliates of the Sponsor, and their immediate family and household members, are not eligible.</li>
           <li>Void where prohibited or restricted by federal, state, provincial or local law.</li>
@@ -518,7 +526,7 @@ button{cursor:pointer;background:none;border:none}
         <div class="sec-h"><span class="sec-n">5</span><h2>Optional bonus tasks</h2><button class="copy" data-copy="r5" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
         <p>The Bonus Tasks page lists short promotional actions supplied by third-party advertising networks. They are entirely optional and are never a condition of entry.</p>
         <ul>
-          <li>Tasks are matched to your device and country, and credit entries automatically once the network confirms completion.</li>
+          <li>Bonus Tasks are matched to your device and country, and credit entries automatically once partner network confirms completion.</li>
           <li>Each contest may set its own daily task limit. A per-account daily limit and a per-network-address daily limit also apply across the site.</li>
           <li>Later tasks in the same day may award fewer entries than earlier ones where a contest enables diminishing returns.</li>
           <li>The advertiser, not the Sponsor, is responsible for the content, accuracy and fulfilment of its own offer. You engage with advertisers at your own risk and under their terms.</li>
@@ -568,11 +576,12 @@ button{cursor:pointer;background:none;border:none}
         <p>Odds depend on the total eligible entries in that contest at the time of its draw. The draw is <strong>weighted</strong>: your probability is proportional to your counted entries relative to the total counted pool.</p>
         <ul>
           <li><strong>A maximum counted entries per person is applied at the draw.</strong> Entries above that cap still appear in your balance but do not add further weight. This exists so a single high-volume entrant cannot dominate the odds.</li>
-          <li>Eligibility thresholds apply before the draw — a minimum number of completed bonus tasks, plus either a minimum number of qualified referrals or a minimum number of check-ins. A contest may set its own thresholds.</li>
+          <li>Eligibility thresholds may apply before the draw, and every one of them can be met without a purchase: a minimum number of daily check-ins, or a minimum number of friends who joined and completed their first bonus task, etc. A contest may set its own thresholds.</li>
           <li>Where several winners are drawn, selection is without replacement within that contest.</li>
+          <li>Only winners are contacted. If you do not receive a winner email, you were not drawn in that contest.</li>
           <li>Only verified accounts with a deliverable address and a positive counted balance in that contest enter the pool.</li>
         </ul>
-        <div class="note warn"><span class="ic">📐</span><div>Because a cap and eligibility thresholds apply, holding more entries improves your odds only up to the cap, and only once you meet that contest's eligibility rules.</div></div>
+        <div class="note warn"><span class="ic">📐</span><div>Because a cap and eligibility thresholds apply, holding more entries increases your chances of winning only up to the cap, and only once you meet that contest's eligibility rules.</div></div>
       </section>
 
       <section class="sec reveal" id="r10" data-title="Selection & notification">
@@ -630,6 +639,12 @@ button{cursor:pointer;background:none;border:none}
     </div>
   </div>
 </main>
+<section class="legal-band">
+  <div class="legal-band-in">
+    <p class="legal-note"><strong>No Purchase Necessary to enter or win our contests. Void where prohibited. Open only to legal residents of the US, UK and CA, 18+.</strong></p>
+    <p class="legal-note">All product names, logos, brands, and trademarks are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement, sponsorship or affiliation. StackDeals is an independent platform and is not affiliated with, endorsed by, or sponsored by Amazon, Facebook, or any of the brands, merchants, advertisers, affiliate networks, or prize providers whose offers or products are featured here.</p>
+  </div>
+</section>
 
 <footer class="foot">
   <div class="foot-in">
@@ -645,7 +660,7 @@ button{cursor:pointer;background:none;border:none}
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact Us</a>
     </nav>
-    <p class="fnote">© 2026 StackDeals. No purchase necessary. Void where prohibited. 18+, US / UK / CA. All trademarks belong to their respective owners.</p>
+    <p class="fnote">© 2026 StackDeals. Prices and promo codes change rapidly on Amazon. As an Amazon Associate we earn from qualifying purchases at no extra cost to you.</p>
   </div>
 </footer>
 
