@@ -336,6 +336,14 @@ button{cursor:pointer;background:none;border:none}
 .reveal{opacity:0;transform:translateY(14px)}
 .reveal.seen{opacity:1;transform:none;transition:opacity .45s var(--ez),transform .45s var(--ez)}
 
+/* ---------- universal legal band ---------- */
+.legal-band{padding:0 24px 30px}
+.legal-band-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.legal-note{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px 18px;
+  box-shadow:var(--shs);font-size:var(--t-small);color:var(--s500);line-height:1.65;text-align:center}
+.legal-note strong{color:var(--s700)}
+@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}
+   
 /* ---------- toasts + top + footer ---------- */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
 .toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
@@ -452,7 +460,7 @@ button{cursor:pointer;background:none;border:none}
         <div class="fx-b">
           <ol>
             <li>Check spam and promotions. The sender is a StackDeals address on our mail domain.</li>
-            <li>Wait two minutes, then request the link again from the entry stub — resends are limited to three per day.</li>
+            <li>Wait two minutes, then request the link again from your entry card — resends are limited to three per day.</li>
             <li>Use a personal address: Gmail, Yahoo, Outlook, iCloud or Proton. Temporary and custom-domain addresses are refused.</li>
             <li>Still nothing? Use <strong>Continue with Google</strong> instead — it skips the email step entirely.</li>
           </ol>
@@ -478,7 +486,7 @@ button{cursor:pointer;background:none;border:none}
           <ol>
             <li>Each contest keeps its <strong>own balance</strong> — check you are on the right contest page.</li>
             <li>A referral pays only after your friend <strong>confirms their email</strong>. Unverified referrals earn nothing.</li>
-            <li>Bonus-task credit arrives when the advertiser confirms. That can lag, and some offers never confirm.</li>
+            <li>Bonus Tasks credit arrives when the marketplace platform confirms. That can lag, and some offers may never confirm.</li>
             <li>Check-in is once per contest per UTC day, not per local day.</li>
           </ol>
           <a class="btn ghost sm cta" href="/contest-rules.html">How crediting works →</a>
@@ -523,7 +531,7 @@ button{cursor:pointer;background:none;border:none}
               <option value="Entries or referral issue">My entries or a referral are not credited</option>
               <option value="Sign-in or confirmation email">Sign-in or confirmation email problem</option>
               <option value="Dead deal or wrong price">A dead deal, wrong price or broken code</option>
-              <option value="Bonus task not credited">A bonus task did not credit</option>
+              <option value="Bonus task not credited">A Bonus Task did not credit</option>
               <option value="Technical bug">Something on the site is broken</option>
               <option value="Privacy or data request">Privacy or data request</option>
               <option value="Partnership or press">Partnership or press</option>
@@ -610,7 +618,7 @@ button{cursor:pointer;background:none;border:none}
           </a>
           <a href="/giveaway.html">
             <span class="ic">🔁</span>
-            <span class="g"><b>Resend my confirmation</b><span>From the entry stub, up to 3 times a day</span></span>
+            <span class="g"><b>Resend my confirmation</b><span>From your entry card, up to 3 times a day</span></span>
           </a>
           <a href="/deals/tips.html">
             <span class="ic">💡</span>
@@ -642,6 +650,12 @@ button{cursor:pointer;background:none;border:none}
   </div>
 </main>
 
+<section class="legal-band">
+  <div class="legal-band-in">
+    <p class="legal-note"><strong>No purchase necessary to enter or win our contests. Void where prohibited. Open only to legal residents of the US, UK and CA, 18+.</strong></p>
+    <p class="legal-note">All product names, logos, brands, and trademarks are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement, sponsorship or affiliation. StackDeals is an independent platform and is not affiliated with, endorsed by, or sponsored by Amazon, Facebook, or any of the brands, merchants, advertisers, affiliate networks, or prize providers whose offers or products are featured here.</p>
+  </div>
+</section>   
 <footer class="foot">
   <div class="foot-in">
     <nav class="fnav">
@@ -656,7 +670,7 @@ button{cursor:pointer;background:none;border:none}
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact Us</a>
     </nav>
-    <p class="fnote">© 2026 StackDeals. No purchase necessary. Void where prohibited. 18+, US / UK / CA. As an Amazon Associate we earn from qualifying purchases.</p>
+    <p class="fnote">© 2026 StackDeals. Prices and promo codes change rapidly on Amazon. As an Amazon Associate we earn from qualifying purchases.</p>
   </div>
 </footer>
 
@@ -714,7 +728,7 @@ var ROUTES={
   'Privacy or data request':{to:PRIVACY,html:'Privacy requests are handled from a dedicated inbox. The <a href="/privacy.html">privacy page</a> has pre-written access, deletion, export and unsubscribe requests you can send in one tap.'},
   'Dead deal or wrong price':{to:SUPPORT,html:'The fastest fix is the <strong>report icon on the deal card</strong> — a deal is hidden automatically after three shoppers flag it. Use this form if the card is gone or something else is wrong.'},
   'Bonus task not credited':{to:SUPPORT,html:'Include the task name and roughly when you finished it. Credit depends on the advertiser confirming, and some offers never confirm — we can check our side.'},
-  'Sign-in or confirmation email':{to:SUPPORT,html:'Try <strong>Continue with Google</strong> on the entry page first — it skips the confirmation email entirely. If you already have an account, request a fresh sign-in link from the stub.'}
+  'Sign-in or confirmation email':{to:SUPPORT,html:'Try <strong>Continue with Google</strong> on the entry page first — it skips the confirmation email entirely. If you already have an account, request a fresh sign-in link from your entry card.'}
 };
 
 function $(id){return document.getElementById(id);}
