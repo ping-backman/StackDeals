@@ -353,6 +353,14 @@ button{cursor:pointer;background:none;border:none}
 .reveal{opacity:0;transform:translateY(14px)}
 .reveal.seen{opacity:1;transform:none;transition:opacity .45s var(--ez),transform .45s var(--ez)}
 
+/* ---------- universal legal band ---------- */
+.legal-band{padding:0 24px 30px}
+.legal-band-in{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.legal-note{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px 18px;
+  box-shadow:var(--shs);font-size:var(--t-small);color:var(--s500);line-height:1.65;text-align:center}
+.legal-note strong{color:var(--s700)}
+@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}
+   
 /* ---------- toasts + top + footer ---------- */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
 .toast{pointer-events:auto;padding:11px 15px;border-radius:8px;font-size:var(--t-body);font-weight:600;color:#fff;background:var(--s900);
@@ -430,6 +438,9 @@ button{cursor:pointer;background:none;border:none}
   .sec p,.sec ul li,.tbl-r span,.tbl-r b,.sm li,.rt p,.note{color:#000}
   .reveal{opacity:1;transform:none}
   .sec.hide,.rt.hide{display:block!important}
+  .legal-band{padding:0}
+  .legal-note{box-shadow:none;border:1px solid #999;color:#000;background:#fff}
+  .legal-note strong{color:#000} 
 }
 </style>
 </head>
@@ -748,7 +759,7 @@ button{cursor:pointer;background:none;border:none}
 
       <section class="sec reveal" id="p13" data-title="Children & security">
         <div class="sec-h"><span class="sec-n">13</span><h2>Children &amp; security</h2><button class="copy" data-copy="p13" aria-label="Copy link to this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></button></div>
-        <p><strong>Age.</strong> The service is for adults aged 18 or over and is not directed at children. We do not knowingly collect data from anyone under 18. If you believe a minor has registered, contact <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> and we will delete the record.</p>
+        <p><strong>Age.</strong> The service is for adults aged 18 or older and is not directed at children. We do not knowingly collect data from anyone under the age of 18. If you believe a minor has registered, contact <a href="mailto:privacy@getstackdeals.xyz">privacy@getstackdeals.xyz</a> and we will delete the record.</p>
         <p><strong>Security.</strong> Traffic is encrypted in transit. Sessions are signed tokens that expire. Network addresses are stored as salted hashes rather than raw values. Admin access is authenticated and separated from public pages. Bot checks, network-reputation screening and velocity limits guard signup and crediting.</p>
         <p>No system is perfectly secure. If a breach affects your personal data we will notify you and the relevant regulator where the law requires it, without undue delay.</p>
       </section>
@@ -769,7 +780,12 @@ button{cursor:pointer;background:none;border:none}
     </div>
   </div>
 </main>
-
+<section class="legal-band">
+  <div class="legal-band-in">
+    <p class="legal-note"><strong>No purchase necessary to enter or win our contests. Void where prohibited. Open only to legal residents of the US, UK and CA, 18+.</strong></p>
+    <p class="legal-note">All product names, logos, brands, and trademarks are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement, sponsorship or affiliation. StackDeals is an independent platform and is not affiliated with, endorsed by, or sponsored by Amazon, Facebook, or any of the brands, merchants, advertisers, affiliate networks, or prize providers whose offers or products are featured here.</p>
+  </div>
+</section>
 <footer class="foot">
   <div class="foot-in">
     <nav class="fnav">
@@ -784,7 +800,7 @@ button{cursor:pointer;background:none;border:none}
       <a href="/terms.html">Terms</a>
       <a href="/contact.html">Contact Us</a>
     </nav>
-    <p class="fnote">© 2026 StackDeals. No purchase necessary. Void where prohibited. 18+, US / UK / CA. As an Amazon Associate we earn from qualifying purchases.</p>
+    <p class="fnote">© 2026 StackDeals. Prices, promo codes and programme terms change rapidly on Amazon and vary by country. As an Amazon Associate we earn from qualifying purchases.</p>
   </div>
 </footer>
 
