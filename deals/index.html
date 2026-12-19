@@ -16,6 +16,7 @@
 /* ==========================================================================
    STACKDEALS FINDS — ONE FILE. No external CSS/JS. No CDN. No webfont.
    Chrome identical to Home + Giveaway + Bonus Tasks.
+   Turnstile is the only third-party script, loaded on demand for reporting.
    ========================================================================== */
 :root{
   --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;
@@ -203,7 +204,7 @@ button{cursor:pointer;background:none;border:none}
 .sx:hover{background:var(--s100);color:var(--s900)}
 .sb{padding:14px 18px 18px}
 @media(min-width:640px){
-  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(94vw,448px);border-radius:12px;border:1px solid var(--s200);
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(94vw,470px);border-radius:12px;border:1px solid var(--s200);
     box-shadow:var(--shmo);transform:translate(-50%,-46%) scale(.97);opacity:0;max-height:88vh;pointer-events:none;
     transition:transform .2s var(--ez),opacity .2s}
   .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
@@ -225,6 +226,8 @@ button{cursor:pointer;background:none;border:none}
 .msg{padding:10px 12px;border-radius:8px;font-size:var(--t-small);line-height:1.5;margin-bottom:11px}
 .msg.ok{background:var(--e50);color:var(--e800);border:1px solid var(--e200)}
 .msg.err{background:var(--r50);color:var(--r800);border:1px solid var(--r200)}
+.msg.warn{background:var(--a50);color:var(--a800);border:1px solid var(--a200)}
+.msg a{color:inherit;font-weight:800;text-decoration:underline}
 .fld{margin-bottom:11px}
 .lbl{display:block;font-size:var(--t-small);font-weight:700;color:var(--s700);margin-bottom:5px}
 .inp,.sel,.ta{width:100%;padding:9px 12px;font-size:16px;background:#fff;border:1px solid var(--s300);border-radius:8px;
@@ -246,6 +249,21 @@ button{cursor:pointer;background:none;border:none}
 .state h4{font-size:var(--t-sub);font-weight:700;color:var(--s700);margin-bottom:6px}
 .state p{font-size:var(--t-body);margin-bottom:14px}
 .state.err h4{color:var(--r800)}
+
+/* ---------- report security gate ---------- */
+.rgate{border:1px solid var(--s200);border-radius:10px;padding:12px;background:var(--s50);margin-bottom:11px}
+.rgate-h{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.rgate-h b{font-size:var(--t-small);font-weight:800;color:var(--s700);flex:1 1 auto;min-width:0}
+.rgate-st{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;flex:0 0 auto}
+.rgate-st.wait{background:var(--s100);color:var(--s500);border:1px solid var(--s200)}
+.rgate-st.ok{background:var(--e50);color:var(--e800);border:1px solid var(--e200)}
+.rgate-st.bad{background:var(--r50);color:var(--r800);border:1px solid var(--r200)}
+#rTurnstile{min-height:66px;display:flex;align-items:center;justify-content:center}
+.rgate-note{font-size:var(--t-meta);color:var(--s500);line-height:1.55;margin-top:8px}
+.rgate-fb{margin-top:10px;padding-top:10px;border-top:1px dashed var(--s300)}
+.rgate-fb p{font-size:var(--t-small);color:var(--s600);line-height:1.6;margin-bottom:9px}
+.rgate-row{display:flex;gap:8px;flex-wrap:wrap}
+.rgate-row .btn{flex:1 1 140px;min-width:0}
 
 /* ---------- page ---------- */
 .main{flex:1 0 auto;width:100%;max-width:var(--max);margin:0 auto;padding:24px}
@@ -384,6 +402,10 @@ a.ctitle:hover h3{color:var(--b600)}
 .rpi{font-size:var(--t-small);color:var(--s500);line-height:1.5;margin-bottom:11px}
 .rpi code{display:block;font-family:ui-monospace,Menlo,monospace;font-size:var(--t-micro);color:var(--s400);
   margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rprog{display:flex;align-items:center;gap:9px;margin:12px 0 0}
+.rprog-bar{flex:1 1 auto;height:7px;border-radius:999px;background:var(--s100);border:1px solid var(--s200);overflow:hidden}
+.rprog-fill{display:block;height:100%;background:linear-gradient(90deg,var(--a500),var(--r600));border-radius:999px;transition:width .3s var(--ez)}
+.rprog-n{font-size:var(--t-meta);font-weight:800;color:var(--s600);font-variant-numeric:tabular-nums;flex:0 0 auto}
 
 /* ---------- universal legal band ---------- */
 .legal-band{padding:0 24px 30px}
@@ -391,7 +413,7 @@ a.ctitle:hover h3{color:var(--b600)}
 .legal-note{background:#fff;border:1px solid var(--s200);border-radius:12px;padding:16px 18px;
   box-shadow:var(--shs);font-size:var(--t-small);color:var(--s500);line-height:1.65;text-align:center}
 .legal-note strong{color:var(--s700)}
-@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}   
+@media(max-width:639px){.legal-band{padding:0 14px 24px}.legal-note{padding:14px}}
 
 /* ---------- toasts + top + footer ---------- */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
@@ -417,7 +439,7 @@ a.ctitle:hover h3{color:var(--b600)}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .links{gap:18px}
   .nav-in{gap:12px}
-}   
+}
 @media(max-width:1023px){
   .links{display:none}.burger{display:flex}.nav-in{gap:10px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -445,6 +467,7 @@ a.ctitle:hover h3{color:var(--b600)}
   .top{right:14px;bottom:14px;width:41px;height:41px}
   .ebot{flex-wrap:wrap}
   .ebot .btn{flex:1 1 100%}
+  .rgate-row .btn{flex:1 1 100%}
 }
 @media(max-width:400px){
   .nav-in{padding:0 10px;gap:6px}
@@ -545,7 +568,7 @@ a.ctitle:hover h3{color:var(--b600)}
     <p class="legal-note"><strong>No Purchase Necessary to enter or win our contests. Void where prohibited. Open only to legal residents of the US, UK and CA, 18+.</strong></p>
     <p class="legal-note">All product names, logos, brands, and trademarks are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement, sponsorship or affiliation. StackDeals is an independent platform and is not affiliated with, endorsed by, or sponsored by Amazon, Facebook, or any of the brands, merchants, advertisers, affiliate networks, or prize providers whose offers or products are featured here.</p>
   </div>
-</section>   
+</section>
 
 <footer class="foot">
   <div class="foot-in">
@@ -607,6 +630,7 @@ a.ctitle:hover h3{color:var(--b600)}
 'use strict';
 
 var DEALS_API='https://api2.getstackdeals.xyz',MAIN='/api',PAGE=24,TIMEOUT=12000;
+var SITEKEY='0x4AAAAAAGFNBZrXJTf5C2J5',SUPPORT='support@getstackdeals.xyz',HIDE_AT=3;
 var CHIP={code:'Code',coupon:'Coupon',sns:'S&S',drop:'Price drop'};
 var LABEL={code:'Promo code',coupon:'Coupon',sns:'Subscribe & Save',drop:'Price drop'};
 var BADGES=[
@@ -662,7 +686,8 @@ function mApi(p,o){return jf(MAIN+p,o);}
 var S={deals:[],map:new Map(),view:[],page:0,cat:'All',type:'all',badge:'',q:'',sort:'featured',
  upd:'',voted:new Set(),seen:new Set(),session:null,me:null,unread:0,pts:null,offset:0,
  camps:[],primary:null,notifs:null,entries:null,loadN:false,loadE:false,loadMe:false,lastMe:0,
- drawer:false,panel:false,epanel:false,sheet:false,focus:null,title:document.title,imp:null,sent:null};
+ drawer:false,panel:false,epanel:false,sheet:false,focus:null,title:document.title,imp:null,sent:null,
+ tsId:null,ts:'loading',reportId:'',sendingReport:false};
 try{S.voted=new Set(JSON.parse(LS.g('votedDeals')||'[]'));}catch(e){S.voted=new Set();}
 
 function leftText(ts){var l=n(ts)-(Math.floor(Date.now()/1000)+n(S.offset));if(l<=0)return'closed';var d=Math.floor(l/86400);if(d>=1)return d+'d left';var h=Math.floor(l/3600);return h>=1?h+'h left':Math.max(1,Math.floor(l/60))+'m left';}
@@ -687,6 +712,10 @@ function fatal(w,err){
   var b=$('fr');if(b)b.onclick=function(){$('grid').innerHTML=skels(8);$('upd').textContent='Loading deals…';go();};
 }
 function lock(){document.body.style.overflow=(S.drawer||S.sheet||((S.panel||S.epanel)&&window.innerWidth<=1023))?'hidden':'';}
+function clearTs(){
+  if(S.tsId!=null&&window.turnstile&&window.turnstile.remove){try{window.turnstile.remove(S.tsId);}catch(e){}}
+  S.tsId=null;S.ts='loading';
+}
 function openSheet(ti,html,mount){
   S.focus=document.activeElement;
   $('shT').textContent=ti;$('sB').innerHTML=html;
@@ -697,6 +726,7 @@ function openSheet(ti,html,mount){
 }
 function closeSheet(){
   if(!S.sheet)return;
+  clearTs();
   $('sheet').classList.remove('on');$('sScrim').classList.remove('on');S.sheet=false;lock();
   if(S.focus&&S.focus.focus){try{S.focus.focus();}catch(e){}}
 }
@@ -1124,6 +1154,7 @@ function observe(){
   each($('grid').querySelectorAll('.card[data-id]'),function(el){if(!S.seen.has(el.dataset.id))S.imp.observe(el);});
 }
 function beacon(p){
+  if(S.session)p.session=S.session;
   var d=JSON.stringify(p),u=DEALS_API+'/api/analytics';
   try{if(navigator.sendBeacon){navigator.sendBeacon(u,d);return;}}catch(e){}
   fetch(u,{method:'POST',body:d,keepalive:true}).catch(function(){});
@@ -1207,9 +1238,95 @@ function share(id){
       };
     });
 }
+
+/* ---------------- Turnstile: honest states, never a dead button ---------------- */
+function tsScript(){
+  return new Promise(function(res){
+    if(window.turnstile&&window.turnstile.render)return res(true);
+    if(window.__sdTsLoading){
+      var w=setInterval(function(){if(window.turnstile&&window.turnstile.render){clearInterval(w);res(true);}},150);
+      setTimeout(function(){clearInterval(w);res(!!(window.turnstile&&window.turnstile.render));},9000);
+      return;
+    }
+    window.__sdTsLoading=true;
+    var s=document.createElement('script');
+    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async=true;s.defer=true;
+    s.onload=function(){window.__sdTsLoading=false;res(!!(window.turnstile&&window.turnstile.render));};
+    s.onerror=function(){window.__sdTsLoading=false;res(false);};
+    setTimeout(function(){if(!window.turnstile){window.__sdTsLoading=false;res(false);}},11000);
+    document.head.appendChild(s);
+  });
+}
+function reportVals(){
+  var r=$('rr'),nt=$('rn'),em=$('re'),cs=$('rc');
+  return{reason:r?r.value:'',notes:nt?nt.value.trim():'',email:em?em.value.trim():'',consent:!!(cs&&cs.checked)};
+}
+function reportMail(){
+  var d=S.map.get(S.reportId),v=reportVals();
+  var subj='[StackDeals] Dead deal report — '+S.reportId;
+  var body='Deal ID: '+S.reportId+'\nDeal: '+(d?short(d.title):'(unknown)')+'\nLink: '+(d?link(d):'')+
+    '\n\nIssue: '+(v.reason||'(choose a reason)')+'\nNotes: '+(v.notes||'(none)')+
+    '\n\nReply to: '+(v.email||'(your email)')+'\nMarketing consent: '+(v.consent?'yes':'no')+'\n';
+  return{href:'mailto:'+SUPPORT+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),
+    text:'To: '+SUPPORT+'\nSubject: '+subj+'\n\n'+body};
+}
+function paintReportMail(){var a=$('rFbMail');if(a)a.href=reportMail().href;}
+function paintReportSubmit(){
+  var b=$('rg');if(!b)return;
+  if(S.sendingReport){b.disabled=true;b.innerHTML='<span class="spin sm light"></span> Submitting…';return;}
+  var v=reportVals(),ready=!!v.reason&&S.ts==='ready';
+  b.disabled=!ready;
+  if(!v.reason)b.textContent='Choose a reason first';
+  else if(S.ts==='loading')b.textContent='Waiting for security check…';
+  else if(S.ts==='expired')b.textContent='Complete the check again';
+  else if(S.ts==='unavailable')b.textContent='Use the email option below';
+  else b.textContent='Submit report';
+}
+function reportGate(state,note){
+  S.ts=state;
+  var st=$('rGateSt'),fb=$('rGateFb'),nt=$('rGateNote');
+  if(!st)return;
+  st.className='rgate-st '+(state==='ready'?'ok':(state==='unavailable'||state==='expired')?'bad':'wait');
+  st.textContent=state==='ready'?'Passed':state==='loading'?'Loading':state==='expired'?'Expired':'Unavailable';
+  if(fb)fb.classList.toggle('hide',state!=='unavailable');
+  if(nt)nt.innerHTML=note||(state==='ready'?'Check passed. Your report will send normally.'
+    :state==='expired'?'The check timed out. Complete it again above, then send.'
+    :'This stops automated flagging. It runs once and needs no interaction in most cases.');
+  paintReportMail();paintReportSubmit();
+}
+function reportGateFail(msg){
+  var box=$('rTurnstile');
+  if(box)box.innerHTML='<p style="font-size:var(--t-small);color:var(--s500);text-align:center;line-height:1.6;margin:0">'+esc(msg)+'</p>';
+  reportGate('unavailable','The security check could not run here. You can still flag this deal by email — nothing you typed is lost.');
+}
+async function mountReportGate(){
+  var box=$('rTurnstile');if(!box)return;
+  box.innerHTML='<div class="spin"></div>';
+  reportGate('loading');
+  clearTs();
+  var ok=await tsScript();
+  if(!$('rTurnstile'))return;
+  if(!ok){reportGateFail('The security check is blocked on this network or by an extension.');return;}
+  try{
+    S.tsId=window.turnstile.render('#rTurnstile',{
+      sitekey:SITEKEY,
+      callback:function(){reportGate('ready');},
+      'expired-callback':function(){reportGate('expired');},
+      'error-callback':function(){reportGateFail('The check reported an error on this connection.');},
+      'timeout-callback':function(){reportGate('expired');}
+    });
+    if(S.tsId==null)reportGateFail('The check could not be placed on this page.');
+  }catch(e){reportGateFail('The check could not start in this browser.');}
+}
+function reportMsg(html,kind){
+  var m=$('rm');if(!m)return;
+  m.innerHTML=html?'<div class="msg '+kind+'">'+html+'</div>':'';
+}
 function report(id){
   var d=S.map.get(id);
   if(Date.now()-n(LS.g('sd_report_'+id))<60000){toast('You already reported this deal recently. Thank you!','gold');return;}
+  S.reportId=id;S.sendingReport=false;
   openSheet('Report a problem',
     '<p class="rpi">Help keep deals accurate for everyone.'+(d?'<code>'+esc(short(d.title))+'</code>':'')+'</p>'+
     '<div id="rm"></div><form id="rf">'+
@@ -1224,32 +1341,94 @@ function report(id){
     '<input class="inp" type="email" id="re" maxlength="120" placeholder="you@example.com"></div>'+
     '<label class="chk"><input type="checkbox" id="rc"><span>Email me when this is fixed, plus the best finds each week. Unsubscribe any time.</span></label>'+
     '<input type="text" id="rw" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
-    '<button type="submit" class="btn danger full" id="rg" style="margin-top:12px">Submit report</button></form>',
+    '<div class="rgate" style="margin-top:11px">'+
+      '<div class="rgate-h"><b>Quick security check</b><span class="rgate-st wait" id="rGateSt">Loading</span></div>'+
+      '<div id="rTurnstile"></div>'+
+      '<p class="rgate-note" id="rGateNote"></p>'+
+      '<div class="rgate-fb hide" id="rGateFb">'+
+        '<p><strong>The check could not load on this connection.</strong> Some blockers, private windows and corporate networks cause this. Send the same report from your own email app instead.</p>'+
+        '<div class="rgate-row">'+
+          '<a class="btn" id="rFbMail" href="#">Email the report →</a>'+
+          '<button type="button" class="btn ghost" id="rFbCopy">Copy report</button>'+
+          '<button type="button" class="btn ghost sm" id="rRetry">Retry check</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<button type="submit" class="btn danger full" id="rg" style="margin-top:12px" disabled>Submit report</button></form>',
     function(){
       var em=$('re'),cs=$('rc');
-      em.addEventListener('input',function(){if(!em.value.trim())cs.checked=false;});
-      cs.addEventListener('change',function(){if(cs.checked&&!em.value.trim())em.focus();});
+      em.addEventListener('input',function(){if(!em.value.trim())cs.checked=false;paintReportMail();});
+      cs.addEventListener('change',function(){if(cs.checked&&!em.value.trim())em.focus();paintReportMail();});
+      $('rr').addEventListener('change',function(){reportMsg('');paintReportSubmit();paintReportMail();});
+      $('rn').addEventListener('input',function(){paintReportMail();});
+      $('rRetry').onclick=function(){mountReportGate();};
+      $('rFbCopy').onclick=async function(){
+        var ok=await copyTx(reportMail().text);
+        toast(ok?'Report copied — paste it into any email.':'Could not copy.',ok?'ok':'err');
+      };
+      mountReportGate();
+      paintReportSubmit();
+
       $('rf').addEventListener('submit',async function(e){
         e.preventDefault();
+        if(S.sendingReport)return;
         if($('rw').value!=='')return;
-        var rs=$('rr').value;
-        if(!rs){$('rm').innerHTML='<div class="msg err">Please choose a reason.</div>';return;}
-        var email=em.value.trim(),cons=cs.checked&&!!email;
-        var b=$('rg');b.disabled=true;b.innerHTML='<span class="spin sm light"></span> Submitting…';
+        var v=reportVals();
+        if(!v.reason){reportMsg('Please choose a reason.','err');paintReportSubmit();return;}
+        if(S.ts!=='ready'){
+          reportMsg(S.ts==='unavailable'
+            ?'The security check cannot run here. Use <strong>Email the report</strong> below to send the same details.'
+            :'Complete the security check above first.','err');
+          return;
+        }
+        var token='';
+        try{token=window.turnstile?(window.turnstile.getResponse(S.tsId)||''):'';}catch(err){token='';}
+        if(!token){reportGate('expired');reportMsg('The check expired before sending. Complete it again.','err');return;}
+
+        S.sendingReport=true;reportMsg('');paintReportSubmit();
         var r=await dApi('/api/deals/report',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({deal_id:id,reason:rs,notes:$('rn').value.trim(),email:email,consent:cons})});
+          body:JSON.stringify({deal_id:id,reason:v.reason,notes:v.notes,email:v.email,consent:v.consent,
+            session:S.session||'','cf-turnstile-response':token})});
+        S.sendingReport=false;
+
         if(r&&r.ok){
           LS.s('sd_report_'+id,String(Date.now()));
-          var dd=S.map.get(id);if(dd)dd.dead_reports=n(dd.dead_reports)+1;
-          $('sB').innerHTML='<div class="msg ok">✅ Thank you! Your report is recorded.'+(cons?' We\'ll email you when it\'s fixed.':'')+'</div>'+
-            '<p style="font-size:var(--t-small);color:var(--s500);line-height:1.6">A deal shows a warning after the first report and is hidden once three shoppers flag it. You just protected everyone else.</p>'+
-            '<button class="btn ghost full" id="rd" style="margin-top:14px">Back to deals</button>';
+          var total=n(r.reports)||n(d&&d.dead_reports)+1;
+          if(d)d.dead_reports=total;
+          var pct=Math.min(100,Math.round(total/HIDE_AT*100));
+          if(r.already){
+            $('sB').innerHTML='<div class="msg ok">✅ You already flagged this deal. Thank you — one flag per shopper is what keeps the count honest.</div>'+
+              '<div class="rprog"><span class="rprog-bar"><span class="rprog-fill" style="width:'+pct+'%"></span></span><span class="rprog-n">'+total+' of '+HIDE_AT+'</span></div>'+
+              '<p style="font-size:var(--t-small);color:var(--s500);line-height:1.6;margin-top:12px">A deal is hidden once three different shoppers flag it.</p>'+
+              '<button class="btn ghost full" id="rd" style="margin-top:14px">Back to deals</button>';
+          }else{
+            $('sB').innerHTML='<div class="msg ok">✅ Thank you! Your report is recorded.'+(v.consent?' We\'ll email you when it\'s fixed.':'')+'</div>'+
+              '<div class="rprog"><span class="rprog-bar"><span class="rprog-fill" style="width:'+pct+'%"></span></span><span class="rprog-n">'+total+' of '+HIDE_AT+'</span></div>'+
+              '<p style="font-size:var(--t-small);color:var(--s500);line-height:1.6;margin-top:12px">A deal shows a warning after the first report and is hidden once three different shoppers flag it. You just protected everyone else.</p>'+
+              '<button class="btn ghost full" id="rd" style="margin-top:14px">Back to deals</button>';
+          }
           $('rd').onclick=function(){closeSheet();filter(false);};
-          toast('Report recorded — thank you.','ok');
-        }else{
-          b.disabled=false;b.textContent='Submit report';
-          $('rm').innerHTML='<div class="msg err">'+esc((r&&r.error)||'Failed to submit. Please try again.')+'</div>';
+          toast(r.already?'Already flagged — thank you.':'Report recorded — thank you.','ok');
+          clearTs();
+          return;
         }
+
+        paintReportSubmit();
+        var st=n(r&&r._status);
+        if(st===403){
+          reportGate('expired');
+          reportMsg('The security check was rejected. Complete it again above and resend. If it keeps failing, use the email option.','err');
+          try{if(window.turnstile)window.turnstile.reset(S.tsId);}catch(err){}
+          return;
+        }
+        if(st===429){
+          reportMsg('Too many reports from this connection in a short time. Please wait a few minutes, or email us directly.','err');
+          return;
+        }
+        var m=reportMail();
+        reportMsg(esc((r&&r.error)||'Could not send right now.')+' You can <a href="'+esc(m.href)+'">email the same report</a> instead — nothing you typed is lost.','err');
+        try{if(window.turnstile)window.turnstile.reset(S.tsId);}catch(err){}
+        reportGate('expired');
       });
     });
 }
