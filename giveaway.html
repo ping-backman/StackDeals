@@ -10,10 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StackDeals">
 <meta property="og:title" content="Free Giveaway | StackDeals">
-<meta property="og:description" content="No purchase necessary. Stack entries daily and win.">
-<meta property="og:image" content="">
+<meta property="og:description" content="Enter free giveaways in seconds. Daily check-ins and referrals stack your entries. Free to enter, free to win.">
+<meta property="og:image" content="https://getstackdeals.xyz/assets/brand/og-banner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StackDeals free giveaways — no purchase necessary">
+<meta property="og:url" content="https://getstackdeals.xyz/giveaway.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%232563eb'/%3E%3Ctext%20x='32'%20y='44'%20font-family='Arial,sans-serif'%20font-size='36'%20font-weight='800'%20fill='white'%20text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://getstackdeals.xyz/assets/brand/og-banner.jpg">
+<link rel="canonical" href="https://getstackdeals.xyz/giveaway.html">
 <style>
 /* ==========================================================================
    STACKDEALS · GIVEAWAY + ENTRY card — v3.5 — ONE FILE.
@@ -720,6 +725,11 @@ function safeImg(u){return isHttp(u)?String(u):'';}
 function ago(ts){var s=Math.max(0,Math.floor(Date.now()/1000)-n(ts));if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
 function each(l,f){Array.prototype.forEach.call(l||[],f);}
 function linkFor(id){return SELF+'?id='+encodeURIComponent(id);}
+function shareUrl(){
+  var id=cid(),r=(S.me&&S.me.referral_code)||'';
+  return HOME+'/g/'+encodeURIComponent(id)+(r?'?ref='+encodeURIComponent(r):'');
+}
+   
 var LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}},d:function(k){try{localStorage.removeItem(k);}catch(e){}}};
 
 async function api(p,o){
@@ -1157,7 +1167,7 @@ function viewDashboard(){
   var me=S.me||{},today=S.today||{},refs=S.referrals||{},r=R(),c=S.campaign||{};
   var cap=n(today.offer_daily_cap)||10,left=Math.max(0,cap-n(today.offers_completed));
   var on=S.flags.offerwall!==false;
-  var url=HOME+linkFor(cid())+'&ref='+encodeURIComponent(me.referral_code||'');
+  var url=shareUrl();
   var first=(me.name||'').trim().split(/\s+/)[0]||'';
   var av=safeImg(me.avatar);
   var avHtml=av?'<img class="avatar" src="'+esc(av)+'" alt="" referrerpolicy="no-referrer">':'<div class="avatar">🎟️</div>';
@@ -1515,7 +1525,7 @@ async function doWall(btn){
 }
 async function doShare(){
   var me=S.me||{},r=R();
-  var url=HOME+linkFor(cid())+'&ref='+encodeURIComponent(me.referral_code||'');
+  var url=shareUrl();
   if(navigator.share){
     try{await navigator.share({title:(S.campaign&&S.campaign.title)||'StackDeals Giveaway',
       text:'Join me in this free giveaway — we both get +'+n(r.referral_verify)+' entries when you sign up.',url:url});return;}
