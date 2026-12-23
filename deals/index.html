@@ -403,8 +403,10 @@ a.ctitle:hover h3{color:var(--b600)}
 .dtf{font-size:var(--t-meta);color:var(--s600);line-height:1.7}
 .dtf li{padding-left:11px;position:relative}
 .dtf li::before{content:"•";position:absolute;left:0;color:var(--s400)}
-.srow{display:flex;gap:8px}
+.srow{display:flex;gap:8px;align-items:center}
 .srow .inp{flex:1 1 auto;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:var(--t-small);background:var(--s50)}
+.srow .btn{flex:0 0 auto}
+.share-note{margin-top:10px;font-size:var(--t-meta);color:var(--s500);line-height:1.55}
 .salt{margin-top:10px;font-size:var(--t-small);font-weight:600;color:var(--s500)}
 .salt:hover{color:var(--b600)}
 .rpi{font-size:var(--t-small);color:var(--s500);line-height:1.5;margin-bottom:11px}
@@ -476,6 +478,9 @@ a.ctitle:hover h3{color:var(--b600)}
   .ebot{flex-wrap:wrap}
   .ebot .btn{flex:1 1 100%}
   .rgate-row .btn{flex:1 1 100%}
+  .srow{flex-wrap:wrap}
+  .srow .inp{flex:1 1 100%;order:-1}
+  .srow .btn{flex:1} 
 }
 @media(max-width:400px){
   .nav-in{padding:0 10px;gap:6px}
@@ -1225,24 +1230,39 @@ function details(id){
   if(lk&&n(d.is_dead)!==1)h+='<a class="btn full" style="margin-top:14px" href="'+esc(lk)+'" target="_blank" rel="nofollow sponsored noopener noreferrer">Get Deal on Amazon</a>';
   openSheet('Deal details',h);
 }
+function sharePayload(id){
+  var d=S.map.get(id)||{},u=DEALS_API+'/s/'+encodeURIComponent(id);
+  var sale=money(d.sale_price),reg=money(d.regular_price);
+  var title=short(d.title)||'Amazon deal';
+  var line=sale?('Now '+sale+(reg?' (was '+reg+')':'')):'Verified Amazon deal';
+  return{url:u,title:title,text:line+' — verified before publishing on StackDeals.'};
+}
 function share(id){
-  var d=S.map.get(id),u=DEALS_API+'/s/'+encodeURIComponent(id);
+  var p=sharePayload(id);
   openSheet('Share this deal',
-    '<p style="font-size:var(--t-small);color:var(--s500);line-height:1.5;margin-bottom:12px">'+
-    (d?esc(short(d.title))+'<br>':'')+'Rich-preview link — looks right on Facebook and WhatsApp.</p>'+
-    '<div class="srow"><input class="inp" id="su" readonly value="'+esc(u)+'"><button class="btn sm" id="sc">Copy</button></div>'+
-    '<button class="salt" id="sa">Copy in-page link instead</button>',
+    '<p class="rpi">'+esc(p.title)+'</p>'+
+    '<div class="srow"><input class="inp" id="su" readonly value="'+esc(p.url)+'" aria-label="Share link">'+
+    '<button class="btn sm" id="sc">Copy</button>'+
+    '<button class="btn ghost sm" id="ss">Share</button></div>'+
+    '<p class="share-note">Rich-preview link — the product photo, price and title travel with it on Facebook and WhatsApp.</p>',
     function(){
-      $('su').select();
-      copyTx(u).then(function(ok){if(ok){var b=$('sc');if(b){b.textContent='Copied ✓';setTimeout(function(){var x=$('sc');if(x)x.textContent='Copy';},2000);}}});
+      var inp=$('su');
+      inp.addEventListener('click',function(){this.select();});
       $('sc').onclick=async function(){
-        var ok=await copyTx(u);
-        if(ok){$('sc').textContent='Copied ✓';toast('Share link copied!');setTimeout(function(){var x=$('sc');if(x)x.textContent='Copy';},2000);}
-        else toast('Failed to copy.','err');
+        var ok=await copyTx(p.url);
+        if(ok){
+          var b=$('sc');
+          if(b){b.textContent='Copied ✓';setTimeout(function(){var x=$('sc');if(x)x.textContent='Copy';},2000);}
+          toast('Share link copied!');
+        }else toast('Failed to copy.','err');
       };
-      $('sa').onclick=async function(){
-        var ok=await copyTx(location.origin+location.pathname+'#deal-'+id);
-        toast(ok?'In-page link copied!':'Failed to copy.',ok?'ok':'err');closeSheet();
+      $('ss').onclick=async function(){
+        if(navigator.share){
+          try{await navigator.share({title:p.title,text:p.text,url:p.url});return;}
+          catch(e){if(e&&e.name==='AbortError')return;}
+        }
+        var ok=await copyTx(p.url);
+        toast(ok?'Link copied — paste it anywhere.':'Select the link and copy it manually.',ok?'ok':'err');
       };
     });
 }
